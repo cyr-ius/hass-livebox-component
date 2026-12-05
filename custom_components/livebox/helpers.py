@@ -6,8 +6,21 @@ from typing import Any
 
 from aiosysbus.exceptions import AiosysbusException
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.device_registry import DeviceInfo
 
 from .const import DOMAIN
+
+
+def device_info_as_dict(device_info: DeviceInfo) -> dict[str, Any]:
+    """Return a device info as keyword arguments for the device registry.
+
+    Home Assistant 2026.12 turns ``DeviceInfo`` into a dataclass and deprecates
+    unpacking it; older releases define it as a ``TypedDict`` (issue #396).
+    """
+    if (as_dict := getattr(device_info, "as_dict", None)) is not None:
+        return dict(as_dict())
+    return dict(device_info)
+
 
 _WIRED_INTERFACE_RE = re.compile(r"eth\d+", re.IGNORECASE)
 _WIRELESS_INTERFACE_PREFIXES = ("vap", "wlan", "wl")
