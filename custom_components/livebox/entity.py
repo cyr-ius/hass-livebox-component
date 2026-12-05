@@ -45,7 +45,9 @@ class LiveboxEntity(CoordinatorEntity[LiveboxDataUpdateCoordinator]):
 
     def _client_device_info(self, device_key: str, name: str | None) -> DeviceInfo:
         """Return the device info of a Livebox client, linked to its parent."""
-        device_info = DeviceInfo(name=name, identifiers={(DOMAIN, device_key)})
+        identifiers = {(DOMAIN, device_key)}
         if via_device_id := self.coordinator.get_parent_device_id(device_key):
-            device_info["via_device_id"] = via_device_id
-        return device_info
+            return DeviceInfo(
+                name=name, identifiers=identifiers, via_device_id=via_device_id
+            )
+        return DeviceInfo(name=name, identifiers=identifiers)

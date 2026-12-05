@@ -25,7 +25,7 @@ from .const import (
     PLATFORMS,
 )
 from .coordinator import LiveboxDataUpdateCoordinator
-from .helpers import async_call_api
+from .helpers import async_call_api, device_info_as_dict
 
 type LiveboxConfigEntry = ConfigEntry[LiveboxDataUpdateCoordinator]
 
@@ -182,7 +182,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: LiveboxConfigEntry) -> b
 
     # Register the Livebox first so per-device entities can use it as via_device_id.
     dr.async_get(hass).async_get_or_create(
-        config_entry_id=entry.entry_id, **coordinator.device_info
+        config_entry_id=entry.entry_id, **device_info_as_dict(coordinator.device_info)
     )
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
