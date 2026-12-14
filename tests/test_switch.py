@@ -36,6 +36,7 @@ async def test_switch_wifi(
     # This side effect simulates the state change on the Bbox.
     async def mock_set_wireless_guest(enable):
         wifi_data["status"]["Enable"] = bool(enable)
+        wifi_data["status"]["Status"] = bool(enable)
 
     # Configure the mock to use the side effect
     AIOSysbus.nmc.async_set_wifi.side_effect = mock_set_wireless_guest
@@ -65,6 +66,37 @@ async def test_switch_wifi(
     state = hass.states.get(f"switch.{AIOSysbus.__unique_name}_wifi")
     assert state is not None
     assert state.state == STATE_ON
+
+
+@pytest.mark.parametrize(
+    ("status", "expected"),
+    [
+        ({"Enable": True, "Status": False}, STATE_OFF),
+        ({"Enable": True, "Status": True}, STATE_ON),
+        ({"Enable": True}, STATE_ON),
+        ({"Enable": False, "Status": False}, STATE_OFF),
+    ],
+    ids=["radio_down", "radio_up", "no_status_key", "disabled"],
+)
+@pytest.mark.parametrize("AIOSysbus", ["5", "7"], indirect=True)
+async def test_switch_wifi_reflects_radio_status(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+    status: dict[str, bool],
+    expected: str,
+) -> None:
+    """The Wi-Fi switch is on only when enabled and the radio is not reported down."""
+    wifi_status = AIOSysbus.api_raw["Nmc.async_get_wifi"]["status"]
+    wifi_status.pop("Status", None)
+    wifi_status.update(status)
+
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get(f"switch.{AIOSysbus.__unique_name}_wifi")
+    assert state is not None
+    assert state.state == expected
 
 
 @pytest.mark.parametrize("AIOSysbus", ["3", "5", "7", "7.1", "7.2"], indirect=True)

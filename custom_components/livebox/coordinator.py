@@ -659,7 +659,7 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def async_is_wifi(self) -> bool:
         """Get wireless status."""
         wifi = (await self._make_request(self.api.nmc.async_get_wifi)).get("status", {})
-        return wifi.get("Enable") is True
+        return wifi.get("Enable") is True and wifi.get("Status") is not False
 
     async def async_is_guest_wifi(self) -> bool:
         """Get Guest Wifi status."""
