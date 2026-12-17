@@ -7,7 +7,7 @@ import homeassistant.helpers.device_registry as dr
 import homeassistant.helpers.entity_registry as er
 import pytest
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import UnitOfDataRate, UnitOfInformation
+from homeassistant.const import STATE_UNKNOWN, UnitOfDataRate, UnitOfInformation
 from homeassistant.core import HomeAssistant, State
 
 from custom_components.livebox.const import CONF_LAN_TRACKING, DOMAIN
@@ -309,6 +309,64 @@ def test_fiber_rate_attributes_use_gigabits_per_second() -> None:
     assert tx_description.attrs["Upstream max rate (Gbps)"](data) == 1.24416
     assert tx_description.attrs["Upstream current rate (Gbps)"](data) == 1.24416
     assert tx_description.attrs["Max bitrate (Gbps)"](data) == 10
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_incomplete_counter_samples(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+) -> None:
+    """Missing data must not fabricate a wrap or discard previous wraps."""
+    info = AIOSysbus.api_raw["DeviceInfo.async_get_deviceinfo"]["status"]
+    wifi = AIOSysbus.api_raw["Nmc.async_get_wifi_stats"]["data"]
+    fiber = AIOSysbus.api_raw["NeMo.async_get_net_dev_stats::veip0"]["status"]
+    info["UpTime"] = 100
+    wifi["RxBytes"] = fiber["TxBytes"] = 1_000_000
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    def value(key: str) -> str:
+        state = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_{key}")
+        assert state is not None
+        return state.state
+
+    coordinator = config_entry.runtime_data
+    del wifi["RxBytes"]
+    fiber["TxBytes"] = None
+    await coordinator.async_refresh()
+    assert value("wifi_rx") == value("fiber_tx") == STATE_UNKNOWN
+
+    wifi["RxBytes"] = fiber["TxBytes"] = 2_000_000
+    await coordinator.async_refresh()
+    assert float(value("wifi_rx")) == 2
+    assert float(value("fiber_tx")) == 0.002
+
+    # A reported zero on the same boot is a genuine wrap.
+    wifi["RxBytes"] = 0
+    await coordinator.async_refresh()
+    assert float(value("wifi_rx")) == 2**32 / 1_000_000
+
+    del info["UpTime"]
+    wifi["RxBytes"] = 1_000_000
+    await coordinator.async_refresh()
+    assert value("uptime") == STATE_UNKNOWN
+    assert float(value("wifi_rx")) == (2**32 + 1_000_000) / 1_000_000
+
+    wifi["RxBytes"] = 1
+    await coordinator.async_refresh()
+    assert value("wifi_rx") == STATE_UNKNOWN
+
+    # A reboot can be observed even if the counter is missing in that poll.
+    info["UpTime"] = 0
+    del wifi["RxBytes"]
+    await coordinator.async_refresh()
+    assert value("wifi_rx") == STATE_UNKNOWN
+    info["UpTime"] = 120
+    wifi["RxBytes"] = 0
+    await coordinator.async_refresh()
+    assert float(value("wifi_rx")) == 0
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")

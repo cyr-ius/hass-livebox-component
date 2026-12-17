@@ -66,24 +66,29 @@ def get_rolling_32_bit_value_fn(
     previous_uptime: int = 0
     rolls: int = 0
 
-    def value_fn(coordinator_data: dict[str, Any]) -> int:
-        nonlocal previous_reading
-        nonlocal previous_uptime
-        nonlocal rolls
-        current_uptime: int = coordinator_data.get("infos", {}).get("UpTime") or 0
-        current_reading: int = read_fn(coordinator_data)
+    def value_fn(coordinator_data: dict[str, Any]) -> int | None:
+        nonlocal previous_reading, previous_uptime, rolls
+        current_uptime = find_item(coordinator_data, "infos.UpTime")
+        current_reading: int | None = read_fn(coordinator_data)
 
-        if current_uptime < previous_uptime:
-            # The router has reset, so clear up previous counter value
-            previous_reading = 0
-            rolls = 0
+        if current_uptime is not None:
+            if current_uptime < previous_uptime:
+                # Reset even if this poll lacks the counter.
+                previous_reading = 0
+                rolls = 0
+            previous_uptime = current_uptime
+
+        if current_reading is None:
+            return None
+        if current_uptime is None and current_reading < previous_reading:
+            # Wait for uptime to distinguish a wrap from a reboot.
+            return None
 
         if current_reading < previous_reading:
             _LOGGER.debug("Rolling over 32-bit integer counter")
             rolls += 1
 
         previous_reading = current_reading
-        previous_uptime = current_uptime
 
         return (rolls << 32) + current_reading
 
@@ -302,7 +307,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     ),
     LiveboxSensorEntityDescription(
         key="wifi_rx",
-        value_fn=lambda x: find_item(x, "wifi_stats.RxBytes", 0),
+        value_fn=lambda x: find_item(x, "wifi_stats.RxBytes"),
         rolling_32_bit=True,
         native_unit_of_measurement=UnitOfInformation.BYTES,
         suggested_unit_of_measurement=UnitOfInformation.MEGABYTES,
@@ -313,7 +318,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     ),
     LiveboxSensorEntityDescription(
         key="wifi_tx",
-        value_fn=lambda x: find_item(x, "wifi_stats.TxBytes", 0),
+        value_fn=lambda x: find_item(x, "wifi_stats.TxBytes"),
         rolling_32_bit=True,
         native_unit_of_measurement=UnitOfInformation.BYTES,
         suggested_unit_of_measurement=UnitOfInformation.MEGABYTES,
@@ -375,7 +380,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     ),
     LiveboxSensorEntityDescription(
         key="fiber_tx",
-        value_fn=lambda x: find_item(x, "fiber_stats.TxBytes", 0),
+        value_fn=lambda x: find_item(x, "fiber_stats.TxBytes"),
         rolling_32_bit=True,
         native_unit_of_measurement=UnitOfInformation.BYTES,
         suggested_unit_of_measurement=UnitOfInformation.GIGABYTES,
@@ -386,7 +391,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     ),
     LiveboxSensorEntityDescription(
         key="fiber_rx",
-        value_fn=lambda x: find_item(x, "fiber_stats.RxBytes", 0),
+        value_fn=lambda x: find_item(x, "fiber_stats.RxBytes"),
         rolling_32_bit=True,
         native_unit_of_measurement=UnitOfInformation.BYTES,
         suggested_unit_of_measurement=UnitOfInformation.GIGABYTES,
@@ -456,7 +461,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     LiveboxSensorEntityDescription(
         key="uptime",
         entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda x: find_item(x, "infos.UpTime", 0),
+        value_fn=lambda x: find_item(x, "infos.UpTime"),
         native_unit_of_measurement=UnitOfTime.SECONDS,
         state_class=SensorStateClass.TOTAL,
         device_class=SensorDeviceClass.DURATION,
