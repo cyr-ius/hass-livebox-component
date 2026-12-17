@@ -563,6 +563,11 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # The gpon MIB gives the supply voltage in units of 100 uV (SFF-8472).
         if isinstance(voltage := fiber_status.get("Voltage"), int | float):
             fiber_status["Voltage"] = round(voltage / 10000, 4)
+        # The W7 web interface scales Bias by 10,000. Livebox Fibre
+        # already reports mA, so keep this conversion model-specific.
+        bias = fiber_status.get("Bias")
+        if self.model == 7.1 and isinstance(bias, int | float):
+            fiber_status["Bias"] = round(bias / 10000, 4)
         return fiber_status
 
     async def async_get_lan(

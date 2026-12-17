@@ -366,7 +366,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
             "Max bitrate (Gbps)": lambda x: megabits_per_second_to_gigabits_per_second(
                 find_item(x, "fiber_status.MaxBitRateSupported", 0)
             ),
-            "Tx power (dbm)": lambda x: find_item(x, "fiber_status.SignalTxPower"),
+            "Tx power (dbm)": lambda x: _fiber_power_dbm(x, "SignalTxPower"),
             "Temperature (°C)": lambda x: find_item(x, "fiber_status.Temperature"),
             "Voltage (V)": lambda x: find_item(x, "fiber_status.Voltage"),
             "Bias (mA)": _fiber_reading("Bias"),
