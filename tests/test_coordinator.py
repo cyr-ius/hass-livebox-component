@@ -546,3 +546,49 @@ async def test_fibre_missing_wan_counters(
     assert data["fiber_stats"] == {}
     await config_entry.runtime_data.async_refresh()
     assert config_entry.runtime_data.data["fiber_stats"] == {"RxBytes": 0}
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+@pytest.mark.parametrize("reading", [None, False, -1, "bad", 0])
+async def test_fibre_selects_usable_counters(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+    reading: object,
+) -> None:
+    """Ignore unusable interface counters but keep a genuine zero."""
+    primary = AIOSysbus.nemo.async_get_net_dev_stats
+    primary.side_effect = None
+    primary.return_value = {"status": {"RxBytes": reading, "TxBytes": None}}
+    fallback = AIOSysbus.homelan.async_get_wan_counters = AsyncMock(
+        return_value={"status": {"BytesReceived": 2_000_000_000, "BytesSent": 0}}
+    )
+    await _async_setup(hass, config_entry)
+    await config_entry.runtime_data.async_refresh()
+    rx = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_fiber_rx")
+    assert rx is not None
+    if type(reading) is int and reading == 0:
+        fallback.assert_not_awaited()
+        assert float(rx.state) == 0
+    else:
+        assert primary.await_count == 1
+        assert fallback.await_count == 2
+        assert float(rx.state) == 2
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_fibre_retries_after_both_sources_fail(
+    hass: HomeAssistant, config_entry: ConfigEntry, AIOSysbus: AsyncMock
+) -> None:
+    """Retry detailed statistics until either source supplies usable counters."""
+    primary = AIOSysbus.nemo.async_get_net_dev_stats
+    response = AIOSysbus.api_raw["NeMo.async_get_net_dev_stats::veip0"]
+    primary.side_effect = [RetrieveFailed([{"error": 13}]), response]
+    fallback = AIOSysbus.homelan.async_get_wan_counters = AsyncMock(
+        return_value={"status": {}}
+    )
+    data = await _async_setup(hass, config_entry)
+    assert data["fiber_stats"] == {}
+    await config_entry.runtime_data.async_refresh()
+    assert config_entry.runtime_data.data["fiber_stats"] == response["status"]
+    fallback.assert_awaited_once()

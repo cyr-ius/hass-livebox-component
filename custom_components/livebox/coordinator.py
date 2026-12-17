@@ -655,14 +655,16 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             try:
                 response = await self.api.nemo.async_get_net_dev_stats(intf)
             except InsufficientPermissionsError, RetrieveFailed:
-                self._use_wan_counters = True
+                # Select HomeLan only after it supplies a usable counter.
+                pass
             except AiosysbusException as error:
                 _LOGGER.error("Error reading %s statistics: %s", intf, error)
                 return {}
             else:
                 stats = response.get("status")
-                if isinstance(stats, dict) and (
-                    "RxBytes" in stats or "TxBytes" in stats
+                if isinstance(stats, dict) and any(
+                    type(value := stats.get(field)) is int and value >= 0
+                    for field in ("RxBytes", "TxBytes")
                 ):
                     self._use_wan_counters = False
                     return stats
