@@ -280,7 +280,12 @@ async def test_device_metric_sensors_are_created_for_wifi_clients(
 
 @pytest.mark.parametrize(
     ("AIOSysbus", "bias", "tx_power"),
-    [("7.1", 1.8784, 3.48), ("5", 14, 1.65)],
+    [
+        ("5", 14, 1.65),
+        ("7", 1.9008, 3.62),
+        ("7.1", 1.8784, 3.48),
+        ("7.2", 1.215, 2.59),
+    ],
     indirect=["AIOSysbus"],
 )
 async def test_optical_attributes(
@@ -290,7 +295,7 @@ async def test_optical_attributes(
     bias: float,
     tx_power: float,
 ) -> None:
-    """Report W7 and Livebox Fibre optical readings in mA and dBm."""
+    """Report laser bias in mA on both sensors and match TX power to its state."""
     await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
 
