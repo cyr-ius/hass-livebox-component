@@ -580,8 +580,10 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             await self._make_request(
                 self.api.nemo.async_get_MIBs, "lan", {"mibs": "wlanvap"}
             )
-        ).get("status", {})
+        ).get("status") or {}
 
+        # Firmware can return either the interface map or the full WLAN MIB.
+        wlanvap_data = wlanvap_data.get("wlanvap", wlanvap_data) or {}
         devices = []
         for mode, items in self_devices.items():
             for item in items:
@@ -589,7 +591,7 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     intf = item.get("Name", "Unknown")
                     band = item.get("OperatingFrequencyBand", intf)
                     ess_identifier = item.get("EssIdentifier", "guest").lower()
-                    wlanvap = wlanvap_data.get(intf, {})
+                    wlanvap = wlanvap_data.get(intf) or {}
                     devices.append(
                         {
                             "name": f"{band} ({ess_identifier})",
