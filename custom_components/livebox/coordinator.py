@@ -230,6 +230,7 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "reboot_log": await self.async_get_reboot_log(),
                 "fiber_status": await self.async_get_fiber_status(),
                 "fiber_stats": await self.async_get_fiber_stats(),
+                "fiber_stats_from_homelan": self._use_wan_counters is True,
                 "remote_access": await self.async_is_remote_access(),
                 "topology_via_device": topology_via_device,
                 "topology_repeaters": topology_repeaters,
@@ -648,6 +649,7 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         else:
             intf = "veip0"
 
+        # Only verified on Livebox Fibre. External ONTs use a different path (#207).
         if self.model == 5 and self._use_wan_counters is not False:
             return await self._async_get_fibre_counters(intf)
         stats: dict[str, Any] = (
@@ -660,6 +662,7 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # Livebox Fibre can deny getNetDevStats on veip0 over remote access.
         if self._use_wan_counters is None:
             try:
+                # Bypass _make_request to distinguish access errors from outages.
                 response = await self.api.nemo.async_get_net_dev_stats(intf)
             except InsufficientPermissionsError, RetrieveFailed:
                 # Select HomeLan only after it supplies a usable counter.

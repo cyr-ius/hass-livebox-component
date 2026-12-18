@@ -478,7 +478,7 @@ async def test_fibre_wan_counter_fallback(
     AIOSysbus: AsyncMock,
     failure: AiosysbusException,
 ) -> None:
-    """Use cumulative HomeLan bytes if Livebox Fibre rejects veip0 stats."""
+    """Expose raw HomeLan bytes even when a counter decreases without a reboot."""
     primary = AIOSysbus.nemo.async_get_net_dev_stats
     primary.side_effect = failure
     fallback = AIOSysbus.homelan.async_get_wan_counters = AsyncMock(
@@ -501,6 +501,48 @@ async def test_fibre_wan_counter_fallback(
         "TxBytes": 42,
     }
     rx = hass.states.get(rx.entity_id)
+    assert rx is not None
+    assert float(rx.state) == 10 / 1_000_000_000
+    assert rx.attributes["state_class"] == "total_increasing"
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_fibre_late_fallback_keeps_raw_tx(
+    hass: HomeAssistant, config_entry: ConfigEntry, AIOSysbus: AsyncMock
+) -> None:
+    """Select HomeLan after setup and preserve a real TX drop on Livebox Fibre."""
+    primary = AIOSysbus.nemo.async_get_net_dev_stats
+    primary.side_effect = [HttpRequestFailed("offline"), object_not_found("veip0")]
+    AIOSysbus.homelan.async_get_wan_counters = AsyncMock(
+        side_effect=[
+            {"status": {"BytesSent": 901_039_470}},
+            {"status": {"BytesSent": 190_373_653}},
+        ]
+    )
+    await _async_setup(hass, config_entry)
+    await config_entry.runtime_data.async_refresh()
+    tx = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_fiber_tx")
+    assert tx is not None
+    assert float(tx.state) == 0.901039470
+
+    await config_entry.runtime_data.async_refresh()
+    tx = hass.states.get(tx.entity_id)
+    assert tx is not None
+    assert float(tx.state) == 0.190373653
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_fibre_net_dev_stats_still_roll_over(
+    hass: HomeAssistant, config_entry: ConfigEntry, AIOSysbus: AsyncMock
+) -> None:
+    """Keep extending detailed interface counters on the same model."""
+    AIOSysbus.nemo.async_get_net_dev_stats.side_effect = [
+        {"status": {"RxBytes": 2**32 - 1}},
+        {"status": {"RxBytes": 10}},
+    ]
+    await _async_setup(hass, config_entry)
+    await config_entry.runtime_data.async_refresh()
+    rx = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_fiber_rx")
     assert rx is not None
     assert float(rx.state) == (2**32 + 10) / 1_000_000_000
 
