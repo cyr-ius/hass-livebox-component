@@ -95,6 +95,23 @@ def get_rolling_32_bit_value_fn(
     return value_fn
 
 
+def _counter_value_fn(
+    description: LiveboxSensorEntityDescription,
+) -> Callable[..., Any]:
+    """Choose how to read a byte counter, even if the first poll failed."""
+    rolling = get_rolling_32_bit_value_fn(description.value_fn)
+    if description.key not in ("fiber_rx", "fiber_tx"):
+        return rolling
+
+    def value_fn(data: dict[str, Any]) -> Any:
+        # HomeLan can drop without a wrap. Let TOTAL_INCREASING handle resets.
+        if data.get("fiber_stats_from_homelan"):
+            return description.value_fn(data)
+        return rolling(data)
+
+    return value_fn
+
+
 def _fiber_power_dbm(coordinator_data: dict[str, Any], key: str) -> float | None:
     """Return an optical power in dBm, None when the router gave no reading."""
     value: float | None = find_item(coordinator_data, f"fiber_status.{key}")
@@ -521,7 +538,7 @@ async def async_setup_entry(
         if description.rolling_32_bit:
             description = replace(
                 description,
-                value_fn=get_rolling_32_bit_value_fn(description.value_fn),
+                value_fn=_counter_value_fn(description),
             )
         entities.append(LiveboxSensor(coordinator, description))
 

@@ -7,6 +7,7 @@ import pytest
 from aiosysbus.exceptions import (
     AiosysbusException,
     HttpRequestFailed,
+    InsufficientPermissionsError,
     RetrieveFailed,
 )
 from freezegun.api import FrozenDateTimeFactory
@@ -460,3 +461,176 @@ async def test_non_transport_error_leaves_session_token(
 
     assert coordinator.last_update_success is False
     assert AIOSysbus._auth.session_token == "session-1"
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+@pytest.mark.parametrize(
+    "failure",
+    [
+        object_not_found("veip0"),
+        RetrieveFailed([{"error": 13}]),
+        InsufficientPermissionsError("Permission denied"),
+    ],
+)
+async def test_fibre_wan_counter_fallback(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+    failure: AiosysbusException,
+) -> None:
+    """Expose raw HomeLan bytes even when a counter decreases without a reboot."""
+    primary = AIOSysbus.nemo.async_get_net_dev_stats
+    primary.side_effect = failure
+    fallback = AIOSysbus.homelan.async_get_wan_counters = AsyncMock(
+        return_value={"status": {"BytesReceived": 2_000_000_000, "BytesSent": 0}}
+    )
+
+    data = await _async_setup(hass, config_entry)
+    assert data["fiber_stats"] == {"RxBytes": 2_000_000_000, "TxBytes": 0}
+    rx = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_fiber_rx")
+    assert rx is not None
+    assert float(rx.state) == 2
+
+    # Do not retry the rejected endpoint or switch counter sources mid-stream.
+    fallback.return_value = {"status": {"BytesReceived": 10, "BytesSent": 42}}
+    await config_entry.runtime_data.async_refresh()
+    primary.assert_awaited_once_with("veip0")
+    assert fallback.await_count == 2
+    assert config_entry.runtime_data.data["fiber_stats"] == {
+        "RxBytes": 10,
+        "TxBytes": 42,
+    }
+    rx = hass.states.get(rx.entity_id)
+    assert rx is not None
+    assert float(rx.state) == 10 / 1_000_000_000
+    assert rx.attributes["state_class"] == "total_increasing"
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_fibre_late_fallback_keeps_raw_tx(
+    hass: HomeAssistant, config_entry: ConfigEntry, AIOSysbus: AsyncMock
+) -> None:
+    """Select HomeLan after setup and preserve a real TX drop on Livebox Fibre."""
+    primary = AIOSysbus.nemo.async_get_net_dev_stats
+    primary.side_effect = [HttpRequestFailed("offline"), object_not_found("veip0")]
+    AIOSysbus.homelan.async_get_wan_counters = AsyncMock(
+        side_effect=[
+            {"status": {"BytesSent": 901_039_470}},
+            {"status": {"BytesSent": 190_373_653}},
+        ]
+    )
+    await _async_setup(hass, config_entry)
+    await config_entry.runtime_data.async_refresh()
+    tx = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_fiber_tx")
+    assert tx is not None
+    assert float(tx.state) == 0.901039470
+
+    await config_entry.runtime_data.async_refresh()
+    tx = hass.states.get(tx.entity_id)
+    assert tx is not None
+    assert float(tx.state) == 0.190373653
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_fibre_net_dev_stats_still_roll_over(
+    hass: HomeAssistant, config_entry: ConfigEntry, AIOSysbus: AsyncMock
+) -> None:
+    """Keep extending detailed interface counters on the same model."""
+    AIOSysbus.nemo.async_get_net_dev_stats.side_effect = [
+        {"status": {"RxBytes": 2**32 - 1}},
+        {"status": {"RxBytes": 10}},
+    ]
+    await _async_setup(hass, config_entry)
+    await config_entry.runtime_data.async_refresh()
+    rx = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_fiber_rx")
+    assert rx is not None
+    assert float(rx.state) == (2**32 + 10) / 1_000_000_000
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_fibre_keeps_working_net_dev_stats(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+) -> None:
+    """Preserve detailed interface stats and ignore a transient missing poll."""
+    fallback = AIOSysbus.homelan.async_get_wan_counters = AsyncMock()
+    primary = AIOSysbus.nemo.async_get_net_dev_stats
+    response = AIOSysbus.api_raw["NeMo.async_get_net_dev_stats::veip0"]
+    primary.side_effect = [
+        HttpRequestFailed("offline"),
+        response,
+        object_not_found("veip0"),
+    ]
+    data = await _async_setup(hass, config_entry)
+    assert data["fiber_stats"] == {}
+    await config_entry.runtime_data.async_refresh()
+    assert config_entry.runtime_data.data["fiber_stats"] == response["status"]
+    await config_entry.runtime_data.async_refresh()
+    assert config_entry.runtime_data.data["fiber_stats"] == {}
+    fallback.assert_not_awaited()
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_fibre_missing_wan_counters(
+    hass: HomeAssistant, config_entry: ConfigEntry, AIOSysbus: AsyncMock
+) -> None:
+    """Ignore invalid HomeLan responses and keep valid zeroes."""
+    AIOSysbus.nemo.async_get_net_dev_stats.side_effect = None
+    AIOSysbus.nemo.async_get_net_dev_stats.return_value = {"status": {}}
+    AIOSysbus.homelan.async_get_wan_counters = AsyncMock(
+        side_effect=[
+            {"status": None},
+            {"status": {"BytesSent": -1, "BytesReceived": 0}},
+        ]
+    )
+    data = await _async_setup(hass, config_entry)
+    assert data["fiber_stats"] == {}
+    await config_entry.runtime_data.async_refresh()
+    assert config_entry.runtime_data.data["fiber_stats"] == {"RxBytes": 0}
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+@pytest.mark.parametrize("reading", [None, False, -1, "bad", 0])
+async def test_fibre_selects_usable_counters(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+    reading: object,
+) -> None:
+    """Ignore unusable interface counters but keep a genuine zero."""
+    primary = AIOSysbus.nemo.async_get_net_dev_stats
+    primary.side_effect = None
+    primary.return_value = {"status": {"RxBytes": reading, "TxBytes": None}}
+    fallback = AIOSysbus.homelan.async_get_wan_counters = AsyncMock(
+        return_value={"status": {"BytesReceived": 2_000_000_000, "BytesSent": 0}}
+    )
+    await _async_setup(hass, config_entry)
+    await config_entry.runtime_data.async_refresh()
+    rx = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_fiber_rx")
+    assert rx is not None
+    if type(reading) is int and reading == 0:
+        fallback.assert_not_awaited()
+        assert float(rx.state) == 0
+    else:
+        assert primary.await_count == 1
+        assert fallback.await_count == 2
+        assert float(rx.state) == 2
+
+
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_fibre_retries_after_both_sources_fail(
+    hass: HomeAssistant, config_entry: ConfigEntry, AIOSysbus: AsyncMock
+) -> None:
+    """Retry detailed statistics until either source supplies usable counters."""
+    primary = AIOSysbus.nemo.async_get_net_dev_stats
+    response = AIOSysbus.api_raw["NeMo.async_get_net_dev_stats::veip0"]
+    primary.side_effect = [RetrieveFailed([{"error": 13}]), response]
+    fallback = AIOSysbus.homelan.async_get_wan_counters = AsyncMock(
+        return_value={"status": {}}
+    )
+    data = await _async_setup(hass, config_entry)
+    assert data["fiber_stats"] == {}
+    await config_entry.runtime_data.async_refresh()
+    assert config_entry.runtime_data.data["fiber_stats"] == response["status"]
+    fallback.assert_awaited_once()

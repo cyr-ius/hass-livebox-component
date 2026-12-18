@@ -11,6 +11,8 @@ from aiosysbus.exceptions import (
     AiosysbusException,
     AuthenticationFailed,
     HttpRequestFailed,
+    InsufficientPermissionsError,
+    RetrieveFailed,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT, CONF_USERNAME
@@ -89,6 +91,7 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.unique_id: str | None = None
         self.model: int | float | None = None
         self._reboot_log_supported = True
+        self._use_wan_counters: bool | None = None
         self._topology_cache: tuple[dict[str, str], dict[str, str]] = ({}, {})
         self._topology_cache_at: datetime | None = None
         self._topology_scan_interval = TOPOLOGY_SCAN_INTERVAL
@@ -227,6 +230,7 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "reboot_log": await self.async_get_reboot_log(),
                 "fiber_status": await self.async_get_fiber_status(),
                 "fiber_stats": await self.async_get_fiber_stats(),
+                "fiber_stats_from_homelan": self._use_wan_counters is True,
                 "remote_access": await self.async_is_remote_access(),
                 "topology_via_device": topology_via_device,
                 "topology_repeaters": topology_repeaters,
@@ -644,10 +648,50 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             intf = "ETH0"
         else:
             intf = "veip0"
+
+        # Only verified on Livebox Fibre. External ONTs use a different path (#207).
+        if self.model == 5 and self._use_wan_counters is not False:
+            return await self._async_get_fibre_counters(intf)
         stats: dict[str, Any] = (
             await self._make_request(self.api.nemo.async_get_net_dev_stats, intf)
         ).get("status", {})
         return stats
+
+    async def _async_get_fibre_counters(self, intf: str) -> dict[str, Any]:
+        """Select one counter source per setup to avoid artificial wraps."""
+        # Livebox Fibre can deny getNetDevStats on veip0 over remote access.
+        if self._use_wan_counters is None:
+            try:
+                # Bypass _make_request to distinguish access errors from outages.
+                response = await self.api.nemo.async_get_net_dev_stats(intf)
+            except InsufficientPermissionsError, RetrieveFailed:
+                # Select HomeLan only after it supplies a usable counter.
+                pass
+            except AiosysbusException as error:
+                _LOGGER.error("Error reading %s statistics: %s", intf, error)
+                return {}
+            else:
+                stats = response.get("status")
+                if isinstance(stats, dict) and any(
+                    type(value := stats.get(field)) is int and value >= 0
+                    for field in ("RxBytes", "TxBytes")
+                ):
+                    self._use_wan_counters = False
+                    return stats
+
+        counters = (
+            await self._make_request(self.api.homelan.async_get_wan_counters)
+        ).get("status")
+        if not isinstance(counters, dict):
+            return {}
+        result = {
+            key: value
+            for field, key in (("BytesReceived", "RxBytes"), ("BytesSent", "TxBytes"))
+            if type(value := counters.get(field)) is int and value >= 0
+        }
+        if result:
+            self._use_wan_counters = True
+        return result
 
     async def async_get_wan_status(self) -> dict[str, Any]:
         """Get status."""
