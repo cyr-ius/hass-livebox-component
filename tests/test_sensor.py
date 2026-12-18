@@ -278,6 +278,39 @@ async def test_device_metric_sensors_are_created_for_wifi_clients(
     assert device.identifiers == {(DOMAIN, "AA:BB:CC:DD:EE:FF")}
 
 
+@pytest.mark.parametrize(
+    ("AIOSysbus", "bias", "tx_power"),
+    [
+        ("5", 14, 1.65),
+        ("7", 1.9008, 3.62),
+        ("7.1", 1.8784, 3.48),
+        ("7.2", 1.215, 2.59),
+    ],
+    indirect=["AIOSysbus"],
+)
+async def test_optical_attributes(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+    bias: float,
+    tx_power: float,
+) -> None:
+    """Report laser bias in mA on both sensors and match TX power to its state."""
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    for direction in ("rx", "tx"):
+        state = hass.states.get(
+            f"sensor.{AIOSysbus.__unique_name}_fiber_power_{direction}"
+        )
+        assert state is not None
+        assert state.attributes["Bias (mA)"] == bias
+
+    tx = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_fiber_power_tx")
+    assert tx is not None
+    assert tx.attributes["Tx power (dbm)"] == float(tx.state) == tx_power
+
+
 def test_fiber_rate_attributes_use_gigabits_per_second() -> None:
     """Fiber status rate attributes should match their Gbit/s labels."""
     data = {

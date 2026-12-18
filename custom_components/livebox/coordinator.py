@@ -563,6 +563,11 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # The gpon MIB gives the supply voltage in units of 100 uV (SFF-8472).
         if isinstance(voltage := fiber_status.get("Voltage"), int | float):
             fiber_status["Voltage"] = round(voltage / 10000, 4)
+        # Match the W7 displayONTInfo scale, keeping sub-tenth precision.
+        # Livebox 7 and Nautilus share its raw range. Fibre reports whole mA.
+        bias = fiber_status.get("Bias")
+        if self.model in (7, 7.1, 7.2) and isinstance(bias, int | float):
+            fiber_status["Bias"] = round(bias / 10000, 4)
         return fiber_status
 
     async def async_get_lan(
