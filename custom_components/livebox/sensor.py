@@ -172,6 +172,8 @@ def _get_associated_wifi_device(
     coordinator_data: dict[str, Any], device_key: str
 ) -> dict[str, Any] | None:
     """Return the AP-side payload for a Wi-Fi client when available."""
+    device = coordinator_data.get("devices", {}).get(device_key, {})
+    address = (device.get("PhysAddress") or device_key).lower()
     for lan_device in coordinator_data.get("lan", []):
         if lan_device.get("type") != "Wireless":
             continue
@@ -183,22 +185,24 @@ def _get_associated_wifi_device(
         for associated_device in associated_devices.values():
             if not isinstance(associated_device, dict):
                 continue
-            if associated_device.get("MACAddress") == device_key:
+            mac = associated_device.get("MACAddress")
+            if (
+                associated_device.get("Active", True)
+                and isinstance(mac, str)
+                and mac.lower() == address
+            ):
                 return associated_device
     return None
 
 
 def _get_associated_wifi_metric_value_fn(
-    device_key: str, metric: str, default: Any = None
+    device_key: str, metric: str
 ) -> Callable[..., Any]:
     """Return a sensor value function for AP-side Wi-Fi statistics."""
 
     def value_fn(coordinator_data: dict[str, Any]) -> Any:
         associated_device = _get_associated_wifi_device(coordinator_data, device_key)
-        if associated_device is None:
-            return default
-        value = associated_device.get(metric)
-        return default if value is None else value
+        return associated_device.get(metric) if associated_device else None
 
     return value_fn
 
@@ -227,7 +231,7 @@ DEVICE_SENSOR_TYPES: Final[list[dict[str, Any]]] = [
     {
         "key": "tx_bytes",
         "value_fn_factory": lambda device_key: _get_associated_wifi_metric_value_fn(
-            device_key, "TxBytes", 0
+            device_key, "TxBytes"
         ),
         "native_unit_of_measurement": UnitOfInformation.BYTES,
         "suggested_unit_of_measurement": UnitOfInformation.MEGABYTES,
@@ -237,7 +241,7 @@ DEVICE_SENSOR_TYPES: Final[list[dict[str, Any]]] = [
     {
         "key": "rx_bytes",
         "value_fn_factory": lambda device_key: _get_associated_wifi_metric_value_fn(
-            device_key, "RxBytes", 0
+            device_key, "RxBytes"
         ),
         "native_unit_of_measurement": UnitOfInformation.BYTES,
         "suggested_unit_of_measurement": UnitOfInformation.MEGABYTES,

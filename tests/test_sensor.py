@@ -214,6 +214,62 @@ async def test_rate_sensors_use_megabits_per_second_math(
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_nested_wifi_associations(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+) -> None:
+    """Find the active association by physical address in a nested WLAN MIB."""
+    AIOSysbus.__devices["status"].append(
+        {
+            "Key": "client_1",
+            "Name": "Test client",
+            "PhysAddress": "AA:BB:CC:DD:EE:FF",
+            "Active": True,
+            "Tags": "lan edev mac physical wifi",
+            "InterfaceName": "eth4",
+        }
+    )
+    client = {"MACAddress": "aa:bb:cc:dd:ee:ff", "Active": True, "TxBytes": 0}
+    wlanvap = AIOSysbus.api_raw["NeMo.async_get_MIBs::lan"]["status"]["wlanvap"]
+    wlanvap["wl0"]["AssociatedDevice"] = {
+        "1": {**client, "Active": False, "RxBytes": 42}
+    }
+    wlanvap["eth4"]["AssociatedDevice"] = {"1": client}
+    mibs = AIOSysbus.nemo.async_get_MIBs
+    original = mibs.side_effect
+
+    def nested_mibs(interface: str, params: dict[str, Any]) -> dict[str, Any]:
+        if interface == "lan" and params == {"mibs": "wlanvap"}:
+            return {"status": {"wlanvap": wlanvap}}
+        return original(interface, params)
+
+    mibs.side_effect = nested_mibs
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = config_entry.runtime_data
+
+    def value(metric: str) -> str:
+        entity_id = er.async_get(hass).async_get_entity_id(
+            "sensor", DOMAIN, f"{coordinator.unique_id}_client_1_{metric}"
+        )
+        assert entity_id is not None
+        state = hass.states.get(entity_id)
+        assert state is not None
+        return state.state
+
+    assert value("rx_bytes") == STATE_UNKNOWN
+    assert float(value("tx_bytes")) == 0
+    client["RxBytes"] = 2_000_000
+    await coordinator.async_refresh()
+    assert float(value("rx_bytes")) == 2
+    client["Active"] = False
+    await coordinator.async_refresh()
+    assert value("rx_bytes") == value("tx_bytes") == STATE_UNKNOWN
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
 @pytest.mark.parametrize("AIOSysbus", ["7"], indirect=True)
 async def test_device_metric_sensors_are_created_for_wifi_clients(
     hass: HomeAssistant,
