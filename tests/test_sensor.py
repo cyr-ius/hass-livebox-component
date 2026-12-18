@@ -7,7 +7,7 @@ import homeassistant.helpers.device_registry as dr
 import homeassistant.helpers.entity_registry as er
 import pytest
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import UnitOfDataRate, UnitOfInformation
+from homeassistant.const import STATE_UNKNOWN, UnitOfDataRate, UnitOfInformation
 from homeassistant.core import HomeAssistant, State
 
 from custom_components.livebox.const import CONF_LAN_TRACKING, DOMAIN
@@ -214,6 +214,62 @@ async def test_rate_sensors_use_megabits_per_second_math(
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_nested_wifi_associations(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+) -> None:
+    """Find the active association by physical address in a nested WLAN MIB."""
+    AIOSysbus.__devices["status"].append(
+        {
+            "Key": "client_1",
+            "Name": "Test client",
+            "PhysAddress": "AA:BB:CC:DD:EE:FF",
+            "Active": True,
+            "Tags": "lan edev mac physical wifi",
+            "InterfaceName": "eth4",
+        }
+    )
+    client = {"MACAddress": "aa:bb:cc:dd:ee:ff", "Active": True, "TxBytes": 0}
+    wlanvap = AIOSysbus.api_raw["NeMo.async_get_MIBs::lan"]["status"]["wlanvap"]
+    wlanvap["wl0"]["AssociatedDevice"] = {
+        "1": {**client, "Active": False, "RxBytes": 42}
+    }
+    wlanvap["eth4"]["AssociatedDevice"] = {"1": client}
+    mibs = AIOSysbus.nemo.async_get_MIBs
+    original = mibs.side_effect
+
+    def nested_mibs(interface: str, params: dict[str, Any]) -> dict[str, Any]:
+        if interface == "lan" and params == {"mibs": "wlanvap"}:
+            return {"status": {"wlanvap": wlanvap}}
+        return original(interface, params)
+
+    mibs.side_effect = nested_mibs
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = config_entry.runtime_data
+
+    def value(metric: str) -> str:
+        entity_id = er.async_get(hass).async_get_entity_id(
+            "sensor", DOMAIN, f"{coordinator.unique_id}_client_1_{metric}"
+        )
+        assert entity_id is not None
+        state = hass.states.get(entity_id)
+        assert state is not None
+        return state.state
+
+    assert value("rx_bytes") == STATE_UNKNOWN
+    assert float(value("tx_bytes")) == 0
+    client["RxBytes"] = 2_000_000
+    await coordinator.async_refresh()
+    assert float(value("rx_bytes")) == 2
+    client["Active"] = False
+    await coordinator.async_refresh()
+    assert value("rx_bytes") == value("tx_bytes") == STATE_UNKNOWN
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
 @pytest.mark.parametrize("AIOSysbus", ["7"], indirect=True)
 async def test_device_metric_sensors_are_created_for_wifi_clients(
     hass: HomeAssistant,
@@ -278,6 +334,39 @@ async def test_device_metric_sensors_are_created_for_wifi_clients(
     assert device.identifiers == {(DOMAIN, "AA:BB:CC:DD:EE:FF")}
 
 
+@pytest.mark.parametrize(
+    ("AIOSysbus", "bias", "tx_power"),
+    [
+        ("5", 14, 1.65),
+        ("7", 1.9008, 3.62),
+        ("7.1", 1.8784, 3.48),
+        ("7.2", 1.215, 2.59),
+    ],
+    indirect=["AIOSysbus"],
+)
+async def test_optical_attributes(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+    bias: float,
+    tx_power: float,
+) -> None:
+    """Report laser bias in mA on both sensors and match TX power to its state."""
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    for direction in ("rx", "tx"):
+        state = hass.states.get(
+            f"sensor.{AIOSysbus.__unique_name}_fiber_power_{direction}"
+        )
+        assert state is not None
+        assert state.attributes["Bias (mA)"] == bias
+
+    tx = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_fiber_power_tx")
+    assert tx is not None
+    assert tx.attributes["Tx power (dbm)"] == float(tx.state) == tx_power
+
+
 def test_fiber_rate_attributes_use_gigabits_per_second() -> None:
     """Fiber status rate attributes should match their Gbit/s labels."""
     data = {
@@ -309,6 +398,64 @@ def test_fiber_rate_attributes_use_gigabits_per_second() -> None:
     assert tx_description.attrs["Upstream max rate (Gbps)"](data) == 1.24416
     assert tx_description.attrs["Upstream current rate (Gbps)"](data) == 1.24416
     assert tx_description.attrs["Max bitrate (Gbps)"](data) == 10
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+@pytest.mark.parametrize("AIOSysbus", ["5"], indirect=True)
+async def test_incomplete_counter_samples(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+) -> None:
+    """Missing data must not fabricate a wrap or discard previous wraps."""
+    info = AIOSysbus.api_raw["DeviceInfo.async_get_deviceinfo"]["status"]
+    wifi = AIOSysbus.api_raw["Nmc.async_get_wifi_stats"]["data"]
+    fiber = AIOSysbus.api_raw["NeMo.async_get_net_dev_stats::veip0"]["status"]
+    info["UpTime"] = 100
+    wifi["RxBytes"] = fiber["TxBytes"] = 1_000_000
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    def value(key: str) -> str:
+        state = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_{key}")
+        assert state is not None
+        return state.state
+
+    coordinator = config_entry.runtime_data
+    del wifi["RxBytes"]
+    fiber["TxBytes"] = None
+    await coordinator.async_refresh()
+    assert value("wifi_rx") == value("fiber_tx") == STATE_UNKNOWN
+
+    wifi["RxBytes"] = fiber["TxBytes"] = 2_000_000
+    await coordinator.async_refresh()
+    assert float(value("wifi_rx")) == 2
+    assert float(value("fiber_tx")) == 0.002
+
+    # A reported zero on the same boot is a genuine wrap.
+    wifi["RxBytes"] = 0
+    await coordinator.async_refresh()
+    assert float(value("wifi_rx")) == 2**32 / 1_000_000
+
+    del info["UpTime"]
+    wifi["RxBytes"] = 1_000_000
+    await coordinator.async_refresh()
+    assert value("uptime") == STATE_UNKNOWN
+    assert float(value("wifi_rx")) == (2**32 + 1_000_000) / 1_000_000
+
+    wifi["RxBytes"] = 1
+    await coordinator.async_refresh()
+    assert value("wifi_rx") == STATE_UNKNOWN
+
+    # A reboot can be observed even if the counter is missing in that poll.
+    info["UpTime"] = 0
+    del wifi["RxBytes"]
+    await coordinator.async_refresh()
+    assert value("wifi_rx") == STATE_UNKNOWN
+    info["UpTime"] = 120
+    wifi["RxBytes"] = 0
+    await coordinator.async_refresh()
+    assert float(value("wifi_rx")) == 0
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")

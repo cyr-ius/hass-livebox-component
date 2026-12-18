@@ -66,24 +66,29 @@ def get_rolling_32_bit_value_fn(
     previous_uptime: int = 0
     rolls: int = 0
 
-    def value_fn(coordinator_data: dict[str, Any]) -> int:
-        nonlocal previous_reading
-        nonlocal previous_uptime
-        nonlocal rolls
-        current_uptime: int = coordinator_data.get("infos", {}).get("UpTime") or 0
-        current_reading: int = read_fn(coordinator_data)
+    def value_fn(coordinator_data: dict[str, Any]) -> int | None:
+        nonlocal previous_reading, previous_uptime, rolls
+        current_uptime = find_item(coordinator_data, "infos.UpTime")
+        current_reading: int | None = read_fn(coordinator_data)
 
-        if current_uptime < previous_uptime:
-            # The router has reset, so clear up previous counter value
-            previous_reading = 0
-            rolls = 0
+        if current_uptime is not None:
+            if current_uptime < previous_uptime:
+                # Reset even if this poll lacks the counter.
+                previous_reading = 0
+                rolls = 0
+            previous_uptime = current_uptime
+
+        if current_reading is None:
+            return None
+        if current_uptime is None and current_reading < previous_reading:
+            # Wait for uptime to distinguish a wrap from a reboot.
+            return None
 
         if current_reading < previous_reading:
             _LOGGER.debug("Rolling over 32-bit integer counter")
             rolls += 1
 
         previous_reading = current_reading
-        previous_uptime = current_uptime
 
         return (rolls << 32) + current_reading
 
@@ -167,6 +172,8 @@ def _get_associated_wifi_device(
     coordinator_data: dict[str, Any], device_key: str
 ) -> dict[str, Any] | None:
     """Return the AP-side payload for a Wi-Fi client when available."""
+    device = coordinator_data.get("devices", {}).get(device_key, {})
+    address = (device.get("PhysAddress") or device_key).lower()
     for lan_device in coordinator_data.get("lan", []):
         if lan_device.get("type") != "Wireless":
             continue
@@ -178,22 +185,24 @@ def _get_associated_wifi_device(
         for associated_device in associated_devices.values():
             if not isinstance(associated_device, dict):
                 continue
-            if associated_device.get("MACAddress") == device_key:
+            mac = associated_device.get("MACAddress")
+            if (
+                associated_device.get("Active", True)
+                and isinstance(mac, str)
+                and mac.lower() == address
+            ):
                 return associated_device
     return None
 
 
 def _get_associated_wifi_metric_value_fn(
-    device_key: str, metric: str, default: Any = None
+    device_key: str, metric: str
 ) -> Callable[..., Any]:
     """Return a sensor value function for AP-side Wi-Fi statistics."""
 
     def value_fn(coordinator_data: dict[str, Any]) -> Any:
         associated_device = _get_associated_wifi_device(coordinator_data, device_key)
-        if associated_device is None:
-            return default
-        value = associated_device.get(metric)
-        return default if value is None else value
+        return associated_device.get(metric) if associated_device else None
 
     return value_fn
 
@@ -222,7 +231,7 @@ DEVICE_SENSOR_TYPES: Final[list[dict[str, Any]]] = [
     {
         "key": "tx_bytes",
         "value_fn_factory": lambda device_key: _get_associated_wifi_metric_value_fn(
-            device_key, "TxBytes", 0
+            device_key, "TxBytes"
         ),
         "native_unit_of_measurement": UnitOfInformation.BYTES,
         "suggested_unit_of_measurement": UnitOfInformation.MEGABYTES,
@@ -232,7 +241,7 @@ DEVICE_SENSOR_TYPES: Final[list[dict[str, Any]]] = [
     {
         "key": "rx_bytes",
         "value_fn_factory": lambda device_key: _get_associated_wifi_metric_value_fn(
-            device_key, "RxBytes", 0
+            device_key, "RxBytes"
         ),
         "native_unit_of_measurement": UnitOfInformation.BYTES,
         "suggested_unit_of_measurement": UnitOfInformation.MEGABYTES,
@@ -302,7 +311,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     ),
     LiveboxSensorEntityDescription(
         key="wifi_rx",
-        value_fn=lambda x: find_item(x, "wifi_stats.RxBytes", 0),
+        value_fn=lambda x: find_item(x, "wifi_stats.RxBytes"),
         rolling_32_bit=True,
         native_unit_of_measurement=UnitOfInformation.BYTES,
         suggested_unit_of_measurement=UnitOfInformation.MEGABYTES,
@@ -313,7 +322,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     ),
     LiveboxSensorEntityDescription(
         key="wifi_tx",
-        value_fn=lambda x: find_item(x, "wifi_stats.TxBytes", 0),
+        value_fn=lambda x: find_item(x, "wifi_stats.TxBytes"),
         rolling_32_bit=True,
         native_unit_of_measurement=UnitOfInformation.BYTES,
         suggested_unit_of_measurement=UnitOfInformation.MEGABYTES,
@@ -366,7 +375,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
             "Max bitrate (Gbps)": lambda x: megabits_per_second_to_gigabits_per_second(
                 find_item(x, "fiber_status.MaxBitRateSupported", 0)
             ),
-            "Tx power (dbm)": lambda x: find_item(x, "fiber_status.SignalTxPower"),
+            "Tx power (dbm)": lambda x: _fiber_power_dbm(x, "SignalTxPower"),
             "Temperature (°C)": lambda x: find_item(x, "fiber_status.Temperature"),
             "Voltage (V)": lambda x: find_item(x, "fiber_status.Voltage"),
             "Bias (mA)": _fiber_reading("Bias"),
@@ -375,7 +384,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     ),
     LiveboxSensorEntityDescription(
         key="fiber_tx",
-        value_fn=lambda x: find_item(x, "fiber_stats.TxBytes", 0),
+        value_fn=lambda x: find_item(x, "fiber_stats.TxBytes"),
         rolling_32_bit=True,
         native_unit_of_measurement=UnitOfInformation.BYTES,
         suggested_unit_of_measurement=UnitOfInformation.GIGABYTES,
@@ -386,7 +395,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     ),
     LiveboxSensorEntityDescription(
         key="fiber_rx",
-        value_fn=lambda x: find_item(x, "fiber_stats.RxBytes", 0),
+        value_fn=lambda x: find_item(x, "fiber_stats.RxBytes"),
         rolling_32_bit=True,
         native_unit_of_measurement=UnitOfInformation.BYTES,
         suggested_unit_of_measurement=UnitOfInformation.GIGABYTES,
@@ -456,7 +465,7 @@ SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     LiveboxSensorEntityDescription(
         key="uptime",
         entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda x: find_item(x, "infos.UpTime", 0),
+        value_fn=lambda x: find_item(x, "infos.UpTime"),
         native_unit_of_measurement=UnitOfTime.SECONDS,
         state_class=SensorStateClass.TOTAL,
         device_class=SensorDeviceClass.DURATION,
