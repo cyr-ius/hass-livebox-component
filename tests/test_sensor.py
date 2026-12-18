@@ -96,6 +96,24 @@ async def test_last_reboot_reason_sensor(
     assert state.attributes["Reboots since last upgrade"] == 85
 
 
+@pytest.mark.parametrize("AIOSysbus", ["7.1"], indirect=True)
+async def test_last_reboot_reason_falls_back_to_boot_reason(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+    reboot_log: dict[str, Any],
+) -> None:
+    """An "Unknown" shutdown reason gives way to the boot reason (#412)."""
+    reboot_log["NMC.Reboot.Reboot"]["status"]["133"]["ShutdownReason"] = "Unknown"
+
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get(f"sensor.{AIOSysbus.__unique_name}_last_reboot_reason")
+    assert state is not None
+    assert state.state == "NMC"
+
+
 @pytest.mark.parametrize("AIOSysbus", ["3"], indirect=True)
 async def test_last_reboot_reason_sensor_absent_without_reboot_log(
     hass: HomeAssistant,

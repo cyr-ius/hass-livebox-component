@@ -107,6 +107,36 @@ async def test_reboot_log_handles_single_session(
 
 
 @pytest.mark.usefixtures("AIOSysbus")
+async def test_reboot_log_ignores_unknown_shutdown_reason(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    reboot_log: dict[str, Any],
+) -> None:
+    """A literal "Unknown" shutdown reason is treated as missing (#412)."""
+    reboot_log["NMC.Reboot.Reboot"]["status"]["133"]["ShutdownReason"] = "Unknown"
+
+    result = (await _async_setup(hass, config_entry))["reboot_log"]
+
+    assert result["shutdown_reason"] is None
+    assert result["boot_reason"] == "NMC"
+
+
+@pytest.mark.parametrize("AIOSysbus", ["7.1"], indirect=True)
+async def test_lan_lists_only_gateway_ports(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock | MagicMock,
+) -> None:
+    """Wired clients are not reported as Ethernet ports of the gateway (#412)."""
+    lan = (await _async_setup(hass, config_entry))["lan"]
+
+    ports = {item["name"]: item for item in lan if item["type"] == "Ethernet"}
+    assert set(ports) == {"ETH0", "ETH1", "ETH2", "ETH3", "ETH4"}
+    assert ports["ETH3"]["extra_attributes"]["current_bitrate"] == 1000
+    assert ports["ETH3"]["extra_attributes"]["port_state"] == "forwarding"
+
+
+@pytest.mark.usefixtures("AIOSysbus")
 @pytest.mark.parametrize(
     ("sessions", "counters"), [({}, {}), ([], None), ("", {"BootCounter": 7})]
 )

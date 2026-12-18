@@ -522,11 +522,16 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # is why the gateway went down. BootReason of the current session only
         # says how it came back up.
         previous = (sessions.get(keys[-2]) or {}) if len(keys) > 1 else {}
+        # Some firmwares (Livebox W7) record a literal "Unknown" shutdown
+        # reason: treat it as missing so the boot reason can be used instead.
+        shutdown_reason = previous.get("ShutdownReason")
+        if str(shutdown_reason or "").strip().lower() in ("", "unknown"):
+            shutdown_reason = None
 
         return {
             "boot_date": current.get("BootDate"),
             "boot_reason": current.get("BootReason"),
-            "shutdown_reason": previous.get("ShutdownReason"),
+            "shutdown_reason": shutdown_reason,
             "shutdown_date": previous.get("ShutdownDate"),
             "counters": counters,
         }
@@ -577,7 +582,9 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self_devices = (
             await self._make_request(
                 self.api.devices.async_get_devices,
-                {"expression": {"wifi": "vap && lan", "eth": "eth && lan"}},
+                # `self` keeps the gateway's own ports: wired clients also carry
+                # the `eth` and `lan` tags but have no port state or bit rate.
+                {"expression": {"wifi": "vap && lan", "eth": "self && eth && lan"}},
             )
         ).get("status", {})
 
