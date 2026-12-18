@@ -48,3 +48,74 @@ async def test_config_entry_diagnostics(
         lucky_address = api_raw[f"NeMo.async_lucky_addr_address::{interface}"]
         assert lucky_address["status"] == "**REDACTED**"
     assert api_raw["Time.async_get_time"] == "Exception: boom"
+
+
+@pytest.mark.parametrize("AIOSysbus", ["7"], indirect=True)
+async def test_diagnostics_redact_router_secrets(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock | MagicMock,
+) -> None:
+    """Remote access TLS key, WPS PIN and DHCP authentication are redacted."""
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    # Diagnostics query the router live: replace the replies after setup.
+    AIOSysbus.remoteaccess.async_get = _named(
+        AsyncMock(
+            return_value={
+                "status": {
+                    "Enable": True,
+                    "SSLPrivateKey": "-----BEGIN PRIVATE KEY-----fake",
+                    "SSLPrivateKeyPassword": "fake-key-password",
+                }
+            }
+        ),
+        "RemoteAccess.async_get",
+    )
+    AIOSysbus.nmc.async_get_wifi = _named(
+        AsyncMock(return_value={"status": {"Enable": True, "PINCode": "12345670"}}),
+        "NMC.async_get_wifi",
+    )
+    dhcp_option = {"Tag": 90, "Value": "00000000000000000000fake"}
+    AIOSysbus.nemo.async_get_MIBs = _named(
+        AsyncMock(
+            return_value={
+                "status": {
+                    "dhcp": {
+                        "dhcp_data": {
+                            "SentOption": {"90": dhcp_option},
+                            "ReqOption": {"90": dhcp_option},
+                        }
+                    },
+                    "dhcpv6": {
+                        "dhcpv6_data": {
+                            "SentOption": {"11": dhcp_option},
+                            "ReceivedOption": {"11": dhcp_option},
+                        }
+                    },
+                }
+            }
+        ),
+        "NeMo.async_get_MIBs",
+    )
+
+    result = await get_diagnostics_for_config_entry(hass, hass_client, config_entry)
+
+    api_raw = result["api_raw"]
+    remote_access = api_raw["RemoteAccess.async_get"]["status"]
+    assert remote_access["Enable"] is True
+    assert remote_access["SSLPrivateKey"] == "**REDACTED**"
+    assert remote_access["SSLPrivateKeyPassword"] == "**REDACTED**"
+    assert api_raw["NMC.async_get_wifi"]["status"]["PINCode"] == "**REDACTED**"
+    mibs = api_raw["NeMo.async_get_MIBs::data"]["status"]
+    assert mibs["dhcp"]["dhcp_data"] == {
+        "SentOption": "**REDACTED**",
+        "ReqOption": "**REDACTED**",
+    }
+    assert mibs["dhcpv6"]["dhcpv6_data"] == {
+        "SentOption": "**REDACTED**",
+        "ReceivedOption": "**REDACTED**",
+    }
+    assert "fake" not in str(api_raw)
