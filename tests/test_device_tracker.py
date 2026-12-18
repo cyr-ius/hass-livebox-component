@@ -15,6 +15,7 @@ from homeassistant.helpers import entity_registry as er
 from custom_components.livebox.const import (
     CONF_DISPLAY_DEVICES,
     CONF_LAN_TRACKING,
+    CONF_WAN_ACCESS,
     CONF_WIFI_TRACKING,
     DEFAULT_DISPLAY_DEVICES,
     DISPLAY_DEVICES_ALL,
@@ -514,3 +515,30 @@ async def test_device_tracker_icon_from_device_type(
         entry = registry.async_get(entity_id)
         assert entry is not None, entity_id
         assert entry.translation_key == translation_key
+
+
+@pytest.mark.parametrize("AIOSysbus", ["7"], indirect=True)
+async def test_device_tracker_enabled_without_wan_access_switches(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock | MagicMock,
+) -> None:
+    """Trackers stay enabled when the WAN access switches are turned off (#408)."""
+    AIOSysbus.__devices["status"][69]["Key"] = "AA:BB:CC:DD:04:08"
+    hass.config_entries.async_update_entry(
+        config_entry, options={**config_entry.options, CONF_WAN_ACCESS: False}
+    )
+
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "device_tracker", DOMAIN, "AA:BB:CC:DD:04:08"
+    )
+    assert entity_id is not None
+    entry = er.async_get(hass).async_get(entity_id)
+    assert entry is not None
+    assert entry.disabled_by is None
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert state.state == STATE_HOME

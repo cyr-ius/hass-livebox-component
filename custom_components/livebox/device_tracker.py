@@ -169,6 +169,9 @@ class LiveboxDeviceScannerEntity(LiveboxEntity, ScannerEntity):
     """Represent a tracked device."""
 
     _attr_name = None
+    # Home Assistant creates ScannerEntity trackers disabled by default; here
+    # the user already picked which devices to track in the options (#408).
+    _attr_entity_registry_enabled_default = True
 
     def __init__(
         self,
