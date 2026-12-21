@@ -285,6 +285,28 @@ DEVICE_SENSOR_TYPES: Final[list[dict[str, Any]]] = [
 ]
 
 
+def _get_device_traffic_value_fn(device_key: str, field: str) -> Callable[..., Any]:
+    """Return a sensor value function for HomeLan per-device traffic."""
+    return lambda data: find_item(data, f"devices_traffic.{device_key}.{field}")
+
+
+# HomeLan per-device traffic, wired and Wi-Fi: polled only while enabled.
+DEVICE_TRAFFIC_SENSOR_TYPES: Final[list[dict[str, Any]]] = [
+    {
+        "key": "traffic_download_rate",
+        "value_fn_factory": lambda device_key: _get_device_traffic_value_fn(
+            device_key, "rate_rx"
+        ),
+    },
+    {
+        "key": "traffic_upload_rate",
+        "value_fn_factory": lambda device_key: _get_device_traffic_value_fn(
+            device_key, "rate_tx"
+        ),
+    },
+]
+
+
 SENSOR_TYPES: Final[list[LiveboxSensorEntityDescription]] = [
     LiveboxSensorEntityDescription(
         key="down",
@@ -555,6 +577,10 @@ async def async_setup_entry(
         )
     )
 
+    # Traffic sensors appear once the router reports per-device recording,
+    # which may only be known after a later update.
+    entry.async_on_unload(coordinator.async_add_listener(_async_update_device_sensors))
+
     _async_update_device_sensors()
     async_add_entities(entities)
 
@@ -566,13 +592,45 @@ def async_add_new_device_entities(
     tracked: set[str],
 ) -> None:
     """Add per-device sensor entities from the router."""
-    new_entities = []
+    new_entities: list[LiveboxDeviceSensor] = []
+
+    traffic_supported = coordinator.data.get("devices_traffic") is not None
 
     for device_key, device in coordinator.data.get("devices", {}).items():
-        if not is_wireless_device(device):
-            continue
         device_name = device.get("Name") or device_key
         device_key_fragment = _normalize_device_key(device_key)
+
+        if traffic_supported:
+            for template in DEVICE_TRAFFIC_SENSOR_TYPES:
+                entity_key = f"{device_key_fragment}_{template['key']}"
+                if entity_key in tracked:
+                    continue
+                new_entities.append(
+                    LiveboxDeviceTrafficSensor(
+                        coordinator,
+                        LiveboxDeviceSensorEntityDescription(
+                            key=entity_key,
+                            translation_key=template["key"],
+                            value_fn=template["value_fn_factory"](device_key),
+                            native_unit_of_measurement=(
+                                UnitOfDataRate.MEGABITS_PER_SECOND
+                            ),
+                            suggested_unit_of_measurement=(
+                                UnitOfDataRate.MEGABITS_PER_SECOND
+                            ),
+                            state_class=SensorStateClass.MEASUREMENT,
+                            device_class=SensorDeviceClass.DATA_RATE,
+                            entity_category=EntityCategory.DIAGNOSTIC,
+                            entity_registry_enabled_default=False,
+                        ),
+                        device_key=device_key,
+                        device_name=device_name,
+                    )
+                )
+                tracked.add(entity_key)
+
+        if not is_wireless_device(device):
+            continue
 
         for template in DEVICE_SENSOR_TYPES:
             entity_key = f"{device_key_fragment}_{template['key']}"
@@ -646,3 +704,29 @@ class LiveboxDeviceSensor(LiveboxSensor):
         self._attr_device_info = DeviceInfo(
             name=device_name, identifiers={(DOMAIN, device_key)}
         )
+
+
+class LiveboxDeviceTrafficSensor(LiveboxDeviceSensor):
+    """Per-device traffic sensor: the router is polled only while it is enabled."""
+
+    def __init__(
+        self,
+        coordinator: LiveboxDataUpdateCoordinator,
+        description: LiveboxDeviceSensorEntityDescription,
+        device_key: str,
+        device_name: str,
+    ) -> None:
+        """Initialize the sensor."""
+        super().__init__(coordinator, description, device_key, device_name)
+        self._device_key = device_key
+
+    async def async_added_to_hass(self) -> None:
+        """Start polling the device traffic."""
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            self.coordinator.async_track_device_traffic(self._device_key)
+        )
+        traffic = self.coordinator.data.get("devices_traffic") or {}
+        if self._device_key not in traffic:
+            # Fetch the first reading now rather than at the next poll.
+            await self.coordinator.async_request_refresh()

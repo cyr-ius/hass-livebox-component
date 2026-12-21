@@ -16,7 +16,7 @@ from aiosysbus.exceptions import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT, CONF_USERNAME
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
@@ -92,6 +92,11 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.model: int | float | None = None
         self._reboot_log_supported = True
         self._use_wan_counters: bool | None = None
+        # HomeLan per-device recording: None until checked, then the reading
+        # interval in seconds, or 0 when the router does not record devices.
+        self._devices_traffic_interval: int | None = None
+        # Device keys whose traffic sensors are enabled: only those are polled.
+        self._traffic_devices: set[str] = set()
         self._topology_cache: tuple[dict[str, str], dict[str, str]] = ({}, {})
         self._topology_cache_at: datetime | None = None
         self._topology_scan_interval = TOPOLOGY_SCAN_INTERVAL
@@ -238,6 +243,7 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "upnp": await self.async_get_port_forwarding(),
                 **await self.async_get_dhcp_leases(),
                 "stats": await self.async_get_results(),
+                "devices_traffic": await self.async_get_devices_traffic(devices),
             }
             await self._async_save_session()
             return data
@@ -860,6 +866,88 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 }
             )
         return results
+
+    @callback
+    def async_track_device_traffic(self, device_key: str) -> Callable[[], None]:
+        """Poll the traffic of a device until the returned callback is called."""
+        self._traffic_devices.add(device_key)
+
+        @callback
+        def _untrack() -> None:
+            self._traffic_devices.discard(device_key)
+
+        return _untrack
+
+    async def _async_get_devices_traffic_interval(self) -> int:
+        """Return the per-device reading interval, 0 if devices are not recorded."""
+        if self._devices_traffic_interval is not None:
+            return self._devices_traffic_interval
+        self._devices_traffic_interval = 0
+        try:
+            status = await self.api.homelan.async_get_devices_status()
+            if not isinstance(status, dict) or status.get("status") is not True:
+                return 0
+            interval = await self.api.homelan.async_get_devices_reading_interval()
+        except AiosysbusException as error:
+            _LOGGER.debug("Per-device traffic is not available: %s", error)
+            if not _is_object_not_found(error):
+                # Transient failure: check again on the next update.
+                self._devices_traffic_interval = None
+            return 0
+        value = interval.get("status") if isinstance(interval, dict) else None
+        self._devices_traffic_interval = (
+            value if isinstance(value, int) and value > 0 else 30
+        )
+        return self._devices_traffic_interval
+
+    async def async_get_devices_traffic(
+        self, devices: dict[str, Any]
+    ) -> dict[str, Any] | None:
+        """Get the traffic of devices with an enabled sensor, None if unsupported."""
+        if not (interval := await self._async_get_devices_traffic_interval()):
+            return None
+
+        # Rx_Counter and Tx_Counter are bits counted over one reading interval,
+        # seen from the device: Rx is received by it, Tx is sent by it.
+        bits_to_mbit_per_second = 1 / interval / 1000000
+        traffic: dict[str, Any] = {}
+        for device_key in sorted(self._traffic_devices):
+            if (device := devices.get(device_key)) is None:
+                continue
+            mac = device.get("PhysAddress") or device_key
+            data = (
+                await self._make_request(
+                    self.api.homelan.async_get_devices_results,
+                    {"DeviceName": mac, "NumberOfReadings": 1},
+                )
+            ).get("status", {})
+            if not isinstance(data, dict):
+                continue
+            result: dict[str, Any] = next(
+                (
+                    value
+                    for name, value in data.items()
+                    if isinstance(name, str) and name.lower() == mac.lower()
+                ),
+                {},
+            )
+            readings = [
+                reading
+                for reading in (result or {}).get("Traffic", [])
+                if isinstance(reading, dict)
+            ]
+            if not readings:
+                continue
+            reading = max(readings, key=lambda item: item.get("Timestamp", 0))
+            traffic[device_key] = {
+                "rate_rx": round(
+                    reading.get("Rx_Counter", 0) * bits_to_mbit_per_second, 2
+                ),
+                "rate_tx": round(
+                    reading.get("Tx_Counter", 0) * bits_to_mbit_per_second, 2
+                ),
+            }
+        return traffic
 
     @property
     def has_ont(self) -> bool:

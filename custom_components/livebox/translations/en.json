@@ -232,6 +232,12 @@
       },
       "signal_noise_ratio": {
         "name": "Signal noise ratio"
+      },
+      "traffic_download_rate": {
+        "name": "Download traffic"
+      },
+      "traffic_upload_rate": {
+        "name": "Upload traffic"
       }
     },
     "switch": {

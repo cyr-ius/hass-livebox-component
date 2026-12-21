@@ -105,6 +105,12 @@
       },
       "rx_bytes": {
         "default": "mdi:download-network"
+      },
+      "traffic_download_rate": {
+        "default": "mdi:download-network"
+      },
+      "traffic_upload_rate": {
+        "default": "mdi:upload-network"
       }
     },
     "switch": {

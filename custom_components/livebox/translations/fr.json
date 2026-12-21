@@ -232,6 +232,12 @@
       },
       "signal_noise_ratio": {
         "name": "Rapport signal/bruit"
+      },
+      "traffic_download_rate": {
+        "name": "Trafic descendant"
+      },
+      "traffic_upload_rate": {
+        "name": "Trafic montant"
       }
     },
     "switch": {
