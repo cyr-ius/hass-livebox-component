@@ -224,9 +224,24 @@ def mock_router(
         instance.homelan.async_get_results = AsyncMock(
             return_value=api.get("HomeLan.async_get_results", {})
         )
-        # instance.homelan.async_get_devices_results = AsyncMock(
-        #     return_value=INFO
-        # )  # take 13s
+        api.setdefault("HomeLan.async_get_devices_results", {"status": {}})
+
+        async def _mock_devices_results(
+            conf: dict[str, Any] | None = None,
+        ) -> dict[str, Any]:
+            results = api["HomeLan.async_get_devices_results"].get("status", {})
+            name = (conf or {}).get("DeviceName")
+            return {
+                "status": {
+                    key: value
+                    for key, value in results.items()
+                    if name is None or key == name
+                }
+            }
+
+        instance.homelan.async_get_devices_results = AsyncMock(
+            side_effect=_mock_devices_results
+        )
         instance.homelan.async_get_maxnumber_records = AsyncMock(
             return_value=api["HomeLan.async_get_maxnumber_records"]
         )

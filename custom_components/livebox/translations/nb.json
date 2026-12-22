@@ -232,6 +232,12 @@
       },
       "signal_noise_ratio": {
         "name": "Signal/støy-forhold"
+      },
+      "traffic_download_rate": {
+        "name": "Nedlastingstrafikk"
+      },
+      "traffic_upload_rate": {
+        "name": "Opplastingstrafikk"
       }
     },
     "switch": {
