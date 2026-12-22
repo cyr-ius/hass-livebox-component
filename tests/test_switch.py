@@ -68,6 +68,63 @@ async def test_switch_wifi(
     assert state.state == STATE_ON
 
 
+@pytest.mark.parametrize("AIOSysbus", ["7", "7.1", "7.2"], indirect=True)
+async def test_switch_wifi_turn_on_enables_disabled_radios(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+) -> None:
+    """Turning the Wi-Fi on also enables the disabled radios, like the web UI."""
+    lan_mibs = AIOSysbus.api_raw["NeMo.async_get_MIBs::lan"]["status"]
+    radios = list(lan_mibs["wlanradio"])
+    for radio in radios:
+        lan_mibs["base"][radio]["Enable"] = False
+
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    await hass.services.async_call(
+        Platform.SWITCH,
+        "turn_on",
+        {ATTR_ENTITY_ID: f"switch.{AIOSysbus.__unique_name}_wifi"},
+        blocking=True,
+    )
+
+    AIOSysbus.nmc.async_set_wifi.assert_awaited_with({"Enable": True, "Status": True})
+    AIOSysbus.nemo.async_set_wlan_config.assert_awaited_once_with(
+        radios[0],
+        {
+            "mibs": {
+                "penable": {
+                    radio: {"Enable": True, "PersistentEnable": True}
+                    for radio in radios
+                }
+            }
+        },
+    )
+
+
+@pytest.mark.parametrize("AIOSysbus", ["3", "7.2"], indirect=True)
+async def test_switch_wifi_turn_on_leaves_radios_alone(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock,
+) -> None:
+    """No radio call when the radios are already on or the model lacks that UI."""
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    await hass.services.async_call(
+        Platform.SWITCH,
+        "turn_on",
+        {ATTR_ENTITY_ID: f"switch.{AIOSysbus.__unique_name}_wifi"},
+        blocking=True,
+    )
+
+    AIOSysbus.nmc.async_set_wifi.assert_awaited_with({"Enable": True, "Status": True})
+    AIOSysbus.nemo.async_set_wlan_config.assert_not_awaited()
+
+
 @pytest.mark.parametrize(
     ("status", "expected"),
     [

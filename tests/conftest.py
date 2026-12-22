@@ -167,6 +167,7 @@ def mock_router(
             return_value=api["NeMo.async_get_dsl0_line_stats"]
         )
         instance.nemo.async_wifi = AsyncMock()
+        instance.nemo.async_set_wlan_config = AsyncMock()
 
         instance.sfp.async_get = AsyncMock(return_value=api["SFP.async_get"])
 
