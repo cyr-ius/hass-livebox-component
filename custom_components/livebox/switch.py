@@ -1,7 +1,7 @@
 """Sensor for Livebox router."""
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Final
 
 from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
@@ -27,6 +27,39 @@ class LiveboxSwitchEntityDescription(SwitchEntityDescription):
     value_fn: Callable[..., Any]
     turn_on: Callable[..., Any]
     turn_off: Callable[..., Any]
+
+
+async def async_turn_on_wifi_and_radios(api: Any) -> None:
+    """Turn the Wi-Fi on, radios included, like the Livebox web UI does.
+
+    ``NMC.Wifi.set`` only switches the global Wi-Fi state. On Livebox 6/7/W7/
+    Nautilus the radios can stay disabled (``DeepPowerDown``) afterwards, so
+    the Wi-Fi never comes back. The web UI "Antennas" page then enables the
+    radios with ``NeMo.Intf.<radio>.setWLANConfig``: do the same for the
+    radios that are still disabled.
+    """
+    await api.nmc.async_set_wifi({"Enable": True, "Status": True})
+    response = await api.nemo.async_get_MIBs("lan", {"mibs": "base wlanradio"})
+    mibs = response.get("status") or {}
+    base = mibs.get("base") or {}
+    radios = [
+        radio
+        for radio in mibs.get("wlanradio") or {}
+        if (base.get(radio) or {}).get("Enable") is False
+    ]
+    if not radios:
+        return
+    await api.nemo.async_set_wlan_config(
+        radios[0],
+        {
+            "mibs": {
+                "penable": {
+                    radio: {"Enable": True, "PersistentEnable": True}
+                    for radio in radios
+                }
+            }
+        },
+    )
 
 
 SWITCH_TYPES: Final[tuple[LiveboxSwitchEntityDescription, ...]] = (
@@ -64,6 +97,15 @@ SWITCH_TYPES_5: Final[tuple[LiveboxSwitchEntityDescription, ...]] = (
 )
 
 
+# Models whose web UI also drives the radios (rad2g0, rad5g0, ...).
+MODELS_WITH_RADIO_CONTROL: Final = {6, 7, 7.1, 7.2}
+
+SWITCH_TYPES_RADIOS: Final[tuple[LiveboxSwitchEntityDescription, ...]] = (
+    replace(SWITCH_TYPES[0], turn_on=async_turn_on_wifi_and_radios),
+    *SWITCH_TYPES[1:],
+)
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: LiveboxConfigEntry,
@@ -71,7 +113,12 @@ async def async_setup_entry(
 ) -> None:
     """Set up the sensors."""
     coordinator = entry.runtime_data
-    switchs_description = SWITCH_TYPES_5 if coordinator.model == 5 else SWITCH_TYPES
+    if coordinator.model == 5:
+        switchs_description = SWITCH_TYPES_5
+    elif coordinator.model in MODELS_WITH_RADIO_CONTROL:
+        switchs_description = SWITCH_TYPES_RADIOS
+    else:
+        switchs_description = SWITCH_TYPES
     entities = [
         LiveboxSwitch(coordinator, description) for description in switchs_description
     ]
