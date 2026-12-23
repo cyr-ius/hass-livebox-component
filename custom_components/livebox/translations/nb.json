@@ -77,14 +77,16 @@
           "wifi_tracking": "Trådløs sporing",
           "timeout_tracking": "Tidsavbrudd for borte",
           "device_tracker_mode": "Enheter som skal spores",
-          "wan_access_switches": "Brytere for WAN-tilgang"
+          "wan_access_switches": "Brytere for WAN-tilgang",
+          "push_events": "Direkteoppdateringer (eksperimentelt)"
         },
         "data_description": {
           "lan_tracking": "Oppretter en enhetssporer for hver enhet tilkoblet med kabel.",
           "wifi_tracking": "Oppretter en enhetssporer for hver enhet tilkoblet over Wi-Fi.",
           "timeout_tracking": "Forsinkelse i sekunder før en frakoblet enhet regnes som borte.",
           "device_tracker_mode": "Spor bare enheter som er tilkoblet nå, eller alle enheter Liveboxen kjenner til.",
-          "wan_access_switches": "Oppretter en bryter for hver enhet for å blokkere eller tillate Internett-tilgangen. Når den er av, hentes ikke tidsplanene fra Liveboxen, og eksisterende brytere fjernes sammen med tilpasningene deres."
+          "wan_access_switches": "Oppretter en bryter for hver enhet for å blokkere eller tillate Internett-tilgangen. Når den er av, hentes ikke tidsplanene fra Liveboxen, og eksisterende brytere fjernes sammen med tilpasningene deres.",
+          "push_events": "Lytter til hendelser fra Liveboxen for å oppdage tilkoblede og frakoblede enheter i løpet av noen sekunder. De vanlige oppdateringene beholdes."
         }
       }
     }
