@@ -68,6 +68,7 @@ You can use the Configure button to change the following options:
   - All devices: active and inactive devices known by the Livebox
   - Active devices only: devices currently connected (that have an IP address)
 - WAN access switches (default: **Yes**): create a switch per device to block or allow its Internet access. When turned off, the Livebox schedules are no longer polled (one request per device at each update) and the existing switches are removed, along with their customizations (entity ID, name, area, aliases).
+- Live updates (experimental, default: **No**): listen to the events of the Livebox to detect connected and disconnected devices within a few seconds, instead of waiting for the next update. Tested on a Livebox 6 only; when a Livebox does not support it, the regular updates are used.
 
 ### Supported routers
 
@@ -127,7 +128,7 @@ Devices connected for the first time are added automatically, with their entitie
 
 ## Presence detection
 
-Device trackers report whether a device is connected to the Livebox. The Livebox waits for some time before marking a device as inactive, so a device appears as "away" 1 or 2 minutes after it left, plus the **Away timeout** option. Newly connected devices are reported immediately and appear as "home" at the next refresh.
+Device trackers report whether a device is connected to the Livebox. The Livebox waits for some time before marking a device as inactive, so a device appears as "away" 1 or 2 minutes after it left, plus the **Away timeout** option. Newly connected devices are reported immediately and appear as "home" at the next refresh, or within a few seconds with the **Live updates** option. The **Away timeout** always applies.
 
 ## Use cases
 

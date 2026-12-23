@@ -314,10 +314,14 @@ async def async_get_config_entry_diagnostics(
     api_raw: dict[str, Any] = {}
 
     # First, so that the user knows when to connect or disconnect a device.
+    # The integration would take a part of the events of the channel.
+    await coordinator.async_stop_listening()
     try:
         events: Any = await _async_capture_events(coordinator.api)
     except Exception as err:  # pylint: disable=broad-exception-caught
         events = f"Exception: {err}"
+    finally:
+        coordinator.async_start_listening()
 
     for api_method in api_methods:
         call_args: list[Any] = []

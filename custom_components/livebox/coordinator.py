@@ -20,6 +20,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
+from homeassistant.helpers.debounce import Debouncer
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
@@ -29,12 +30,14 @@ from homeassistant.util.dt import DEFAULT_TIME_ZONE, UTC
 from .const import (
     CONF_DISPLAY_DEVICES,
     CONF_LAN_TRACKING,
+    CONF_PUSH_EVENTS,
     CONF_USE_TLS,
     CONF_VERIFY_TLS,
     CONF_WAN_ACCESS,
     CONF_WIFI_TRACKING,
     DEFAULT_DISPLAY_DEVICES,
     DEFAULT_LAN_TRACKING,
+    DEFAULT_PUSH_EVENTS,
     DEFAULT_WAN_ACCESS,
     DEFAULT_WIFI_TRACKING,
     DISPLAY_DEVICES_ALL,
@@ -49,6 +52,11 @@ TOPOLOGY_SCAN_INTERVAL = timedelta(minutes=5)
 TOPOLOGY_SCAN_INTERVAL_NO_REPEATERS = timedelta(hours=24)
 TOPOLOGY_BUILD_TIMEOUT = 30
 SESSION_STORE_VERSION = 1
+EVENT_HANDLERS = ["Devices.Device"]
+# Groups the events of a device, e.g. when it moves to another Wi-Fi band.
+EVENTS_COOLDOWN = 1
+EVENTS_RETRY_DELAY = 5
+EVENTS_MAX_RETRY_DELAY = 300
 # Sysbus error code returned when the requested object does not exist.
 OBJECT_NOT_FOUND = 196618
 # Models whose optical termination (ONT) is an external box: the gateway
@@ -62,6 +70,27 @@ def _is_object_not_found(error: AiosysbusException) -> bool:
     return isinstance(details, list) and any(
         isinstance(item, dict) and item.get("error") == OBJECT_NOT_FOUND
         for item in details
+    )
+
+
+def _is_connection_event(event: dict[str, Any]) -> bool:
+    """Return True when an event may change the list of connected devices.
+
+    The channel also carries frequent events (statistics, signal, ...), which
+    are left to the regular updates.
+    """
+    data = event.get("data")
+    content = data.get("object") if isinstance(data, dict) else None
+    if not isinstance(content, dict):
+        return False
+    reason = str(content.get("reason", ""))
+    if reason.endswith(("device_added", "device_deleted")):
+        return True
+    attributes = content.get("attributes")
+    return (
+        reason != "Statistics"
+        and isinstance(attributes, dict)
+        and not attributes.keys().isdisjoint({"Active", "IPAddress"})
     )
 
 
@@ -105,6 +134,10 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             hass, SESSION_STORE_VERSION, f"{DOMAIN}_session.{config_entry.entry_id}"
         )
         self._saved_session: dict[str, Any] | None = None
+        self._events_task: asyncio.Task[None] | None = None
+        self._events_debouncer: Debouncer[Any] | None = None
+        # Incremented each time an event refreshed the devices.
+        self._devices_revision = 0
 
     async def _async_setup(self) -> None:
         """Coordinator setup."""
@@ -150,6 +183,8 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def async_logout(self) -> None:
         """Release the session, the Livebox accepts a limited number of them."""
+        # Before the release: the listener would open a new session.
+        await self.async_stop_listening()
         try:
             async with asyncio.timeout(LOGOUT_TIMEOUT):
                 await self.api.async_logout()
@@ -157,6 +192,83 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             _LOGGER.debug("Failed to release the Livebox session: %s", error)
         self._saved_session = None
         await self._session_store.async_remove()
+
+    @callback
+    def async_start_listening(self) -> None:
+        """Listen to the events of the Livebox, when the option is on."""
+        if self._events_task is not None or not self.config_entry.options.get(
+            CONF_PUSH_EVENTS, DEFAULT_PUSH_EVENTS
+        ):
+            return
+        self._events_debouncer = Debouncer(
+            self.hass,
+            _LOGGER,
+            cooldown=EVENTS_COOLDOWN,
+            immediate=False,
+            function=self._async_refresh_devices,
+            background=True,
+        )
+        self.api.event_channel.register_callback(self._handle_event)
+        self._events_task = self.config_entry.async_create_background_task(
+            self.hass, self._async_listen(), f"{DOMAIN} events"
+        )
+
+    async def async_stop_listening(self) -> None:
+        """Stop listening to the events of the Livebox."""
+        if self._events_debouncer is not None:
+            self._events_debouncer.async_shutdown()
+            self._events_debouncer = None
+        if self._events_task is not None:
+            task, self._events_task = self._events_task, None
+            self.api.event_channel.unregister_callback(self._handle_event)
+            task.cancel()
+            await asyncio.wait({task}, timeout=LOGOUT_TIMEOUT)
+
+    async def _async_listen(self) -> None:
+        """Listen to the events, and open the channel again when it is lost.
+
+        Meanwhile, the regular updates keep the devices up to date.
+        """
+        delay = EVENTS_RETRY_DELAY
+        while True:
+            start = self.hass.loop.time()
+            try:
+                await self.api.event_channel.async_listen(EVENT_HANDLERS)
+            except AiosysbusException as error:
+                # aiosysbus turns a cancellation during the login into an error.
+                if (task := asyncio.current_task()) and task.cancelling():
+                    return
+                if self.hass.loop.time() - start > EVENTS_MAX_RETRY_DELAY:
+                    delay = EVENTS_RETRY_DELAY
+                _LOGGER.debug("Events lost, retry in %s s: %s", delay, error)
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, EVENTS_MAX_RETRY_DELAY)
+
+    @callback
+    def _handle_event(self, event: dict[str, Any]) -> None:
+        """Schedule a refresh of the devices when a connection changed."""
+        if self._events_debouncer is not None and _is_connection_event(event):
+            self._events_debouncer.async_schedule_call()
+
+    async def _async_refresh_devices(self) -> None:
+        """Refresh the devices only, between two regular updates."""
+        devices, device_counters = await self.async_get_devices(
+            self.config_entry.options.get(CONF_LAN_TRACKING, DEFAULT_LAN_TRACKING),
+            self.config_entry.options.get(CONF_WIFI_TRACKING, DEFAULT_WIFI_TRACKING),
+            set(self.data["topology_repeaters"]),
+        )
+        if not devices:
+            # Also the result of a failed request: leave it to the next update.
+            return
+        await self.async_detect_new_dvices(devices)
+        self._devices_revision += 1
+        self.data.update(
+            devices=devices,
+            count_wired_devices=device_counters["wired"],
+            count_wireless_devices=device_counters["wireless"],
+        )
+        # async_set_updated_data would postpone the next regular update.
+        self.async_update_listeners()
 
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch data."""
@@ -205,6 +317,7 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 CONF_WAN_ACCESS, DEFAULT_WAN_ACCESS
             )
             topology_via_device, topology_repeaters = await self.async_get_topology()
+            devices_revision = self._devices_revision
             devices, device_counters = await self.async_get_devices(
                 lan_tracking, wifi_tracking, set(topology_repeaters)
             )
@@ -245,6 +358,10 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "stats": await self.async_get_results(),
                 "devices_traffic": await self.async_get_devices_traffic(devices),
             }
+            if self._devices_revision != devices_revision:
+                # An event refreshed the devices during this update.
+                for key in ("devices", "count_wired_devices", "count_wireless_devices"):
+                    data[key] = self.data[key]
             await self._async_save_session()
             return data
         except AuthenticationFailed as error:

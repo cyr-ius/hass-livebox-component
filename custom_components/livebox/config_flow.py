@@ -31,6 +31,7 @@ from homeassistant.helpers.service_info.ssdp import ATTR_UPNP_SERIAL, SsdpServic
 from .const import (
     CONF_DISPLAY_DEVICES,
     CONF_LAN_TRACKING,
+    CONF_PUSH_EVENTS,
     CONF_TRACKING_TIMEOUT,
     CONF_USE_TLS,
     CONF_VERIFY_TLS,
@@ -40,6 +41,7 @@ from .const import (
     DEFAULT_HOST,
     DEFAULT_LAN_TRACKING,
     DEFAULT_PORT,
+    DEFAULT_PUSH_EVENTS,
     DEFAULT_TRACKING_TIMEOUT,
     DEFAULT_USERNAME,
     DEFAULT_WAN_ACCESS,
@@ -271,6 +273,9 @@ class LiveboxOptionsFlowHandler(config_entries.OptionsFlowWithReload):
                             )
                         ),
                         vol.Required(CONF_WAN_ACCESS, default=DEFAULT_WAN_ACCESS): bool,
+                        vol.Required(
+                            CONF_PUSH_EVENTS, default=DEFAULT_PUSH_EVENTS
+                        ): bool,
                     },
                 ),
                 self.config_entry.options,
