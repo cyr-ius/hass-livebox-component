@@ -29,7 +29,7 @@ from .const import (
     MOCK_REBOOT_LOG,
     MOCK_USER_INPUT,
 )
-from .helpers import devices_response, load_api_fixture
+from .helpers import devices_response, load_api_fixture, object_not_found
 
 
 @pytest.fixture(autouse=True)
@@ -209,6 +209,11 @@ def mock_router(
             return_value=api["DynDNS.async_get_global_enable"]
         )
         # instance.event.async_get_events = AsyncMock(return_value=INFO)  # take 10s
+        # Refused by default, so that the diagnostics do not listen for long.
+        instance.event_channel.channel_id = None
+        instance.event_channel.async_poll = AsyncMock(
+            side_effect=object_not_found("eventmanager")
+        )
         instance.userinterface.async_get_language = AsyncMock(
             return_value=api["UserInterface.async_get_language"]
         )

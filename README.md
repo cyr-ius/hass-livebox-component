@@ -206,6 +206,8 @@ Entity IDs depend on the model of your Livebox (here a Livebox 7): check them in
 
 To report a problem, enable the debug logs from the Livebox entry menu (**Enable debug logging**), reproduce it, then attach the logs and the diagnostics (**Download diagnostics**) to an [issue](https://github.com/cyr-ius/hass-livebox-component/issues). Passwords, serial numbers and MAC addresses are removed from the diagnostics.
 
+The diagnostics start by listening to the events of the Livebox for 30 seconds, so the download takes a while. For a report about device detection, connect or disconnect a device (e.g. turn the Wi-Fi of a phone off, then on) during these 30 seconds: what the Livebox sends is in the `events` section. Device names are not removed.
+
 ## Actions
 
 ### `livebox.remove_call_missed`

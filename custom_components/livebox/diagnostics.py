@@ -1,9 +1,13 @@
 """Diagnostics support for Livebox."""
 
 import logging
+import re
+from collections.abc import Callable
+from ipaddress import ip_address
 from time import time
 from typing import Any
 
+from aiosysbus.exceptions import AiosysbusException, TimeoutExceededError
 from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -114,6 +118,72 @@ TO_REDACT = {
 }
 
 _LOGGER = logging.getLogger(__name__)
+
+# Events pushed by the router while the diagnostics are built (issue #419).
+EVENT_HANDLERS = ["Devices.Device"]
+EVENTS_CAPTURE_DURATION = 30
+EVENTS_POLL_TIMEOUT = 10
+EVENTS_MAX_POLLS = 50
+
+_MAC_RE = re.compile(
+    r"(?<![0-9A-Fa-f:])[0-9A-Fa-f]{2}(?:[:_-][0-9A-Fa-f]{2}){5}(?![0-9A-Fa-f:])"
+)
+_IP_RE = re.compile(r"\d{1,3}(?:\.\d{1,3}){3}|[0-9A-Fa-f]*:[0-9A-Fa-f:]+")
+
+
+def _mask_addresses(data: Any) -> Any:
+    """Replace MAC and IP addresses by aliases, in the keys and texts of events.
+
+    Event handlers and keys hold addresses, which async_redact_data does not
+    see. An address keeps the same alias, so events can still be correlated.
+    """
+    aliases: dict[str, str] = {}
+
+    def _alias(kind: str) -> Callable[[re.Match[str]], str]:
+        def _replace(match: re.Match[str]) -> str:
+            address = match[0].upper()
+            if kind == "IP":
+                try:
+                    ip_address(address)
+                except ValueError:  # a time, a version, ...
+                    return match[0]
+            return aliases.setdefault(address, f"**{kind}_{len(aliases) + 1}**")
+
+        return _replace
+
+    def _mask(value: Any) -> Any:
+        if isinstance(value, dict):
+            return {_mask(key): _mask(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [_mask(item) for item in value]
+        if isinstance(value, str):
+            return _IP_RE.sub(_alias("IP"), _MAC_RE.sub(_alias("MAC"), value))
+        return value
+
+    return _mask(data)
+
+
+async def _async_capture_events(api: Any) -> list[dict[str, Any]]:
+    """Listen to the event channel for a while and return each response."""
+    polls: list[dict[str, Any]] = []
+    capture_end = time() + EVENTS_CAPTURE_DURATION
+    while (remaining := capture_end - time()) > 0 and len(polls) < EVENTS_MAX_POLLS:
+        start = time()
+        poll: dict[str, Any] = {}
+        polls.append(poll)
+        try:
+            poll["events"] = await api.event_channel.async_poll(
+                EVENT_HANDLERS, timeout=min(EVENTS_POLL_TIMEOUT, remaining)
+            )
+        except TimeoutExceededError:
+            poll["timeout"] = True
+        except AiosysbusException as err:
+            poll["error"] = str(err)
+            break
+        finally:
+            poll["channel_open"] = api.event_channel.channel_id is not None
+            poll["elapsed"] = round(time() - start, 2)
+    return _mask_addresses(polls)  # type: ignore[no-any-return]
 
 
 async def async_get_config_entry_diagnostics(
@@ -242,6 +312,13 @@ async def async_get_config_entry_diagnostics(
     _LOGGER.debug("Start building diagnostics data...")
     build_start = time()
     api_raw: dict[str, Any] = {}
+
+    # First, so that the user knows when to connect or disconnect a device.
+    try:
+        events: Any = await _async_capture_events(coordinator.api)
+    except Exception as err:  # pylint: disable=broad-exception-caught
+        events = f"Exception: {err}"
+
     for api_method in api_methods:
         call_args: list[Any] = []
         qualified_name = "unknown"
@@ -284,4 +361,7 @@ async def async_get_config_entry_diagnostics(
         },
         "data": async_redact_data(coordinator.data, TO_REDACT),
         "api_raw": async_redact_data(api_raw, TO_REDACT),
+        "events": (
+            async_redact_data(events, TO_REDACT) if isinstance(events, list) else events
+        ),
     }
