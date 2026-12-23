@@ -17,6 +17,8 @@ from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
 from custom_components.livebox.const import CONF_PUSH_EVENTS, CONF_TRACKING_TIMEOUT
 
+from .helpers import load_fixture
+
 PHONE = "AA:AA:AA:AA:AA:01"
 TABLET = "AA:AA:AA:AA:AA:02"
 
@@ -86,6 +88,7 @@ def mock_channel(AIOSysbus: MagicMock) -> Iterator[FakeChannel]:
     with (
         patch("custom_components.livebox.coordinator.EVENTS_COOLDOWN", 0),
         patch("custom_components.livebox.coordinator.EVENTS_RETRY_DELAY", 0),
+        patch("aiosysbus.events.EMPTY_RESPONSE_DELAY", 0),
     ):
         yield AIOSysbus.event_channel
 
@@ -289,3 +292,33 @@ async def test_diagnostics_pause_the_listener(
     assert result["events"][1]["error"] == "end of the capture"
     await asyncio.sleep(0)
     assert channel.polling == 1
+
+
+async def test_livebox_6_capture(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock | MagicMock,
+    channel: FakeChannel,
+) -> None:
+    """A phone leaves, returns on 2.4 GHz, then moves to 5 GHz (issue #419)."""
+    await _setup(hass, config_entry)
+    phone = AIOSysbus.__devices["status"][-1]
+    get_devices = AIOSysbus.devices.async_get_devices
+    get_devices.reset_mock()
+    states = []
+
+    capture = load_fixture("issue_419_livebox6_events_sanitized.json")
+    for poll in capture["events"]:
+        events = poll.get("events", [])
+        for event in events:
+            active = event["data"]["object"]["attributes"].get("Active")
+            if active is not None:
+                phone["Active"] = active == "1"
+        reads = get_devices.await_count
+        await channel.push(hass, events)
+        if get_devices.await_count > reads:
+            states.append(_state(hass, "device_tracker.phone"))
+
+    # Statistics and other updates never read the devices.
+    assert states == ["not_home", "home", "not_home", "home"]
+    assert get_devices.await_count == 4

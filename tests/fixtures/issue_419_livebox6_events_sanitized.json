@@ -1,0 +1,790 @@
+{
+  "events": [
+    {
+      "elapsed": 3.57,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01.SSWSta",
+            "object": {
+              "reason": "changed",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.97,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "device_updated",
+              "attributes": {
+                "AA:AA:AA:AA:AA:01": {
+                  "Active": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.23,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "wifi_device_updated",
+              "attributes": {
+                "AA:AA:AA:AA:AA:01": {
+                  "Active": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 1.34,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:07",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.56,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "changed",
+              "attributes": {
+                "Active": "0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.26,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:08",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.81,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "device_updated",
+              "attributes": {
+                "AA:AA:AA:AA:AA:01": {
+                  "Active": false
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.17,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "wifi_device_updated",
+              "attributes": {
+                "AA:AA:AA:AA:AA:01": {
+                  "Active": false
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 1.06,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:09",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.76,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:10",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.08,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:11",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 1.34,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:12",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.31,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:13",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.18,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:14",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 1.76,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:15",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.55,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:16",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 1.81,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01.UDevice._AA:AA:AA:AA:AA:03_vap5g0priv",
+            "object": {
+              "reason": "delete",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device._AA:AA:AA:AA:AA:03_vap5g0priv.LDevice.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "delete",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device._AA:AA:AA:AA:AA:03_vap2g0priv.LDevice.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "add",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01.UDevice._AA:AA:AA:AA:AA:03_vap2g0priv",
+            "object": {
+              "reason": "add",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.17,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "changed",
+              "attributes": {
+                "Active": "1"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.22,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "wifi_device_updated",
+              "attributes": {
+                "AA:AA:AA:AA:AA:01": {
+                  "Active": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.63,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "device_updated",
+              "attributes": {
+                "AA:AA:AA:AA:AA:01": {
+                  "Active": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.99,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device",
+            "object": {
+              "reason": "topology_changed",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.82,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "changed",
+              "attributes": {
+                "Active": "0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.16,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01.UDevice._AA:AA:AA:AA:AA:03_vap2g0priv",
+            "object": {
+              "reason": "delete",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device._AA:AA:AA:AA:AA:03_vap2g0priv.LDevice.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "delete",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device._AA:AA:AA:AA:AA:03_vap5g0priv.LDevice.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "add",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01.UDevice._AA:AA:AA:AA:AA:03_vap5g0priv",
+            "object": {
+              "reason": "add",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "changed",
+              "attributes": {
+                "Active": "1"
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:22",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.19,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:23",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:20",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:24",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.12,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "wifi_device_updated",
+              "attributes": {
+                "AA:AA:AA:AA:AA:01": {
+                  "Active": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.25,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "device_updated",
+              "attributes": {
+                "AA:AA:AA:AA:AA:01": {
+                  "Active": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.11,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:25",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.08,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:01",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:26",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:17",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:03",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:27",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:28",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:29",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:30",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:31",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.48,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:19",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.25,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:32",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.17,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:18",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        },
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:33",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.29,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device",
+            "object": {
+              "reason": "topology_changed",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 1.39,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:34",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 2.96,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:35",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.42,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:36",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 1.17,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:21",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.17,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:37",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 3.1,
+      "channel_open": true,
+      "events": [
+        {
+          "data": {
+            "handler": "Devices.Device.AA:AA:AA:AA:AA:38",
+            "object": {
+              "reason": "Statistics",
+              "attributes": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "elapsed": 0.13,
+      "channel_open": true,
+      "timeout": true
+    }
+  ]
+}

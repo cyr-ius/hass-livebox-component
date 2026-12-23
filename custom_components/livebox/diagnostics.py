@@ -123,7 +123,7 @@ _LOGGER = logging.getLogger(__name__)
 EVENT_HANDLERS = ["Devices.Device"]
 EVENTS_CAPTURE_DURATION = 30
 EVENTS_POLL_TIMEOUT = 10
-EVENTS_MAX_POLLS = 50
+EVENTS_MAX_POLLS = 200
 
 _MAC_RE = re.compile(
     r"(?<![0-9A-Fa-f:])[0-9A-Fa-f]{2}(?:[:_-][0-9A-Fa-f]{2}){5}(?![0-9A-Fa-f:])"
