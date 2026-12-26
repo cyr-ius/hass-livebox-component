@@ -9,7 +9,7 @@ import pytest
 from homeassistant.config_entries import SOURCE_USER, ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.util import slugify
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.livebox.const import (
     CONF_DISPLAY_DEVICES,
@@ -30,12 +30,6 @@ from .const import (
     MOCK_USER_INPUT,
 )
 from .helpers import devices_response, load_api_fixture
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enable custom integrations for hass."""
-    yield
 
 
 @pytest.fixture(autouse=True)

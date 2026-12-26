@@ -16,18 +16,20 @@ dev = [
   "aiosysbus",
   "async-upnp-client",
   {include-group = "lint"},
-  "pytest-homeassistant-custom-component",
-  "pytest-asyncio",
+  "pytest-homeassistant==2026.12.3",
   "mypy>=2.4.1",
+  "pytest-cov>=7.1.0",
 ]
 
 [tool.pytest.ini_options]
 minversion = "7.0"
-addopts = "-ra --cov=custom_components --cov-report=term-missing --cov-fail-under=95"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx -ra --cov=custom_components --cov-report=term-missing --cov-fail-under=95"
 pythonpath = ["."]
 testpaths = ["tests/"]
 python_files = ["test_*.py"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 log_cli = true
 
 [tool.uv]

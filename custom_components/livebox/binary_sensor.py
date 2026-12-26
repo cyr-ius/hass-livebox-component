@@ -6,7 +6,7 @@ from typing import Any, Final
 
 # Import from the package, not from `.const`: that module only exists
 # since Home Assistant 2026.10 and we support 2026.9 (see hacs.json).
-from homeassistant.components.binary_sensor import (  # type: ignore[attr-defined]
+from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
     BinarySensorEntity,
     BinarySensorEntityDescription,
