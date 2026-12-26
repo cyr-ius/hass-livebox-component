@@ -231,15 +231,15 @@ wheels = [
 
 [[package]]
 name = "aiosysbus"
-version = "1.2.7"
+version = "1.2.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c9/33/eb291cdac9e6f848b82c93358e4a02164ff65b8e51085e9f5c70161e6cb6/aiosysbus-1.2.7.tar.gz", hash = "sha256:e07315dc8fbeeeccd4a78bf75f4799dc2e72e56b4e2467e97b82d1bd8fa56727", size = 46848, upload-time = "2026-11-07T18:23:55.477Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/be/8a/037f0e45c8f296401a54fe51842f349b56ca0b14812c5818c41772b34c6f/aiosysbus-1.2.8.tar.gz", hash = "sha256:1ccc4fe0e248904193261167536fe74476cc57816ae055b1196b8da9c5cb285d", size = 47164, upload-time = "2026-12-18T11:18:25.102Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/56/0d/ce170ada04ea5f310d78a0a144b96d77a21fab6bffc3d0940f7787e45b15/aiosysbus-1.2.7-py3-none-any.whl", hash = "sha256:bcc832ba6e929dff658199f2ed5cbcbfe9f14c421affc56ff4d8e56fcfd569ea", size = 46151, upload-time = "2026-11-07T18:23:53.789Z" },
+    { url = "https://files.pythonhosted.org/packages/1a/79/56903cd5d32bfb0f2c909efeb10d92f65392a978cc87d17786e98c6a1001/aiosysbus-1.2.8-py3-none-any.whl", hash = "sha256:460460a2f921a3b5cad7ce0d0fd0959f9a10808117f98cefffd37d9fcba5be30", size = 46436, upload-time = "2026-12-18T11:18:24.043Z" },
 ]
 
 [[package]]
