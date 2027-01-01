@@ -6,7 +6,7 @@ from typing import Any, cast
 
 # Import from the package, not from its submodules, which are not a stable
 # API across the Home Assistant versions we support (see hacs.json).
-from homeassistant.components.device_tracker import (  # type: ignore[attr-defined]
+from homeassistant.components.device_tracker import (
     ScannerEntity,
     SourceType,
 )
@@ -230,7 +230,7 @@ class LiveboxDeviceScannerEntity(LiveboxEntity, ScannerEntity):
 
     # ScannerEntity creates no device; every Livebox client gets its own, linked
     # to the Livebox or the repeater it is connected to.
-    @property  # type: ignore[misc]
+    @property
     def device_info(self) -> DeviceInfo:
         """Return device info to link entity to the Livebox device."""
         if isinstance(self._device_key, str):

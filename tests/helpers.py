@@ -4,7 +4,7 @@ import re
 from typing import Any, cast
 
 from aiosysbus.exceptions import RetrieveFailed
-from pytest_homeassistant_custom_component.common import load_json_object_fixture
+from pytest_homeassistant.common import load_json_object_fixture
 
 _TOKEN_RE = re.compile(
     r'\(|\)|&&|\|\||\band\b|\bor\b|\.\w+\s*(?:==|!=)\s*(?:"[^"]*"|\w+)|\w+'

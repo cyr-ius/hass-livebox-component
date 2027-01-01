@@ -10,6 +10,14 @@ python -m pytest tests -q        # coverage must stay >= 95 %
 prek run --all-files             # or pre-commit; ruff, codespell, yamllint, mypy --strict
 ```
 
+## Security invariants
+
+- Diagnostics never expose credentials, serial numbers, MAC addresses (even as
+  dictionary keys) or device names.
+- Actions that delete data on the router are restricted to administrators.
+- Stored passwords are never sent back to a form.
+- SSDP announcements are unauthenticated: they never change a configured host.
+
 ## Writing tests
 
 ### Principle: drive the integration through the `AIOSysbus` mock
@@ -94,6 +102,9 @@ When a test needs the mock active but never reads it, use
   the test instead of injecting coordinator data.
 - Load files with `tests/helpers.py::load_fixture` / `load_api_fixture`, never
   redefine a local loader.
+- Sanitize captures before committing them: device names, serial numbers
+  (`accessURL` too), UUIDs, mDNS `Text`, `R0KHKey`, and the DHCP `SentOption` /
+  `ReqOption` / `ReceivedOption` values.
 - Sanitize captures: fake but **distinct** MAC addresses / keys
   (`AA:AA:AA:AA:AA:01`, ...). Identical redacted keys make the coordinator
   merge devices and hide bugs (all keys in `Livebox 7.json` are

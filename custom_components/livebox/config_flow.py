@@ -4,7 +4,6 @@ import logging
 from collections.abc import Mapping
 from contextlib import suppress
 from typing import Any
-from urllib.parse import urlparse
 
 import probatio as vol
 from aiosysbus import AIOSysbus
@@ -172,8 +171,9 @@ class LiveboxFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
         """Handle a discovered device."""
         unique_id = discovery_info.upnp[ATTR_UPNP_SERIAL]
         await self.async_set_unique_id(unique_id)
-        host = urlparse(discovery_info.ssdp_location or "").hostname
-        self._abort_if_unique_id_configured(updates={CONF_HOST: host} if host else None)
+        # Announcements are not authenticated: following a new address would send
+        # the stored credentials to any host claiming this serial number.
+        self._abort_if_unique_id_configured()
         return await self.async_step_user()
 
     async def async_step_reconfigure(
@@ -198,7 +198,10 @@ class LiveboxFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="reconfigure",
-            data_schema=self._get_data_schema(entry.data),
+            # The form is sent to the browser: never prefill the stored password.
+            data_schema=self._get_data_schema(
+                {k: v for k, v in entry.data.items() if k != CONF_PASSWORD}
+            ),
             errors=errors,
         )
 

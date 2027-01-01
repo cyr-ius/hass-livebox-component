@@ -14,7 +14,7 @@ from homeassistant import config_entries, setup
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.livebox.const import (
     CONF_DISPLAY_DEVICES,
@@ -251,6 +251,12 @@ async def test_reconfigure_updates_entry(
         assert result["type"] == FlowResultType.FORM
         assert result["step_id"] == "reconfigure"
         assert not result.get("errors")
+        # The stored password never goes back to the browser.
+        suggested = {
+            key.schema: (key.description or {}).get("suggested_value")
+            for key in result["data_schema"].schema
+        }
+        assert suggested == {**MOCK_USER_INPUT, "password": None}
 
         result2 = await hass.config_entries.flow.async_configure(
             result["flow_id"],
@@ -370,8 +376,8 @@ async def test_reauth_other_livebox(
     assert reauth_entry.data == MOCK_USER_INPUT
 
 
-async def test_ssdp_discovery_updates_host(hass: HomeAssistant) -> None:
-    """A configured Livebox found at a new address gets its host updated."""
+async def test_ssdp_discovery_keeps_configured_host(hass: HomeAssistant) -> None:
+    """An SSDP announcement, unauthenticated, never redirects the credentials."""
     entry = MockConfigEntry(
         domain=DOMAIN,
         unique_id="012345678901234",
@@ -387,4 +393,4 @@ async def test_ssdp_discovery_updates_host(hass: HomeAssistant) -> None:
 
     assert result["type"] == FlowResultType.ABORT
     assert result["reason"] == "already_configured"
-    assert entry.data[CONF_HOST] == "192.168.1.1"
+    assert entry.data[CONF_HOST] == "192.168.0.254"

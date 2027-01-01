@@ -2,17 +2,18 @@
 
 import logging
 import re
-from collections.abc import Callable
+from collections.abc import Mapping
 from ipaddress import ip_address
 from time import time
 from typing import Any
 
 from aiosysbus.exceptions import AiosysbusException, TimeoutExceededError
 from homeassistant.components.diagnostics import async_redact_data
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant
 
 TO_REDACT = {
+    "accessURL",
     "address",
     "Address",
     "api_key",
@@ -21,8 +22,10 @@ TO_REDACT = {
     "BSSID",
     "callDestination",
     "callOrigin",
+    "CIAddr",
     "city",
     "ClientID",
+    "CommonName",
     "ConnectionIPv4Address",
     "ConnectionIPv6Address",
     "country",
@@ -50,6 +53,7 @@ TO_REDACT = {
     "ip4_addr",
     "ip6_addr",
     "IPAddress",
+    "IP Address",
     "IPRouters",
     "IPv6Address",
     "IPv6DelegatedPrefix",
@@ -70,6 +74,7 @@ TO_REDACT = {
     "MACVendor",
     "Mac Address",
     "MaxAddress",
+    "mDNSRecord",
     "Master",
     "MinAddress",
     "MobilePhoneNumber",
@@ -84,12 +89,14 @@ TO_REDACT = {
     "phone",
     "PhysAddress",
     "placeOfBirth",
+    "PresentationURL",
     "PreSharedKey",
     "ProvisioningCode",
     "RadiusSecret",
     "RadiusServerIPAddr",
     "RemoteIPAddress",
     "RemoteGateway",
+    "RemoteGatewayIPv6",
     "remoteName",
     "remoteNumber",
     "R0KHKey",
@@ -101,6 +108,7 @@ TO_REDACT = {
     "serial",
     "SerialNumber",
     "SourceMACAddress",
+    "SourcePrefix",
     "SSLPrivateKey",
     "SSLPrivateKeyPassword",
     "SSID",
@@ -108,14 +116,25 @@ TO_REDACT = {
     "SubnetMask",
     "system_serial",
     "terminal",
+    "Text",
     "trunkLineNumber",
+    "UDN",
     "UniqueID",
+    "UserClassID",
     "username",
     "Username",
     "UUID",
     "VLANID",
     "WEPKey",
 }
+
+# MAC address, alone or inside a longer identifier (DUID, DHCP client id, UUID).
+_MAC_RE = re.compile(
+    r"(?<![0-9a-f])(?:(?:[0-9a-f]{2}[:-]){5,}[0-9a-f]{2}|[0-9a-f]{12})(?![0-9a-f])",
+    re.IGNORECASE,
+)
+# Tags of the Livebox itself and of its interfaces, whose names are not personal.
+_ROUTER_TAGS = {"interface", "self"}
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -125,31 +144,32 @@ EVENTS_CAPTURE_DURATION = 30
 EVENTS_POLL_TIMEOUT = 10
 EVENTS_MAX_POLLS = 200
 
-_MAC_RE = re.compile(
-    r"(?<![0-9A-Fa-f:])[0-9A-Fa-f]{2}(?:[:_-][0-9A-Fa-f]{2}){5}(?![0-9A-Fa-f:])"
-)
 _IP_RE = re.compile(r"\d{1,3}(?:\.\d{1,3}){3}|[0-9A-Fa-f]*:[0-9A-Fa-f:]+")
+# Events hold device names without the tags that identify a client device.
+_EVENT_NAMES = {
+    "FriendlyName",
+    "mDNSService",
+    "Name",
+    "Names",
+    "NewName",
+    "OldName",
+}
 
 
-def _mask_addresses(data: Any) -> Any:
-    """Replace MAC and IP addresses by aliases, in the keys and texts of events.
+def _mask_ips(data: Any) -> Any:
+    """Replace the IP addresses of events by aliases, in their keys and texts.
 
-    Event handlers and keys hold addresses, which async_redact_data does not
-    see. An address keeps the same alias, so events can still be correlated.
+    An address keeps the same alias, so events can still be correlated.
     """
     aliases: dict[str, str] = {}
 
-    def _alias(kind: str) -> Callable[[re.Match[str]], str]:
-        def _replace(match: re.Match[str]) -> str:
-            address = match[0].upper()
-            if kind == "IP":
-                try:
-                    ip_address(address)
-                except ValueError:  # a time, a version, ...
-                    return match[0]
-            return aliases.setdefault(address, f"**{kind}_{len(aliases) + 1}**")
-
-        return _replace
+    def _replace(match: re.Match[str]) -> str:
+        address = match[0].lower()
+        try:
+            ip_address(address)
+        except ValueError:  # a MAC address, a time, a version, ...
+            return match[0]
+        return aliases.setdefault(address, f"**IP_{len(aliases) + 1}**")
 
     def _mask(value: Any) -> Any:
         if isinstance(value, dict):
@@ -157,7 +177,7 @@ def _mask_addresses(data: Any) -> Any:
         if isinstance(value, list):
             return [_mask(item) for item in value]
         if isinstance(value, str):
-            return _IP_RE.sub(_alias("IP"), _MAC_RE.sub(_alias("MAC"), value))
+            return _IP_RE.sub(_replace, value)
         return value
 
     return _mask(data)
@@ -183,7 +203,77 @@ async def _async_capture_events(api: Any) -> list[dict[str, Any]]:
         finally:
             poll["channel_open"] = api.event_channel.channel_id is not None
             poll["elapsed"] = round(time() - start, 2)
-    return _mask_addresses(polls)  # type: ignore[no-any-return]
+    return polls
+
+
+class _Pseudonymizer:
+    """Replace MAC addresses and device names with pseudonyms.
+
+    async_redact_data only masks values, by key. MAC addresses are also used as
+    keys or inside longer strings, and "Name" holds interface names too. Distinct
+    pseudonyms, stable within one dump, keep the links between its parts.
+    """
+
+    def __init__(self) -> None:
+        """Start without any known identity."""
+        self._macs: dict[str, str] = {}
+        self._names: dict[str, str] = {}
+
+    def _mac(self, match: re.Match[str]) -> str:
+        """Return the pseudonym of an address, whatever its format."""
+        mac = re.sub("[:-]", "", match[0]).upper()
+        number = len(self._macs) + 1
+        return self._macs.setdefault(
+            mac, f"AA:AA:AA:AA:{number >> 8:02X}:{number & 0xFF:02X}"
+        )
+
+    def _name(self, name: Any) -> Any:
+        """Return the pseudonym of a device name."""
+        if not isinstance(name, str) or not name:
+            return name
+        return self._names.setdefault(name, f"device-{len(self._names) + 1}")
+
+    def _device(self, device: Mapping[Any, Any]) -> dict[Any, Any]:
+        """Replace the names of a client device or of a DHCP lease."""
+        result = dict(device)
+        for key in ("Name", "FriendlyName"):
+            if key in result:
+                result[key] = self._name(result[key])
+        for key in ("Names", "mDNSService"):
+            if isinstance(items := result.get(key), list):
+                result[key] = [
+                    {**item, "Name": self._name(item.get("Name"))}
+                    if isinstance(item, Mapping)
+                    else item
+                    for item in items
+                ]
+        return result
+
+    def apply(self, data: Any) -> Any:
+        """Return a copy of the data without MAC address nor device name."""
+        if isinstance(data, str):
+            return _MAC_RE.sub(self._mac, data)
+        if isinstance(data, list | tuple | set):
+            return [self.apply(item) for item in data]
+        if not isinstance(data, Mapping):
+            return data
+        if _is_client(data):
+            data = self._device(data)
+        return {
+            self.apply(key): (
+                {self.apply(k): self._name(name) for k, name in value.items()}
+                if key == "topology_repeaters" and isinstance(value, Mapping)
+                else self.apply(value)
+            )
+            for key, value in data.items()
+        }
+
+
+def _is_client(data: Mapping[Any, Any]) -> bool:
+    """Return True for a device of the user or its DHCP lease."""
+    if "Tags" in data:
+        return not _ROUTER_TAGS & set(str(data["Tags"]).split())
+    return any(key in data for key in ("IP Address", "MACAddress", "mDNSService"))
 
 
 async def async_get_config_entry_diagnostics(
@@ -321,7 +411,8 @@ async def async_get_config_entry_diagnostics(
     except Exception as err:  # pylint: disable=broad-exception-caught
         events = f"Exception: {err}"
     finally:
-        coordinator.async_start_listening()
+        if entry.state is ConfigEntryState.LOADED:
+            coordinator.async_start_listening()
 
     for api_method in api_methods:
         call_args: list[Any] = []
@@ -358,14 +449,17 @@ async def async_get_config_entry_diagnostics(
     if isinstance(lucky_address, dict) and lucky_address.get("status"):
         lucky_address["status"] = "**REDACTED**"
 
+    pseudonymizer = _Pseudonymizer()
     return {
         "entry": {
             "data": async_redact_data(entry.data, TO_REDACT),
             "options": async_redact_data(entry.options, TO_REDACT),
         },
-        "data": async_redact_data(coordinator.data, TO_REDACT),
-        "api_raw": async_redact_data(api_raw, TO_REDACT),
-        "events": (
-            async_redact_data(events, TO_REDACT) if isinstance(events, list) else events
+        "data": pseudonymizer.apply(async_redact_data(coordinator.data, TO_REDACT)),
+        "api_raw": pseudonymizer.apply(async_redact_data(api_raw, TO_REDACT)),
+        "events": pseudonymizer.apply(
+            async_redact_data(_mask_ips(events), TO_REDACT | _EVENT_NAMES)
+            if isinstance(events, list)
+            else events
         ),
     }
