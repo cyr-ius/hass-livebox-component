@@ -249,6 +249,12 @@ async def test_reconfigure_updates_entry(
         assert result["type"] == FlowResultType.FORM
         assert result["step_id"] == "reconfigure"
         assert not result.get("errors")
+        # The stored password never goes back to the browser.
+        suggested = {
+            key.schema: (key.description or {}).get("suggested_value")
+            for key in result["data_schema"].schema
+        }
+        assert suggested == {**MOCK_USER_INPUT, "password": None}
 
         result2 = await hass.config_entries.flow.async_configure(
             result["flow_id"],

@@ -196,7 +196,10 @@ class LiveboxFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="reconfigure",
-            data_schema=self._get_data_schema(entry.data),
+            # The form is sent to the browser: never prefill the stored password.
+            data_schema=self._get_data_schema(
+                {k: v for k, v in entry.data.items() if k != CONF_PASSWORD}
+            ),
             errors=errors,
         )
 
