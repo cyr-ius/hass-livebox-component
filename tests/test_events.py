@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from aiosysbus import EventChannel
-from aiosysbus.exceptions import RetrieveFailed
+from aiosysbus.exceptions import RetrieveFailed, TimeoutExceededError
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant.components.diagnostics import (
@@ -88,7 +88,7 @@ def mock_channel(AIOSysbus: MagicMock) -> Iterator[FakeChannel]:
     with (
         patch("custom_components.livebox.coordinator.EVENTS_COOLDOWN", 0),
         patch("custom_components.livebox.coordinator.EVENTS_RETRY_DELAY", 0),
-        patch("aiosysbus.events.EMPTY_RESPONSE_DELAY", 0),
+        patch("custom_components.livebox.coordinator.EVENTS_POLL_INTERVAL", 0),
     ):
         yield AIOSysbus.event_channel
 
@@ -257,7 +257,7 @@ async def test_cancel_turned_into_error(
         try:
             await asyncio.Event().wait()
         except asyncio.CancelledError as error:
-            raise RetrieveFailed("login failed") from error
+            raise TimeoutExceededError("login failed") from error
         return []
 
     with patch.object(channel, "async_poll", _poll):
@@ -322,3 +322,39 @@ async def test_livebox_6_capture(
     # Statistics and other updates never read the devices.
     assert states == ["not_home", "home", "not_home", "home"]
     assert get_devices.await_count == 4
+
+
+async def test_pause_between_polls(
+    hass: HomeAssistant, config_entry: ConfigEntry, channel: FakeChannel
+) -> None:
+    """A response is followed by a pause, a quiet channel is polled at once."""
+    with patch("custom_components.livebox.coordinator.EVENTS_POLL_INTERVAL", 60):
+        await _setup(hass, config_entry)
+        await channel.push(hass, TimeoutExceededError("quiet"))
+        assert channel.polling == 1
+
+        await channel.push(hass, [])
+        assert channel.polling == 0
+
+
+async def test_unload_during_diagnostics(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    config_entry: ConfigEntry,
+    channel: FakeChannel,
+) -> None:
+    """The listener does not come back once the integration is unloaded."""
+    await _setup(hass, config_entry)
+    listen_timeout = channel.timeout
+    download = asyncio.create_task(
+        get_diagnostics_for_config_entry(hass, hass_client, config_entry)
+    )
+    async with asyncio.timeout(5):
+        while channel.timeout == listen_timeout:
+            await asyncio.sleep(0.01)
+    assert await hass.config_entries.async_unload(config_entry.entry_id)
+    channel.responses.put_nowait(RetrieveFailed("end of the capture"))
+    await download
+    await asyncio.sleep(0)
+
+    assert channel.polling == 0

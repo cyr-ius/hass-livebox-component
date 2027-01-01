@@ -13,6 +13,7 @@ from aiosysbus.exceptions import (
     HttpRequestFailed,
     InsufficientPermissionsError,
     RetrieveFailed,
+    TimeoutExceededError,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT, CONF_USERNAME
@@ -55,6 +56,9 @@ SESSION_STORE_VERSION = 1
 EVENT_HANDLERS = ["Devices.Device"]
 # Groups the events of a device, e.g. when it moves to another Wi-Fi band.
 EVENTS_COOLDOWN = 1
+# The Livebox answers as soon as it has one event, mostly statistics: wait
+# between two requests to receive the events in batches.
+EVENTS_POLL_INTERVAL = 2
 EVENTS_RETRY_DELAY = 5
 EVENTS_MAX_RETRY_DELAY = 300
 # Sysbus error code returned when the requested object does not exist.
@@ -208,7 +212,6 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             function=self._async_refresh_devices,
             background=True,
         )
-        self.api.event_channel.register_callback(self._handle_event)
         self._events_task = self.config_entry.async_create_background_task(
             self.hass, self._async_listen(), f"{DOMAIN} events"
         )
@@ -220,7 +223,6 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._events_debouncer = None
         if self._events_task is not None:
             task, self._events_task = self._events_task, None
-            self.api.event_channel.unregister_callback(self._handle_event)
             task.cancel()
             await asyncio.wait({task}, timeout=LOGOUT_TIMEOUT)
 
@@ -231,18 +233,22 @@ class LiveboxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """
         delay = EVENTS_RETRY_DELAY
         while True:
-            start = self.hass.loop.time()
             try:
-                await self.api.event_channel.async_listen(EVENT_HANDLERS)
+                events = await self.api.event_channel.async_poll(EVENT_HANDLERS)
             except AiosysbusException as error:
                 # aiosysbus turns a cancellation during the login into an error.
                 if (task := asyncio.current_task()) and task.cancelling():
                     return
-                if self.hass.loop.time() - start > EVENTS_MAX_RETRY_DELAY:
-                    delay = EVENTS_RETRY_DELAY
+                if isinstance(error, TimeoutExceededError):
+                    continue  # nothing happened
                 _LOGGER.debug("Events lost, retry in %s s: %s", delay, error)
-            await asyncio.sleep(delay)
-            delay = min(delay * 2, EVENTS_MAX_RETRY_DELAY)
+                await asyncio.sleep(delay)
+                delay = min(delay * 2, EVENTS_MAX_RETRY_DELAY)
+                continue
+            delay = EVENTS_RETRY_DELAY
+            for event in events:
+                self._handle_event(event)
+            await asyncio.sleep(EVENTS_POLL_INTERVAL)
 
     @callback
     def _handle_event(self, event: dict[str, Any]) -> None:
