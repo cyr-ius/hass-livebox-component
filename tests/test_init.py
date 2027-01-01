@@ -5,10 +5,15 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 from aiosysbus.exceptions import HttpRequestFailed
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
-from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.core import Context, HomeAssistant
+from homeassistant.exceptions import (
+    HomeAssistantError,
+    ServiceValidationError,
+    Unauthorized,
+)
 from homeassistant.helpers import device_registry as dr
 from homeassistant.setup import async_setup_component
+from pytest_homeassistant.common import MockUser
 from pytest_homeassistant.typing import WebSocketGenerator
 
 from custom_components.livebox.const import (
@@ -93,6 +98,38 @@ async def test_livebox_device_cannot_be_removed(
 
     assert not await _remove(gateway.id)
     assert await _remove(client_device.id)
+
+
+async def test_remove_call_missed_requires_admin(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock | MagicMock,
+    hass_admin_user: MockUser,
+    hass_read_only_user: MockUser,
+) -> None:
+    """Only administrators can clear the call list."""
+    clear = AIOSysbus.voiceservice.async_clear_calllist = AsyncMock()
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    with pytest.raises(Unauthorized):
+        await hass.services.async_call(
+            DOMAIN,
+            "remove_call_missed",
+            {},
+            blocking=True,
+            context=Context(user_id=hass_read_only_user.id),
+        )
+    clear.assert_not_awaited()
+
+    await hass.services.async_call(
+        DOMAIN,
+        "remove_call_missed",
+        {},
+        blocking=True,
+        context=Context(user_id=hass_admin_user.id),
+    )
+    clear.assert_awaited_once()
 
 
 async def test_remove_call_missed_communication_error(

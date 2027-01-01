@@ -11,6 +11,7 @@ from homeassistant.exceptions import ConfigEntryNotReady, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers.typing import ConfigType
 
 from .const import (
@@ -74,8 +75,12 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             )
             await coordinator.async_refresh()
 
-    hass.services.async_register(
-        DOMAIN, "remove_call_missed", async_remove_cmissed, schema=CALLMISSED_SCHEMA
+    async_register_admin_service(
+        hass,
+        DOMAIN,
+        "remove_call_missed",
+        async_remove_cmissed,
+        schema=CALLMISSED_SCHEMA,
     )
     return True
 
