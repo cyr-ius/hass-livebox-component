@@ -40,7 +40,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "decoMeshM5",
+          "Name": "Host-79",
           "DeviceType": "Computer",
           "Active": true,
           "Tags": "lan edev mac physical eth ipv4 ipv6 flowstats events dhcp",
@@ -168,7 +168,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "decoMeshM5",
+              "Name": "Host-79",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -212,7 +212,7 @@
           "FirstSeen": "2023-08-04T07:43:47Z",
           "LastConnection": "2023-08-04T07:43:47Z",
           "LastChanged": "2023-12-28T12:55:00Z",
-          "Master": "AC:CF:7B:08:37:30",
+          "Master": "AA:AA:AA:AA:00:11",
           "Location": "",
           "Owner": "",
           "Manufacturer": "Arcadyan",
@@ -1185,7 +1185,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "FXS2",
+          "Name": "Host-57",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset physical",
@@ -1223,13 +1223,13 @@
           ],
           "Names": [
             {
-              "Name": "FXS2",
+              "Name": "Host-57",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "FXS2",
+              "Name": "Host-57",
               "Source": "handset",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1253,7 +1253,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "FXS1",
+          "Name": "Host-5",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset physical",
@@ -1291,13 +1291,13 @@
           ],
           "Names": [
             {
-              "Name": "FXS1",
+              "Name": "Host-5",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "FXS1",
+              "Name": "Host-5",
               "Source": "handset",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1321,7 +1321,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Residential Livebox (GPON, WAN Ethernet)",
+          "Name": "Host-63",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -1337,20 +1337,20 @@
           "ModelNumber": "4+",
           "ModelURL": "",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:bf916ea9-e748-3219-86fc-aaafc0266b29",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000015",
           "UPC": "",
           "PresentationURL": "http://192.168.1.1",
           "Server": "Unspecified, UPnP/1.0, SoftAtHome",
           "Index": "22",
           "Names": [
             {
-              "Name": "Residential Livebox (GPON, WAN Ethernet)",
+              "Name": "Host-63",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Orange Livebox",
+              "Name": "Host-64",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1362,7 +1362,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Residential Livebox (GPON, WAN Ethernet)",
+          "Name": "Host-63",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp embedded logical",
@@ -1378,20 +1378,20 @@
           "ModelNumber": "4+",
           "ModelURL": "http://www.arcadyan.com",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:9840bb9e-8a2c-3ee8-94df-48636b624fec",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000016",
           "UPC": "",
           "PresentationURL": "http://192.168.1.1",
           "Server": "Unspecified, UPnP/1.0, SoftAtHome",
           "Index": "23",
           "Names": [
             {
-              "Name": "Residential Livebox (GPON, WAN Ethernet)",
+              "Name": "Host-63",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Orange Livebox",
+              "Name": "Host-64",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1402,9 +1402,9 @@
             {
               "ServiceType": "urn:schemas-upnp-org:service:WANCommonInterfaceConfig:1",
               "ServiceId": "urn:upnp-org:serviceId:WANCommonIFC1",
-              "SCPDURL": "/bf916ea9/gateicfgSCPD.xml",
-              "ControlURL": "/bf916ea9/upnp/control/WANCommonIFC1",
-              "EventSubURL": "/bf916ea9/upnp/control/WANCommonIFC1",
+              "SCPDURL": "/00000000/gateicfgSCPD.xml",
+              "ControlURL": "/00000000/upnp/control/WANCommonIFC1",
+              "EventSubURL": "/00000000/upnp/control/WANCommonIFC1",
               "Id": "**REDACTED**"
             }
           ]
@@ -1412,7 +1412,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Residential Livebox (GPON, WAN Ethernet)",
+          "Name": "Host-63",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp embedded logical",
@@ -1428,20 +1428,20 @@
           "ModelNumber": "4+",
           "ModelURL": "http://www.arcadyan.com",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:0069f6bc-378e-316d-a1cf-6fc072639cd5",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000017",
           "UPC": "",
           "PresentationURL": "http://192.168.1.1",
           "Server": "Unspecified, UPnP/1.0, SoftAtHome",
           "Index": "24",
           "Names": [
             {
-              "Name": "Residential Livebox (GPON, WAN Ethernet)",
+              "Name": "Host-63",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Orange Livebox",
+              "Name": "Host-64",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1452,17 +1452,17 @@
             {
               "ServiceType": "urn:schemas-upnp-org:service:WANIPConnection:2",
               "ServiceId": "urn:upnp-org:serviceId:WANIPConn1",
-              "SCPDURL": "/bf916ea9/gateconnSCPD_IP.xml",
-              "ControlURL": "/bf916ea9/upnp/control/WANIPConn1",
-              "EventSubURL": "/bf916ea9/upnp/control/WANIPConn1",
+              "SCPDURL": "/00000000/gateconnSCPD_IP.xml",
+              "ControlURL": "/00000000/upnp/control/WANIPConn1",
+              "EventSubURL": "/00000000/upnp/control/WANIPConn1",
               "Id": "**REDACTED**"
             },
             {
               "ServiceType": "urn:schemas-upnp-org:service:WANIPv6FirewallControl:1",
               "ServiceId": "urn:upnp-org:serviceId:WANIPv6FwCtrl1",
-              "SCPDURL": "/bf916ea9/wanipv6fwctrlSCPD.xml",
-              "ControlURL": "/bf916ea9/upnp/control/WANIPv6FwCtrl1",
-              "EventSubURL": "/bf916ea9/upnp/control/WANIPv6FwCtrl1",
+              "SCPDURL": "/00000000/wanipv6fwctrlSCPD.xml",
+              "ControlURL": "/00000000/upnp/control/WANIPv6FwCtrl1",
+              "EventSubURL": "/00000000/upnp/control/WANIPv6FwCtrl1",
               "Id": "**REDACTED**"
             }
           ]
@@ -1470,7 +1470,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "ArcadyanLBFIBRE_OFR",
+          "Name": "Host-80",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -1486,20 +1486,20 @@
           "ModelNumber": "AR_LBF_1.2.1",
           "ModelURL": "",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:41434346-3742-f038-f337-333041434346",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000018",
           "UPC": "",
           "PresentationURL": "",
           "Server": "POSIX, UPnP/1.0 UPnP Stack/7.14.164.23",
           "Index": "25",
           "Names": [
             {
-              "Name": "ArcadyanLBFIBRE_OFR",
+              "Name": "Host-80",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "WFADevice",
+              "Name": "Host-81",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1847,25 +1847,25 @@
                 "Enable": true,
                 "Alias": "cpe-60",
                 "Tag": 60,
-                "Value": "736167656d"
+                "Value": "0000000000"
               },
               "61": {
                 "Enable": true,
                 "Alias": "cpe-61",
                 "Tag": 61,
-                "Value": "01ACCF7B083730"
+                "Value": "00000000000000"
               },
               "77": {
                 "Enable": true,
                 "Alias": "cpe-77",
                 "Tag": 77,
-                "Value": "2b46535644534c5f6c697665626f782e496e7465726e65742e736f66746174686f6d652e4c697665626f7835"
+                "Value": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "90": {
                 "Enable": true,
                 "Alias": "cpe-90",
                 "Tag": 90,
-                "Value": "00000000000000000000001a0900000558010341010d6674692f646b33613967713c126d643b6a63263f47306859673c4e325c03133b67ded37deebcdf9bf5c49c048a3c2615"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               }
             },
             "ReqOption": {
@@ -1873,19 +1873,19 @@
                 "Enable": true,
                 "Alias": "cpe-1",
                 "Tag": 1,
-                "Value": "ffffff00"
+                "Value": "00000000"
               },
               "3": {
                 "Enable": true,
                 "Alias": "cpe-3",
                 "Tag": 3,
-                "Value": "5a3a3901"
+                "Value": "00000000"
               },
               "6": {
                 "Enable": true,
                 "Alias": "cpe-6",
                 "Tag": 6,
-                "Value": "51fd9509500af601"
+                "Value": "0000000000000000"
               },
               "15": {
                 "Enable": true,
@@ -1897,37 +1897,37 @@
                 "Enable": true,
                 "Alias": "cpe-28",
                 "Tag": 28,
-                "Value": "5a3a39ff"
+                "Value": "00000000"
               },
               "51": {
                 "Enable": true,
                 "Alias": "cpe-51",
                 "Tag": 51,
-                "Value": "00093a80"
+                "Value": "00000000"
               },
               "58": {
                 "Enable": true,
                 "Alias": "cpe-58",
                 "Tag": 58,
-                "Value": "00014ac0"
+                "Value": "00000000"
               },
               "59": {
                 "Enable": true,
                 "Alias": "cpe-59",
                 "Tag": 59,
-                "Value": "00076200"
+                "Value": "00000000"
               },
               "90": {
                 "Enable": true,
                 "Alias": "cpe-90",
                 "Tag": 90,
-                "Value": "0000000000000000000000646863706c697665626f786672323530"
+                "Value": "000000000000000000000000000000000000000000000000000000"
               },
               "119": {
                 "Enable": true,
                 "Alias": "cpe-119",
                 "Tag": 119,
-                "Value": "0343414506616363657373116f72616e67652d6d756c74696d65646961036e657400"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000"
               },
               "120": {
                 "Enable": true,
@@ -1939,7 +1939,7 @@
                 "Enable": true,
                 "Alias": "cpe-125",
                 "Tag": 125,
-                "Value": "000005580c010a00010000000000000000"
+                "Value": "0000000000000000000000000000000000"
               }
             }
           }
@@ -1968,47 +1968,47 @@
                 "Enable": true,
                 "Alias": "cpe-11",
                 "Tag": 11,
-                "Value": "00000000000000000000001a0900000558010341010d6674692f646b33613967713c12413063397857396327717c2a6e4d7d4f03133a76ecf98c18fcec669303e18bab17ba89"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "15": {
                 "Enable": true,
                 "Alias": "cpe-15",
                 "Tag": 15,
-                "Value": "002b46535644534c5f6c697665626f782e496e7465726e65742e736f66746174686f6d652e4c697665626f7835"
+                "Value": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "16": {
                 "Enable": true,
                 "Alias": "cpe-16",
                 "Tag": 16,
-                "Value": "0000040e0005736167656d"
+                "Value": "0000000000000000000000"
               },
               "17": {
                 "Enable": false,
                 "Alias": "cpe-17",
                 "Tag": 17,
-                "Value": "000005580006000e495056365f524551554553544544"
+                "Value": "00000000000000000000000000000000000000000000"
               }
             },
             "ReceivedOption": {
               "1": {
                 "Tag": 1,
                 "Alias": "cpe-1",
-                "Value": "00030001accf7b083730"
+                "Value": "00000000000000000000"
               },
               "2": {
                 "Tag": 2,
                 "Alias": "cpe-2",
-                "Value": "00030001a47b2c55421f"
+                "Value": "00000000000000000000"
               },
               "11": {
                 "Tag": 11,
                 "Alias": "cpe-11",
-                "Value": "0000000000000000000000646863706c697665626f786672323530"
+                "Value": "000000000000000000000000000000000000000000000000000000"
               },
               "17": {
                 "Tag": 17,
                 "Alias": "cpe-17",
-                "Value": "000005580001000c00010000000000000000"
+                "Value": "000000000000000000000000000000000000"
               },
               "23": {
                 "Tag": 23,
@@ -2018,12 +2018,12 @@
               "24": {
                 "Tag": 24,
                 "Alias": "cpe-24",
-                "Value": "0343414506616363657373116f72616e67652d6d756c74696d65646961036e657400"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000"
               },
               "25": {
                 "Tag": 25,
                 "Alias": "cpe-25",
-                "Value": "7b08373000014ac000076200001a001900093a8000093a80382a01cb0505101f000000000000000000"
+                "Value": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               }
             }
           }
@@ -3130,7 +3130,7 @@
                 "Priority": 256,
                 "Gateway": ""
               },
-              "00:03:00:01:e8:48:b8:a1:1e:81": {
+              "00:03:00:01:aa:aa:aa:aa:00:12": {
                 "Enable": true,
                 "Status": "bound",
                 "DstLen": 64,
@@ -4947,8 +4947,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "542B03C84947B27F",
-              "R0KHKey": "3AD9BE1E7A3AC76AD8E94297F8D4542E",
+              "NASIdentifier": "0000000000000006",
+              "R0KHKey": "00000000000000000000000000000006",
               "MobilityDomain": 31628
             },
             "IEEE80211u": {
@@ -5121,8 +5121,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "02A07CECF4A88492",
-              "R0KHKey": "63B2F7B04A1C5252A1255FBBD8280F34",
+              "NASIdentifier": "0000000000000007",
+              "R0KHKey": "00000000000000000000000000000007",
               "MobilityDomain": 31628
             },
             "IEEE80211u": {
@@ -137411,7 +137411,7 @@
         "mqttStatus": "disabled",
         "dectStatus": "Ready",
         "uniqueIdentifier": "",
-        "accessURL": "IB2303101076839.livebox.dns-orange.fr",
+        "accessURL": "SERIAL.livebox.dns-orange.fr",
         "softwareVersion": "0.0.45",
         "apiVersion": "1.6"
       }

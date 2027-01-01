@@ -44,7 +44,7 @@ Add your device via the Integration menu
 
 You must have set a password for your Livebox router web administration page.
 
-The Livebox is discovered automatically (SSDP). Otherwise add it from **Settings** > **Devices & services** > **Add integration** > **Orange Livebox**, then fill in:
+The Livebox is discovered automatically (SSDP). If its address changes later, use **Reconfigure** in the entry menu: discovery never changes the host of a configured Livebox. Otherwise add it from **Settings** > **Devices & services** > **Add integration** > **Orange Livebox**, then fill in:
 
 | Parameter              | Default       | Description                                                                       |
 | ---------------------- | ------------- | --------------------------------------------------------------------------------- |
@@ -204,13 +204,13 @@ Entity IDs depend on the model of your Livebox (here a Livebox 7): check them in
 - **Entities become unavailable from time to time**: the Livebox may reject new sessions when too many are open (web interface, mobile app). Close them or reboot the Livebox.
 - **A device stays "home"**: lower the **Away timeout** option.
 
-To report a problem, enable the debug logs from the Livebox entry menu (**Enable debug logging**), reproduce it, then attach the logs and the diagnostics (**Download diagnostics**) to an [issue](https://github.com/cyr-ius/hass-livebox-component/issues). Passwords, serial numbers and MAC addresses are removed from the diagnostics.
+To report a problem, enable the debug logs from the Livebox entry menu (**Enable debug logging**), reproduce it, then attach the logs and the diagnostics (**Download diagnostics**) to an [issue](https://github.com/cyr-ius/hass-livebox-component/issues). Passwords and serial numbers are removed from the diagnostics; MAC addresses and device names are replaced with pseudonyms. Review the file before sharing it: free text, such as the names of your port forwarding rules, is kept.
 
 ## Actions
 
 ### `livebox.remove_call_missed`
 
-Removes missed calls from the call list of the Livebox.
+Removes missed calls from the call list of the Livebox. Only administrators can call it; automations are not affected.
 
 | Field             | Required | Description                                                                                                     |
 | ----------------- | -------- | --------------------------------------------------------------------------------------------------------------- |

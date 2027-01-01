@@ -11,14 +11,15 @@ dependencies = []
 packages = []
 
 [dependency-groups]
-lint = ["prek"]
+lint = ["prek==0.6.2"]
 dev = [
-  "aiosysbus",
-  "async-upnp-client",
+  # Same version as in manifest.json.
+  "aiosysbus==1.2.8",
+  "async-upnp-client==0.49.2",
   {include-group = "lint"},
   "pytest-homeassistant==2026.12.3",
-  "mypy>=2.4.1",
-  "pytest-cov>=7.1.0",
+  "mypy==2.5.0",
+  "pytest-cov==7.1.0",
 ]
 
 [tool.pytest.ini_options]

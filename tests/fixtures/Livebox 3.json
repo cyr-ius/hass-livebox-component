@@ -1012,25 +1012,25 @@
                 "Enable": true,
                 "Alias": "cpe-60",
                 "Tag": 60,
-                "Value": "736167656d"
+                "Value": "0000000000"
               },
               "61": {
                 "Enable": true,
                 "Alias": "cpe-61",
                 "Tag": 61,
-                "Value": "01A43E51106B73"
+                "Value": "00000000000000"
               },
               "77": {
                 "Enable": true,
                 "Alias": "cpe-77",
                 "Tag": 77,
-                "Value": "2b46535644534c5f6c697665626f782e496e7465726e65742e736f66746174686f6d652e4c697665626f7833"
+                "Value": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "90": {
                 "Enable": true,
                 "Alias": "cpe-90",
                 "Tag": 90,
-                "Value": "00000000000000000000001a0900000558010341010d6674692f777976716276753c125e67547d4e22317766226264286c434d0313230bd310ff33c24e583b2c5106389e0e84"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               }
             },
             "ReqOption": {
@@ -1038,61 +1038,61 @@
                 "Enable": true,
                 "Alias": "cpe-1",
                 "Tag": 1,
-                "Value": "ffffff00"
+                "Value": "00000000"
               },
               "3": {
                 "Enable": true,
                 "Alias": "cpe-3",
                 "Tag": 3,
-                "Value": "ac100101"
+                "Value": "00000000"
               },
               "6": {
                 "Enable": true,
                 "Alias": "cpe-6",
                 "Tag": 6,
-                "Value": "51fd9506500af688"
+                "Value": "0000000000000000"
               },
               "15": {
                 "Enable": true,
                 "Alias": "cpe-15",
                 "Tag": 15,
-                "Value": "6f72616e67652e6672"
+                "Value": "000000000000000000"
               },
               "28": {
                 "Enable": true,
                 "Alias": "cpe-28",
                 "Tag": 28,
-                "Value": "ac1001ff"
+                "Value": "00000000"
               },
               "51": {
                 "Enable": true,
                 "Alias": "cpe-51",
                 "Tag": 51,
-                "Value": "00015180"
+                "Value": "00000000"
               },
               "58": {
                 "Enable": true,
                 "Alias": "cpe-58",
                 "Tag": 58,
-                "Value": "00009642"
+                "Value": "00000000"
               },
               "59": {
                 "Enable": true,
                 "Alias": "cpe-59",
                 "Tag": 59,
-                "Value": "000114d2"
+                "Value": "00000000"
               },
               "90": {
                 "Enable": true,
                 "Alias": "cpe-90",
                 "Tag": 90,
-                "Value": "0000000000000000000000646863706c697665626f786672323530"
+                "Value": "000000000000000000000000000000000000000000000000000000"
               },
               "119": {
                 "Enable": true,
                 "Alias": "cpe-119",
                 "Tag": 119,
-                "Value": "034f524c06616363657373116f72616e67652d6d756c74696d65646961036e657400"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000"
               },
               "120": {
                 "Enable": true,
@@ -1104,7 +1104,7 @@
                 "Enable": true,
                 "Alias": "cpe-125",
                 "Tag": 125,
-                "Value": "000005580c010a0001000000ffffffffff"
+                "Value": "0000000000000000000000000000000000"
               }
             }
           }
@@ -1130,25 +1130,25 @@
                 "Enable": true,
                 "Alias": "cpe-11",
                 "Tag": 11,
-                "Value": "00000000000000000000001a0900000558010341010d6674692f777976716276753c12435c3d39794744634a6174214f712f5f031322ae657b87d91846789c726767d1040167"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "15": {
                 "Enable": true,
                 "Alias": "cpe-15",
                 "Tag": 15,
-                "Value": "002b46535644534c5f6c697665626f782e496e7465726e65742e736f66746174686f6d652e6c697665626f7833"
+                "Value": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "16": {
                 "Enable": true,
                 "Alias": "cpe-16",
                 "Tag": 16,
-                "Value": "0000040e0005736167656d"
+                "Value": "0000000000000000000000"
               },
               "17": {
                 "Enable": false,
                 "Alias": "cpe-17",
                 "Tag": 17,
-                "Value": "000005580006000e495056365f524551554553544544"
+                "Value": "00000000000000000000000000000000000000000000"
               }
             },
             "ReceivedOption": {}
@@ -2143,10 +2143,10 @@
             "MACFiltering": {
               "Mode": "Off",
               "Entry": {
-                "38:00:25:29:66:16": {
+                "aa:aa:aa:aa:00:01": {
                   "MACAddress": "**REDACTED**"
                 },
-                "80:38:fb:c1:34:69": {
+                "aa:aa:aa:aa:00:02": {
                   "MACAddress": "**REDACTED**"
                 }
               }
@@ -2210,10 +2210,10 @@
             "MACFiltering": {
               "Mode": "Off",
               "Entry": {
-                "38:00:25:29:66:16": {
+                "aa:aa:aa:aa:00:01": {
                   "MACAddress": "**REDACTED**"
                 },
-                "80:38:fb:c1:34:69": {
+                "aa:aa:aa:aa:00:02": {
                   "MACAddress": "**REDACTED**"
                 }
               }
@@ -2783,10 +2783,10 @@
             "MACFiltering": {
               "Mode": "Off",
               "Entry": {
-                "38:00:25:29:66:16": {
+                "aa:aa:aa:aa:00:01": {
                   "MACAddress": "**REDACTED**"
                 },
-                "80:38:fb:c1:34:69": {
+                "aa:aa:aa:aa:00:02": {
                   "MACAddress": "**REDACTED**"
                 }
               }
@@ -2850,10 +2850,10 @@
             "MACFiltering": {
               "Mode": "Off",
               "Entry": {
-                "38:00:25:29:66:16": {
+                "aa:aa:aa:aa:00:01": {
                   "MACAddress": "**REDACTED**"
                 },
-                "80:38:fb:c1:34:69": {
+                "aa:aa:aa:aa:00:02": {
                   "MACAddress": "**REDACTED**"
                 }
               }
@@ -3318,7 +3318,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "Dresde",
+          "Name": "Host-1",
           "DeviceType": "stb",
           "Active": true,
           "Tags": "lan edev mac physical eth ipv4 ipv6",
@@ -3376,7 +3376,7 @@
               "Source": "default"
             },
             {
-              "Name": "Dresde",
+              "Name": "Host-1",
               "Source": "webui"
             }
           ],
@@ -3394,7 +3394,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "Netgear",
+          "Name": "Host-2",
           "DeviceType": "homepoint",
           "Active": true,
           "Tags": "lan edev mac physical eth",
@@ -3450,7 +3450,7 @@
               "Source": "default"
             },
             {
-              "Name": "Netgear",
+              "Name": "Host-2",
               "Source": "webui"
             }
           ],
@@ -3466,7 +3466,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "Steyr",
+          "Name": "Host-3",
           "DeviceType": "stb",
           "Active": true,
           "Tags": "lan edev mac physical eth ipv4 ipv6",
@@ -3524,7 +3524,7 @@
               "Source": "default"
             },
             {
-              "Name": "Steyr",
+              "Name": "Host-3",
               "Source": "webui"
             }
           ],
@@ -3550,7 +3550,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "CARP",
+          "Name": "Host-4",
           "DeviceType": "stb",
           "Active": true,
           "Tags": "lan edev mac physical eth",
@@ -3606,7 +3606,7 @@
               "Source": "default"
             },
             {
-              "Name": "CARP",
+              "Name": "Host-4",
               "Source": "webui"
             }
           ],
@@ -3939,7 +3939,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "FXS1",
+          "Name": "Host-5",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset physical",
@@ -3977,15 +3977,15 @@
           ],
           "Names": [
             {
-              "Name": "FXS1",
+              "Name": "Host-5",
               "Source": "default"
             },
             {
-              "Name": "FXS1",
+              "Name": "Host-5",
               "Source": "handset"
             },
             {
-              "Name": "FXS1",
+              "Name": "Host-5",
               "Source": "webui"
             }
           ],
@@ -4005,7 +4005,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "Cuisine",
+          "Name": "Host-6",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset dect physical",
@@ -4047,15 +4047,15 @@
           ],
           "Names": [
             {
-              "Name": "HS039BB4B296",
+              "Name": "Host-7",
               "Source": "default"
             },
             {
-              "Name": "Cuisine",
+              "Name": "Host-6",
               "Source": "handset"
             },
             {
-              "Name": "Cuisine",
+              "Name": "Host-6",
               "Source": "webui"
             }
           ],
@@ -4075,7 +4075,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "Chambre",
+          "Name": "Host-8",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset dect physical",
@@ -4117,15 +4117,15 @@
           ],
           "Names": [
             {
-              "Name": "HS039B940C60",
+              "Name": "Host-9",
               "Source": "default"
             },
             {
-              "Name": "Chambre",
+              "Name": "Host-8",
               "Source": "handset"
             },
             {
-              "Name": "Chambre",
+              "Name": "Host-8",
               "Source": "webui"
             }
           ],
@@ -4145,7 +4145,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "Bureau",
+          "Name": "Host-10",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset dect physical",
@@ -4187,15 +4187,15 @@
           ],
           "Names": [
             {
-              "Name": "HS03BF5E96A5",
+              "Name": "Host-11",
               "Source": "default"
             },
             {
-              "Name": "Bureau",
+              "Name": "Host-10",
               "Source": "handset"
             },
             {
-              "Name": "Bureau",
+              "Name": "Host-10",
               "Source": "webui"
             }
           ],
@@ -4215,7 +4215,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "Couloir",
+          "Name": "Host-12",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset dect physical",
@@ -4257,15 +4257,15 @@
           ],
           "Names": [
             {
-              "Name": "HS03BF5EA275",
+              "Name": "Host-13",
               "Source": "default"
             },
             {
-              "Name": "Couloir",
+              "Name": "Host-12",
               "Source": "handset"
             },
             {
-              "Name": "Couloir",
+              "Name": "Host-12",
               "Source": "webui"
             }
           ],
@@ -4285,7 +4285,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "device_20",
+          "Name": "Host-14",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -4301,18 +4301,18 @@
           "ModelNumber": "SG_LB3_1.2.4",
           "ModelURL": "",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:483b3a4c-3c38-f837-fd49-3e3a483b3a4c",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000001",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Unspecified, UPnP/1.0, Unspecified",
           "Index": "20",
           "Names": [
             {
-              "Name": "device_20",
+              "Name": "Host-14",
               "Source": "default"
             },
             {
-              "Name": "WPS Access Point",
+              "Name": "Host-15",
               "Source": "upnpfriendlyname"
             }
           ],
@@ -4336,7 +4336,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Dresde",
+            "Name": "Host-1",
             "DeviceType": "stb",
             "Active": true,
             "Tags": "lan edev mac physical eth ipv4 ipv6",
@@ -4394,7 +4394,7 @@
                 "Source": "default"
               },
               {
-                "Name": "Dresde",
+                "Name": "Host-1",
                 "Source": "webui"
               }
             ],
@@ -4412,7 +4412,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Netgear",
+            "Name": "Host-2",
             "DeviceType": "homepoint",
             "Active": true,
             "Tags": "lan edev mac physical eth",
@@ -4468,7 +4468,7 @@
                 "Source": "default"
               },
               {
-                "Name": "Netgear",
+                "Name": "Host-2",
                 "Source": "webui"
               }
             ],
@@ -4484,7 +4484,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Steyr",
+            "Name": "Host-3",
             "DeviceType": "stb",
             "Active": true,
             "Tags": "lan edev mac physical eth ipv4 ipv6",
@@ -4542,7 +4542,7 @@
                 "Source": "default"
               },
               {
-                "Name": "Steyr",
+                "Name": "Host-3",
                 "Source": "webui"
               }
             ],
@@ -4568,7 +4568,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "CARP",
+            "Name": "Host-4",
             "DeviceType": "stb",
             "Active": true,
             "Tags": "lan edev mac physical eth",
@@ -4624,7 +4624,7 @@
                 "Source": "default"
               },
               {
-                "Name": "CARP",
+                "Name": "Host-4",
                 "Source": "webui"
               }
             ],
@@ -4647,7 +4647,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Dresde",
+            "Name": "Host-1",
             "DeviceType": "stb",
             "Active": true,
             "Tags": "lan edev mac physical eth ipv4 ipv6",
@@ -4705,7 +4705,7 @@
                 "Source": "default"
               },
               {
-                "Name": "Dresde",
+                "Name": "Host-1",
                 "Source": "webui"
               }
             ],
@@ -4723,7 +4723,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Netgear",
+            "Name": "Host-2",
             "DeviceType": "homepoint",
             "Active": true,
             "Tags": "lan edev mac physical eth",
@@ -4779,7 +4779,7 @@
                 "Source": "default"
               },
               {
-                "Name": "Netgear",
+                "Name": "Host-2",
                 "Source": "webui"
               }
             ],
@@ -4795,7 +4795,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Steyr",
+            "Name": "Host-3",
             "DeviceType": "stb",
             "Active": true,
             "Tags": "lan edev mac physical eth ipv4 ipv6",
@@ -4853,7 +4853,7 @@
                 "Source": "default"
               },
               {
-                "Name": "Steyr",
+                "Name": "Host-3",
                 "Source": "webui"
               }
             ],
@@ -4879,7 +4879,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "CARP",
+            "Name": "Host-4",
             "DeviceType": "stb",
             "Active": true,
             "Tags": "lan edev mac physical eth",
@@ -4935,7 +4935,7 @@
                 "Source": "default"
               },
               {
-                "Name": "CARP",
+                "Name": "Host-4",
                 "Source": "webui"
               }
             ],

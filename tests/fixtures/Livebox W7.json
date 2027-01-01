@@ -403,25 +403,25 @@
                 "Enable": true,
                 "Alias": "cpe-60",
                 "Tag": 60,
-                "Value": "736167656d"
+                "Value": "0000000000"
               },
               "61": {
                 "Enable": true,
                 "Alias": "cpe-61",
                 "Tag": 61,
-                "Value": "0178C2139EB200"
+                "Value": "00000000000000"
               },
               "77": {
                 "Enable": true,
                 "Alias": "cpe-77",
                 "Tag": 77,
-                "Value": "2b46535644534c5f6c697665626f782e496e7465726e65742e736f66746174686f6d652e4c697665626f7837"
+                "Value": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "90": {
                 "Enable": true,
                 "Alias": "cpe-90",
                 "Tag": 90,
-                "Value": "00000000000000000000001a0900000558010341010d6674692f713336616767363c127e5f43746e2e4f314552774d4034263f031359170129f311dfe3622f9d1b7d8050828b"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               }
             },
             "ReqOption": {
@@ -429,19 +429,19 @@
                 "Enable": true,
                 "Alias": "cpe-1",
                 "Tag": 1,
-                "Value": "fffffe00"
+                "Value": "00000000"
               },
               "3": {
                 "Enable": true,
                 "Alias": "cpe-3",
                 "Tag": 3,
-                "Value": "5a5d6c01"
+                "Value": "00000000"
               },
               "6": {
                 "Enable": true,
                 "Alias": "cpe-6",
                 "Tag": 6,
-                "Value": "51fd9509500af601"
+                "Value": "0000000000000000"
               },
               "15": {
                 "Enable": true,
@@ -453,37 +453,37 @@
                 "Enable": true,
                 "Alias": "cpe-28",
                 "Tag": 28,
-                "Value": "5a5d6dff"
+                "Value": "00000000"
               },
               "51": {
                 "Enable": true,
                 "Alias": "cpe-51",
                 "Tag": 51,
-                "Value": "0003f480"
+                "Value": "00000000"
               },
               "58": {
                 "Enable": true,
                 "Alias": "cpe-58",
                 "Tag": 58,
-                "Value": "0001840a"
+                "Value": "00000000"
               },
               "59": {
                 "Enable": true,
                 "Alias": "cpe-59",
                 "Tag": 59,
-                "Value": "00032a00"
+                "Value": "00000000"
               },
               "90": {
                 "Enable": true,
                 "Alias": "cpe-90",
                 "Tag": 90,
-                "Value": "0000000000000000000000646863706c697665626f786672323530"
+                "Value": "000000000000000000000000000000000000000000000000000000"
               },
               "119": {
                 "Enable": true,
                 "Alias": "cpe-119",
                 "Tag": 119,
-                "Value": "034e414e06616363657373116f72616e67652d6d756c74696d65646961036e657400"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000"
               },
               "120": {
                 "Enable": true,
@@ -495,7 +495,7 @@
                 "Enable": true,
                 "Alias": "cpe-125",
                 "Tag": 125,
-                "Value": "000005580c010a00010000000000000000"
+                "Value": "0000000000000000000000000000000000"
               }
             }
           }
@@ -526,62 +526,62 @@
                 "Enable": true,
                 "Alias": "cpe-11",
                 "Tag": 11,
-                "Value": "00000000000000000000001a0900000558010341010d6674692f713336616767363c127e5f43746e2e4f314552774d4034263f031359170129f311dfe3622f9d1b7d8050828b"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "15": {
                 "Enable": true,
                 "Alias": "cpe-15",
                 "Tag": 15,
-                "Value": "002b46535644534c5f6c697665626f782e496e7465726e65742e736f66746174686f6d652e4c697665626f7837"
+                "Value": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "16": {
                 "Enable": true,
                 "Alias": "cpe-16",
                 "Tag": 16,
-                "Value": "0000040e0005736167656d"
+                "Value": "0000000000000000000000"
               },
               "17": {
                 "Enable": false,
                 "Alias": "cpe-17",
                 "Tag": 17,
-                "Value": "000005580006000e495056365f524551554553544544"
+                "Value": "00000000000000000000000000000000000000000000"
               }
             },
             "ReceivedOption": {
               "1": {
                 "Tag": 1,
                 "Alias": "cpe-1",
-                "Value": "0003000178c2139eb200"
+                "Value": "00000000000000000000"
               },
               "2": {
                 "Tag": 2,
                 "Alias": "cpe-2",
-                "Value": "0003000184262b7f5d71"
+                "Value": "00000000000000000000"
               },
               "11": {
                 "Tag": 11,
                 "Alias": "cpe-11",
-                "Value": "0000000000000000000000646863706c697665626f786672323530"
+                "Value": "000000000000000000000000000000000000000000000000000000"
               },
               "17": {
                 "Tag": 17,
                 "Alias": "cpe-17",
-                "Value": "000005580001000a00010000000000000000"
+                "Value": "000000000000000000000000000000000000"
               },
               "23": {
                 "Tag": 23,
                 "Alias": "cpe-23",
-                "Value": "2a01cfc42000000f00000000000000012a01cfc4218040010000000000000002"
+                "Value": "0000000000000000000000000000000000000000000000000000000000000000"
               },
               "24": {
                 "Tag": 24,
                 "Alias": "cpe-24",
-                "Value": "034e414e06616363657373116f72616e67652d6d756c74696d65646961036e657400"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000"
               },
               "25": {
                 "Tag": 25,
                 "Alias": "cpe-25",
-                "Value": "139eb2000001840a00032a00001a00190003f4800003f480382a01cb05891fae000000000000000000"
+                "Value": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               }
             }
           }
@@ -1582,7 +1582,7 @@
                 "Origin": "System",
                 "Gateway": ""
               },
-              "00:03:00:01:00:c3:0a:aa:98:87": {
+              "00:03:00:01:aa:aa:aa:aa:00:33": {
                 "Enable": true,
                 "Status": "bound",
                 "DstLen": 64,
@@ -1595,7 +1595,7 @@
                 "Origin": "DHCPv6",
                 "Gateway": "**REDACTED**"
               },
-              "00:03:00:01:dc:6a:e7:1b:97:f3": {
+              "00:03:00:01:aa:aa:aa:aa:00:34": {
                 "Enable": true,
                 "Status": "error",
                 "DstLen": 64,
@@ -2539,7 +2539,7 @@
                 "Key": "**REDACTED**",
                 "Value": 3,
                 "LastOccurrence": "2025-09-07T15:07:38Z",
-                "Info": "00:C3:0A:AA:98:87 @ wl1 => wl0"
+                "Info": "AA:AA:AA:AA:00:33 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "**REDACTED**",
@@ -3092,7 +3092,7 @@
                 "Key": "**REDACTED**",
                 "Value": 6,
                 "LastOccurrence": "2025-09-07T16:06:32Z",
-                "Info": "A4:E2:87:06:FA:09 @ wl0 => wl1"
+                "Info": "AA:AA:AA:AA:00:35 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "**REDACTED**",
@@ -3292,8 +3292,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "7FF594F51BAF6092",
-              "R0KHKey": "98AB8CBE4217942CA67CEEFA09958877",
+              "NASIdentifier": "000000000000000C",
+              "R0KHKey": "0000000000000000000000000000000C",
               "MobilityDomain": 16236
             },
             "IEEE80211u": {
@@ -3781,15 +3781,15 @@
               "LastToggleReason": ""
             },
             "Neighbour": {
-              "_78-c2-13-9e-b2-08": {
+              "_aa-aa-aa-aa-00-36": {
                 "BSSID": "**REDACTED**",
                 "SSID": "**REDACTED**",
                 "Information": 0,
                 "OperatingClass": 129,
                 "Channel": 100,
                 "PhyType": 9,
-                "NASIdentifier": "5D630EC142632766",
-                "R0KHKey": "750A9CD4F0B0F27F17E19B066CD48E5A",
+                "NASIdentifier": "000000000000000D",
+                "R0KHKey": "0000000000000000000000000000000D",
                 "ColocatedAP": true
               }
             },
@@ -3879,8 +3879,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "5D630EC142632766",
-              "R0KHKey": "750A9CD4F0B0F27F17E19B066CD48E5A",
+              "NASIdentifier": "000000000000000D",
+              "R0KHKey": "0000000000000000000000000000000D",
               "MobilityDomain": 16236
             },
             "IEEE80211u": {
@@ -4690,15 +4690,15 @@
               "LastToggleReason": ""
             },
             "Neighbour": {
-              "_78-c2-13-9e-b2-00": {
+              "_aa-aa-aa-aa-00-37": {
                 "BSSID": "**REDACTED**",
                 "SSID": "**REDACTED**",
                 "Information": 0,
                 "OperatingClass": 4,
                 "Channel": 6,
                 "PhyType": 7,
-                "NASIdentifier": "7FF594F51BAF6092",
-                "R0KHKey": "98AB8CBE4217942CA67CEEFA09958877",
+                "NASIdentifier": "000000000000000C",
+                "R0KHKey": "0000000000000000000000000000000C",
                 "ColocatedAP": true
               }
             },
@@ -5736,7 +5736,7 @@
                 "Key": "**REDACTED**",
                 "Value": 3,
                 "LastOccurrence": "2025-09-07T15:07:38Z",
-                "Info": "00:C3:0A:AA:98:87 @ wl1 => wl0"
+                "Info": "AA:AA:AA:AA:00:33 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "**REDACTED**",
@@ -6289,7 +6289,7 @@
                 "Key": "**REDACTED**",
                 "Value": 6,
                 "LastOccurrence": "2025-09-07T16:06:32Z",
-                "Info": "A4:E2:87:06:FA:09 @ wl0 => wl1"
+                "Info": "AA:AA:AA:AA:00:35 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "**REDACTED**",
@@ -6489,8 +6489,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "B11B5DE63BE51FDE",
-              "R0KHKey": "73B902D439E6E30107D356034B9EDA96",
+              "NASIdentifier": "000000000000000E",
+              "R0KHKey": "0000000000000000000000000000000E",
               "MobilityDomain": 16236
             },
             "IEEE80211u": {
@@ -6605,15 +6605,15 @@
               "LastToggleReason": ""
             },
             "Neighbour": {
-              "_78-c2-13-9e-b2-09": {
+              "_aa-aa-aa-aa-00-38": {
                 "BSSID": "**REDACTED**",
                 "SSID": "**REDACTED**",
                 "Information": 0,
                 "OperatingClass": 129,
                 "Channel": 100,
                 "PhyType": 9,
-                "NASIdentifier": "93F0482485A11C7D",
-                "R0KHKey": "AB322BDD1368DC4B5EF2899C2FFF75A0",
+                "NASIdentifier": "000000000000000F",
+                "R0KHKey": "0000000000000000000000000000000F",
                 "ColocatedAP": true
               }
             },
@@ -6703,8 +6703,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "93F0482485A11C7D",
-              "R0KHKey": "AB322BDD1368DC4B5EF2899C2FFF75A0",
+              "NASIdentifier": "000000000000000F",
+              "R0KHKey": "0000000000000000000000000000000F",
               "MobilityDomain": 16236
             },
             "IEEE80211u": {
@@ -6819,15 +6819,15 @@
               "LastToggleReason": ""
             },
             "Neighbour": {
-              "_78-c2-13-9e-b2-01": {
+              "_aa-aa-aa-aa-00-39": {
                 "BSSID": "**REDACTED**",
                 "SSID": "**REDACTED**",
                 "Information": 0,
                 "OperatingClass": 4,
                 "Channel": 6,
                 "PhyType": 7,
-                "NASIdentifier": "B11B5DE63BE51FDE",
-                "R0KHKey": "73B902D439E6E30107D356034B9EDA96",
+                "NASIdentifier": "000000000000000E",
+                "R0KHKey": "0000000000000000000000000000000E",
                 "ColocatedAP": true
               }
             },
@@ -7520,7 +7520,7 @@
                 "Key": "**REDACTED**",
                 "Value": 3,
                 "LastOccurrence": "2025-09-07T15:07:38Z",
-                "Info": "00:C3:0A:AA:98:87 @ wl1 => wl0"
+                "Info": "AA:AA:AA:AA:00:33 @ wl1 => wl0"
               },
               "EpAssocFail": {
                 "Key": "**REDACTED**",
@@ -8073,7 +8073,7 @@
                 "Key": "**REDACTED**",
                 "Value": 6,
                 "LastOccurrence": "2025-09-07T16:06:32Z",
-                "Info": "A4:E2:87:06:FA:09 @ wl0 => wl1"
+                "Info": "AA:AA:AA:AA:00:35 @ wl0 => wl1"
               },
               "EpAssocFail": {
                 "Key": "**REDACTED**",
@@ -8273,8 +8273,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "7FF594F51BAF6092",
-              "R0KHKey": "98AB8CBE4217942CA67CEEFA09958877",
+              "NASIdentifier": "000000000000000C",
+              "R0KHKey": "0000000000000000000000000000000C",
               "MobilityDomain": 16236
             },
             "IEEE80211u": {
@@ -8762,15 +8762,15 @@
               "LastToggleReason": ""
             },
             "Neighbour": {
-              "_78-c2-13-9e-b2-08": {
+              "_aa-aa-aa-aa-00-36": {
                 "BSSID": "**REDACTED**",
                 "SSID": "**REDACTED**",
                 "Information": 0,
                 "OperatingClass": 129,
                 "Channel": 100,
                 "PhyType": 9,
-                "NASIdentifier": "5D630EC142632766",
-                "R0KHKey": "750A9CD4F0B0F27F17E19B066CD48E5A",
+                "NASIdentifier": "000000000000000D",
+                "R0KHKey": "0000000000000000000000000000000D",
                 "ColocatedAP": true
               }
             },
@@ -8860,8 +8860,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "5D630EC142632766",
-              "R0KHKey": "750A9CD4F0B0F27F17E19B066CD48E5A",
+              "NASIdentifier": "000000000000000D",
+              "R0KHKey": "0000000000000000000000000000000D",
               "MobilityDomain": 16236
             },
             "IEEE80211u": {
@@ -9671,15 +9671,15 @@
               "LastToggleReason": ""
             },
             "Neighbour": {
-              "_78-c2-13-9e-b2-00": {
+              "_aa-aa-aa-aa-00-37": {
                 "BSSID": "**REDACTED**",
                 "SSID": "**REDACTED**",
                 "Information": 0,
                 "OperatingClass": 4,
                 "Channel": 6,
                 "PhyType": 7,
-                "NASIdentifier": "7FF594F51BAF6092",
-                "R0KHKey": "98AB8CBE4217942CA67CEEFA09958877",
+                "NASIdentifier": "000000000000000C",
+                "R0KHKey": "0000000000000000000000000000000C",
                 "ColocatedAP": true
               }
             },
@@ -9956,7 +9956,7 @@
           "Protocol": "6",
           "ExternalPort": "24770",
           "InternalPort": "8443",
-          "SourcePrefix": "81.253.218.26",
+          "SourcePrefix": "192.0.2.1",
           "DestinationIPAddress": "**REDACTED**",
           "DestinationMACAddress": "",
           "LeaseDuration": 3600,
@@ -10124,7 +10124,7 @@
     "Dhcp.async_get_dhcp_leases": {
       "status": {
         "default": {
-          "01:28:c2:dd:8c:6a:1f": {
+          "01:aa:aa:aa:aa:00:3a": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10149,7 +10149,7 @@
             "RequestOptionList": "",
             "OptionNumberOfEntries": 0
           },
-          "01:00:0c:29:c9:0e:c8": {
+          "01:aa:aa:aa:aa:00:3b": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10174,7 +10174,7 @@
             "RequestOptionList": "",
             "OptionNumberOfEntries": 0
           },
-          "01:48:e1:e9:a2:62:67": {
+          "01:aa:aa:aa:aa:00:3c": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10190,7 +10190,7 @@
             "Reserved": true,
             "Internal": false,
             "OnHold": false,
-            "FriendlyName": "meross-mss210-6267",
+            "FriendlyName": "Host-117",
             "Flags": 2600,
             "TransactionID": 1035671572,
             "CIAddr": "0.0.0.0",
@@ -10199,7 +10199,7 @@
             "RequestOptionList": "53,57,50,54,55,12",
             "OptionNumberOfEntries": 6
           },
-          "01:dc:6a:e7:1b:97:f3": {
+          "01:aa:aa:aa:aa:00:34": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10215,7 +10215,7 @@
             "Reserved": true,
             "Internal": false,
             "OnHold": false,
-            "FriendlyName": "Xiaomi-13",
+            "FriendlyName": "Host-118",
             "Flags": 2600,
             "TransactionID": 643372325,
             "CIAddr": "0.0.0.0",
@@ -10224,7 +10224,7 @@
             "RequestOptionList": "53,61,50,57,60,12,55",
             "OptionNumberOfEntries": 7
           },
-          "01:f0:57:a6:a7:99:4b": {
+          "01:aa:aa:aa:aa:00:3d": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10249,7 +10249,7 @@
             "RequestOptionList": "",
             "OptionNumberOfEntries": 0
           },
-          "01:40:1c:83:3c:a0:37": {
+          "01:aa:aa:aa:aa:00:3e": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10274,7 +10274,7 @@
             "RequestOptionList": "",
             "OptionNumberOfEntries": 0
           },
-          "01:a4:e2:87:06:fa:09": {
+          "01:aa:aa:aa:aa:00:35": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10290,7 +10290,7 @@
             "Reserved": true,
             "Internal": false,
             "OnHold": false,
-            "FriendlyName": "Xiaomi-Pad-6",
+            "FriendlyName": "Host-119",
             "Flags": 2600,
             "TransactionID": 2878915819,
             "CIAddr": "0.0.0.0",
@@ -10299,7 +10299,7 @@
             "RequestOptionList": "53,61,50,57,60,12,55",
             "OptionNumberOfEntries": 7
           },
-          "01:00:c3:0a:aa:98:87": {
+          "01:aa:aa:aa:aa:00:33": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10315,7 +10315,7 @@
             "Reserved": true,
             "Internal": false,
             "OnHold": false,
-            "FriendlyName": "Xiaomi-12T-Pro",
+            "FriendlyName": "Host-120",
             "Flags": 2600,
             "TransactionID": 30492111,
             "CIAddr": "0.0.0.0",
@@ -10324,7 +10324,7 @@
             "RequestOptionList": "53,61,50,54,57,60,12,55",
             "OptionNumberOfEntries": 8
           },
-          "01:04:7b:cb:b7:d2:ee": {
+          "01:aa:aa:aa:aa:00:3f": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10340,7 +10340,7 @@
             "Reserved": true,
             "Internal": false,
             "OnHold": false,
-            "FriendlyName": "LAPTOP-TSA",
+            "FriendlyName": "Host-121",
             "Flags": 2600,
             "TransactionID": 565943477,
             "CIAddr": "0.0.0.0",
@@ -10349,7 +10349,7 @@
             "RequestOptionList": "53,61,50,12,81,60,55",
             "OptionNumberOfEntries": 7
           },
-          "01:e4:65:b8:31:79:24": {
+          "01:aa:aa:aa:aa:00:40": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10365,7 +10365,7 @@
             "Reserved": true,
             "Internal": false,
             "OnHold": false,
-            "FriendlyName": "RainBird",
+            "FriendlyName": "Host-122",
             "Flags": 2600,
             "TransactionID": 1696115548,
             "CIAddr": "0.0.0.0",
@@ -10374,7 +10374,7 @@
             "RequestOptionList": "53,57,50,54,55,12,61",
             "OptionNumberOfEntries": 7
           },
-          "01:04:68:74:f2:14:c6": {
+          "01:aa:aa:aa:aa:00:41": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10399,7 +10399,7 @@
             "RequestOptionList": "",
             "OptionNumberOfEntries": 0
           },
-          "01:68:79:c4:69:3d:c2": {
+          "01:aa:aa:aa:aa:00:42": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10415,7 +10415,7 @@
             "Reserved": false,
             "Internal": false,
             "OnHold": false,
-            "FriendlyName": "mxchip",
+            "FriendlyName": "Host-123",
             "Flags": 2088,
             "TransactionID": 1871422458,
             "CIAddr": "0.0.0.0",
@@ -10424,7 +10424,7 @@
             "RequestOptionList": "53,57,50,54,55,12",
             "OptionNumberOfEntries": 6
           },
-          "01:8c:cd:e8:86:18:83": {
+          "01:aa:aa:aa:aa:00:43": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10440,7 +10440,7 @@
             "Reserved": false,
             "Internal": false,
             "OnHold": false,
-            "FriendlyName": "Wii",
+            "FriendlyName": "Host-124",
             "Flags": 2088,
             "TransactionID": 4261260955,
             "CIAddr": "0.0.0.0",
@@ -10449,7 +10449,7 @@
             "RequestOptionList": "53,61,50,12,55",
             "OptionNumberOfEntries": 5
           },
-          "01:8c:9a:8f:64:9a:d8": {
+          "01:aa:aa:aa:aa:00:44": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10474,7 +10474,7 @@
             "RequestOptionList": "53,50,51,54,55,77,60,57,125",
             "OptionNumberOfEntries": 9
           },
-          "01:30:a9:de:7e:cc:1e": {
+          "01:aa:aa:aa:aa:00:45": {
             "ClientID": "**REDACTED**",
             "IPAddress": "**REDACTED**",
             "MACAddress": "**REDACTED**",
@@ -10490,7 +10490,7 @@
             "Reserved": false,
             "Internal": false,
             "OnHold": false,
-            "FriendlyName": "LGwebOSTV",
+            "FriendlyName": "Host-125",
             "Flags": 2088,
             "TransactionID": 3303052814,
             "CIAddr": "0.0.0.0",
@@ -10517,57 +10517,57 @@
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:28:c2:dd:8c:6a:1f"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:3a"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:00:0c:29:c9:0e:c8"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:3b"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:48:e1:e9:a2:62:67"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:3c"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:dc:6a:e7:1b:97:f3"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:34"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:f0:57:a6:a7:99:4b"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:3d"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:40:1c:83:3c:a0:37"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:3e"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:a4:e2:87:06:fa:09"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:35"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:00:c3:0a:aa:98:87"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:33"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:04:7b:cb:b7:d2:ee"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:3f"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:e4:65:b8:31:79:24"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:40"
         },
         {
           "IPAddress": "**REDACTED**",
           "MACAddress": "**REDACTED**",
-          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:04:68:74:f2:14:c6"
+          "LeasePath": "DHCPv4.Server.Pool.default.Rule.default.Lease.01:aa:aa:aa:aa:00:41"
         }
       ]
     },
@@ -11538,7 +11538,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "Android",
+          "Name": "Host-114",
           "DeviceType": "Set-top Box TV UHD",
           "Active": true,
           "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 upnp mdns dhcp android events",
@@ -11665,13 +11665,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Android",
+              "Name": "Host-114",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Android",
+              "Name": "Host-114",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -11719,35 +11719,35 @@
           "Locations": [],
           "mDNSService": [
             {
-              "Name": "SHIELD-Android-TV-129d7c182f73332de6aee6132bdc9810",
+              "Name": "Host-126",
               "ServiceName": "_googlecast._tcp",
               "Domain": "local",
               "Port": "8009",
-              "Text": "\"id=129d7c182f73332de6aee6132bdc9810\" \"cd=4407892FE54CD9F5AEC24604202675F2\" \"rm=\" \"ve=05\" \"md=SHIELD Android TV\" \"ic=/setup/icon.png\" \"fn=SHIELD\" \"ca=463365\" \"st=0\" \"bs=FA8FC5AD1822\" \"nf=1\" \"ct=BD9A03\" \"rs=\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "129d7c18-2f73-332d-e6ae-e6132bdc9810",
+              "Name": "Host-127",
               "ServiceName": "_googlezone._tcp",
               "Domain": "local",
               "Port": "10001",
-              "Text": "\"id=4407892FE54CD9F5AEC24604202675F2\" \"CGS\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "SHIELD",
+              "Name": "Host-128",
               "ServiceName": "_androidtvremote2._tcp",
               "Domain": "local",
               "Port": "6466",
-              "Text": "\"bt=48:B0:2D:58:56:B7\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "SHIELD",
+              "Name": "Host-128",
               "ServiceName": "_nv_shield_remote._tcp",
               "Domain": "local",
               "Port": "8987",
-              "Text": "\"SERVER_CAPABILITY=69312\" \"SERVER=15f2392d08cbe210\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             }
           ],
@@ -11765,7 +11765,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "SW-HOME-2",
+          "Name": "Host-129",
           "DeviceType": "Switch4",
           "Active": true,
           "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 upnp events",
@@ -11885,7 +11885,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "SW-HOME",
+              "Name": "Host-130",
               "Source": "webui",
               "Suffix": "2",
               "Id": "**REDACTED**"
@@ -11899,7 +11899,7 @@
             },
             {
               "Type": "InternetGatewayDevice",
-              "Source": "upnp-uuid:2f80c8d0-3bf7-e1b9-5d55-9418657de2b4",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000019",
               "Id": "**REDACTED**"
             }
           ],
@@ -11944,7 +11944,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "meross-mss210-6267",
+          "Name": "Host-117",
           "DeviceType": "AC Outlet",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta mdns events",
@@ -12099,19 +12099,19 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "meross-mss210-6267",
+              "Name": "Host-117",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "meross-mss210-6267",
+              "Name": "Host-117",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "meross-mss210",
+              "Name": "Host-131",
               "Source": "webui",
               "Suffix": "6267",
               "Id": "**REDACTED**"
@@ -12154,11 +12154,11 @@
           "Locations": [],
           "mDNSService": [
             {
-              "Name": "MSS210-6267",
+              "Name": "Host-132",
               "ServiceName": "_hap._tcp",
               "Domain": "local",
               "Port": "52432",
-              "Text": "\"c#=2\" \"ff=2\" \"id=1A:DE:E9:31:D7:ED\" \"md=MSS210\" \"pv=1.1\" \"s#=46\" \"sf=0\" \"ci=7\" \"sh=4N6NFg==\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             }
           ],
@@ -12197,7 +12197,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "Xiaomi-13",
+          "Name": "Host-118",
           "DeviceType": "Mobile Android",
           "Active": true,
           "Tags": "lan edev mac physical flowstats wifi ipv4 ipv6 dhcp android ssw_sta vowifi mdns events",
@@ -12352,13 +12352,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Xiaomi-13",
+              "Name": "Host-118",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Xiaomi-13",
+              "Name": "Host-118",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -12459,7 +12459,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "Famille-PC",
+          "Name": "Host-133",
           "DeviceType": "Computer",
           "Active": false,
           "Tags": "lan edev mac physical ipv4 ipv6 dhcp flowstats microsoft wifi ssw_sta mdns events",
@@ -12582,25 +12582,25 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Famille-PC",
+              "Name": "Host-133",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Famille-PC",
+              "Name": "Host-133",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Famille-PC",
+              "Name": "Host-133",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Famille-PC",
+              "Name": "Host-133",
               "Source": "dns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -12677,7 +12677,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "Xiaomi-Pad-6",
+          "Name": "Host-119",
           "DeviceType": "Tablet Android",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp android ssw_sta events",
@@ -12832,13 +12832,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Xiaomi-Pad-6",
+              "Name": "Host-119",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Xiaomi-Pad",
+              "Name": "Host-134",
               "Source": "webui",
               "Suffix": "6",
               "Id": "**REDACTED**"
@@ -12918,7 +12918,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "LGwebOSTV",
+          "Name": "Host-125",
           "DeviceType": "TV",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp upnp ssw_sta lg tv events",
@@ -13073,7 +13073,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "LGwebOSTV",
+              "Name": "Host-125",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -13087,12 +13087,12 @@
             },
             {
               "Type": "MediaRenderer",
-              "Source": "upnp-uuid:5b552c91-aaf9-0d9f-3635-d9ba09b8c602",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000020",
               "Id": "**REDACTED**"
             },
             {
               "Type": "Basic",
-              "Source": "upnp-uuid:45de4690-c00b-e4d7-8c02-da90e7996ce9",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000021",
               "Id": "**REDACTED**"
             }
           ],
@@ -13158,7 +13158,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "Xiaomi-12T-Pro",
+          "Name": "Host-120",
           "DeviceType": "Mobile Android",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp android ssw_sta vowifi mdns events",
@@ -13313,13 +13313,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Xiaomi-12T-Pro",
+              "Name": "Host-120",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Android_SV12BJQR",
+              "Name": "Host-135",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -13401,7 +13401,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "PC1",
+          "Name": "Host-136",
           "DeviceType": "Desktop Windows",
           "Active": true,
           "Tags": "lan mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta microsoft wifi_bridge lltd events",
@@ -13550,31 +13550,31 @@
           ],
           "Names": [
             {
-              "Name": "wifi bridge",
+              "Name": "Host-49",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC1",
+              "Name": "Host-136",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC1",
+              "Name": "Host-136",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC1",
+              "Name": "Host-136",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC1",
+              "Name": "Host-136",
               "Source": "lltdmachinename",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -13690,7 +13690,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "PC-PORTABLE-KIWI",
+          "Name": "Host-137",
           "DeviceType": "Computer",
           "Active": false,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp microsoft ssw_sta mdns lltd events",
@@ -13813,19 +13813,19 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC-PORTABLE-KIWI",
+              "Name": "Host-137",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC-PORTABLE-KIWI-2",
+              "Name": "Host-138",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC-PORTABLE-KIWI",
+              "Name": "Host-137",
               "Source": "lltdmachinename",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -13914,7 +13914,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "LAPTOP-TSA",
+          "Name": "Host-121",
           "DeviceType": "Laptop Windows",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ssw_sta ipv4 ipv6 dhcp microsoft lltd mdns events",
@@ -14069,19 +14069,19 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "LAPTOP-TSA",
+              "Name": "Host-121",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "LAPTOP-TSA",
+              "Name": "Host-121",
               "Source": "lltdmachinename",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "LAPTOP-TSA-2",
+              "Name": "Host-139",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -14171,11 +14171,11 @@
           },
           "mDNSService": [
             {
-              "Name": "686549552",
+              "Name": "Host-140",
               "ServiceName": "_teamviewer._tcp",
               "Domain": "local",
               "Port": "2020",
-              "Text": "\"DyngateID=686549552\" \"Token=ia7ngDbgcISBfCmn\" \"UUID=c7fdce7c-4b01-4364-9852-af8ff8dc3518\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             }
           ],
@@ -14184,7 +14184,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "clt-sandbox-1",
+          "Name": "Host-141",
           "DeviceType": "Computer",
           "Active": false,
           "Tags": "lan edev mac physical ipv4 ipv6 dhcp microsoft flowstats lltd eth events",
@@ -14279,13 +14279,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "clt-sandbox",
+              "Name": "Host-142",
               "Source": "dhcp",
               "Suffix": "1",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "clt-sandbox",
+              "Name": "Host-142",
               "Source": "lltdmachinename",
               "Suffix": "1",
               "Id": "**REDACTED**"
@@ -14347,7 +14347,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "domo",
+          "Name": "Host-143",
           "DeviceType": "Desktop Linux",
           "Active": false,
           "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 dhcp upnp events",
@@ -14442,7 +14442,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "domo",
+              "Name": "Host-143",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -14501,7 +14501,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "RainBird",
+          "Name": "Host-122",
           "DeviceType": "Computer",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta events",
@@ -14656,7 +14656,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "RainBird",
+              "Name": "Host-122",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -14731,7 +14731,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "clt-dev-1",
+          "Name": "Host-144",
           "DeviceType": "Computer",
           "Active": false,
           "Tags": "lan edev mac physical ipv4 ipv6 dhcp microsoft flowstats eth events",
@@ -14826,7 +14826,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "clt-dev",
+              "Name": "Host-145",
               "Source": "dhcp",
               "Suffix": "1",
               "Id": "**REDACTED**"
@@ -14876,7 +14876,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "BRW046874F214C6",
+          "Name": "Host-146",
           "DeviceType": "Printer",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta mdns events",
@@ -15031,13 +15031,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "BRW046874F214C6",
+              "Name": "Host-146",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "BRW046874F214C6",
+              "Name": "Host-146",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -15120,67 +15120,67 @@
           },
           "mDNSService": [
             {
-              "Name": "Brother MFC-L8390CDW series",
+              "Name": "Host-147",
               "ServiceName": "_pdl-datastream._tcp",
               "Domain": "local",
               "Port": "9100",
-              "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=http://BRW046874F214C6.local./\" \"priority=75\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=F\" \"TBCP=T\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Brother MFC-L8390CDW series",
+              "Name": "Host-147",
               "ServiceName": "_printer._tcp",
               "Domain": "local",
               "Port": "515",
-              "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"rp=duerqxesz5090\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=http://BRW046874F214C6.local./\" \"priority=50\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=T\" \"TBCP=F\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Brother MFC-L8390CDW series",
+              "Name": "Host-147",
               "ServiceName": "_ipp._tcp",
               "Domain": "local",
               "Port": "631",
-              "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"rp=ipp/print\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=http://BRW046874F214C6.local./net/net/airprint.html\" \"priority=25\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=T\" \"TBCP=F\" \"rfo=ipp/faxout\" \"URF=SRGB24,W8,CP1,IS19-20,MT1-3-4-5-8-11,OB10,PQ4,RS600,V1.5,DM1\" \"kind=document,envelope,label,postcard\" \"PaperMax=legal-A4\" \"TLS=1.3\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"print_wfds=T\" \"mopria-certified=2.1\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Brother MFC-L8390CDW series",
+              "Name": "Host-147",
               "ServiceName": "_ipps._tcp",
               "Domain": "local",
               "Port": "443",
-              "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"rp=ipp/print\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=https://BRW046874F214C6.local./net/net/airprint.html\" \"priority=25\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=T\" \"TBCP=F\" \"rfo=ipp/faxout\" \"URF=SRGB24,W8,CP1,IS19-20,MT1-3-4-5-8-11,OB10,PQ4,RS600,V1.5,DM1\" \"kind=document,envelope,label,postcard\" \"PaperMax=legal-A4\" \"TLS=1.3\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"print_wfds=T\" \"mopria-certified=2.1\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Brother MFC-L8390CDW series",
+              "Name": "Host-147",
               "ServiceName": "_ipp-tls._tcp",
               "Domain": "local",
               "Port": "631",
-              "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"rp=ipp/print\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=https://BRW046874F214C6.local./net/net/airprint.html\" \"priority=25\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=T\" \"TBCP=F\" \"rfo=ipp/faxout\" \"URF=SRGB24,W8,CP1,IS19-20,MT1-3-4-5-8-11,OB10,PQ4,RS600,V1.5,DM1\" \"kind=document,envelope,label,postcard\" \"PaperMax=legal-A4\" \"TLS=1.3\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"print_wfds=T\" \"mopria-certified=2.1\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Brother MFC-L8390CDW series",
+              "Name": "Host-147",
               "ServiceName": "_scanner._tcp",
               "Domain": "local",
               "Port": "54921",
-              "Text": "\"txtvers=1\" \"note=\" \"adminurl=http://BRW046874F214C6.local./\" \"ty=Brother MFC-L8390CDW series\" \"mfg=Brother\" \"mdl=MFC-L8390CDW series\" \"button=T\" \"feeder=T\" \"flatbed=T\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Brother MFC-L8390CDW series",
+              "Name": "Host-147",
               "ServiceName": "_uscan._tcp",
               "Domain": "local",
               "Port": "80",
-              "Text": "\"txtvers=1\" \"vers=2.93\" \"adminurl=http://BRW046874F214C6.local./net/net/airprint.html\" \"representation=http://BRW046874F214C6.local./icons/device-icons-128.png\" \"rs=eSCL\" \"ty=Brother MFC-L8390CDW series\" \"note=\" \"pdl=application/pdf,image/jpeg\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"cs=binary,grayscale,color\" \"is=platen,adf\" \"duplex=T\" \"usb_MFG=Brother\" \"mopria-certified-scan=1.4\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Brother MFC-L8390CDW series",
+              "Name": "Host-147",
               "ServiceName": "_uscans._tcp",
               "Domain": "local",
               "Port": "443",
-              "Text": "\"txtvers=1\" \"vers=2.93\" \"adminurl=https://BRW046874F214C6.local./net/net/airprint.html\" \"representation=https://BRW046874F214C6.local./icons/device-icons-128.png\" \"rs=eSCL\" \"ty=Brother MFC-L8390CDW series\" \"note=\" \"pdl=application/pdf,image/jpeg\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"cs=binary,grayscale,color\" \"is=platen,adf\" \"duplex=T\" \"usb_MFG=Brother\" \"mopria-certified-scan=1.4\" ",
+              "Text": "**REDACTED**",
               "Id": "**REDACTED**"
             }
           ],
@@ -15196,7 +15196,7 @@
           "FirstSeen": "2025-08-23T18:34:10Z",
           "LastConnection": "2025-08-23T18:34:10Z",
           "LastChanged": "2025-09-07T14:43:27Z",
-          "Master": "78:C2:13:9E:B2:00",
+          "Master": "AA:AA:AA:AA:00:37",
           "Location": "",
           "Owner": "",
           "Manufacturer": "Sagemcom",
@@ -15317,7 +15317,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "PC_MLTV_WHD95",
+          "Name": "Host-148",
           "DeviceType": "Set-top Box",
           "Active": true,
           "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 dhcp stb orange power_state upnp information green manageable events",
@@ -15452,13 +15452,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC_MLTV_WHD95",
+              "Name": "Host-148",
               "Source": "UserClassID",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Decodeur TV Orange",
+              "Name": "Host-149",
               "Source": "upnp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -15477,12 +15477,12 @@
             },
             {
               "Type": "MediaRenderer",
-              "Source": "upnp-uuid:00ababad-7947-1048-8a00-8c9a8f649ad8",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000022",
               "Id": "**REDACTED**"
             },
             {
               "Type": "Basic",
-              "Source": "upnp-uuid:82621939-1259-54de-9d5c-1c70700a4d74",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000023",
               "Id": "**REDACTED**"
             }
           ],
@@ -15533,7 +15533,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "mxchip",
+          "Name": "Host-123",
           "DeviceType": "Computer",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta events",
@@ -15688,7 +15688,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "mxchip",
+              "Name": "Host-123",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -15763,7 +15763,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "dhcp",
-          "Name": "FortiGate-VM64",
+          "Name": "Host-150",
           "DeviceType": "Computer",
           "Active": false,
           "Tags": "lan edev mac physical ipv4 ipv6 dhcp wifi flowstats events",
@@ -15886,7 +15886,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "FortiGate-VM64",
+              "Name": "Host-150",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -16288,7 +16288,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "Wii",
+          "Name": "Host-124",
           "DeviceType": "Computer",
           "Active": false,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta events",
@@ -16443,7 +16443,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Wii",
+              "Name": "Host-124",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -16568,54 +16568,54 @@
             {
               "Type": "PTR",
               "Entry": "_ssw._tcp.local.",
-              "Value": "mss_ssw_78:c2:13:9e:b2:00 on LIVEBOX._ssw._tcp.local. ",
+              "Value": "mss_ssw_aa:aa:aa:aa:00:37 on LIVEBOX._ssw._tcp.local. ",
               "Id": "**REDACTED**"
             },
             {
               "Type": "TXT",
-              "Entry": "mss_ssw_78:c2:13:9e:b2:00 on LIVEBOX._ssw._tcp.local.",
+              "Entry": "mss_ssw_aa:aa:aa:aa:00:37 on LIVEBOX._ssw._tcp.local.",
               "Value": "mode=master ",
               "Id": "**REDACTED**"
             },
             {
               "Type": "TXT",
-              "Entry": "mss_ssw_78:c2:13:9e:b2:00 on LIVEBOX._ssw._tcp.local.",
+              "Entry": "mss_ssw_aa:aa:aa:aa:00:37 on LIVEBOX._ssw._tcp.local.",
               "Value": "capabilities=master ",
               "Id": "**REDACTED**"
             },
             {
               "Type": "TXT",
-              "Entry": "mss_ssw_78:c2:13:9e:b2:00 on LIVEBOX._ssw._tcp.local.",
+              "Entry": "mss_ssw_aa:aa:aa:aa:00:37 on LIVEBOX._ssw._tcp.local.",
               "Value": "pairing=auto ",
               "Id": "**REDACTED**"
             },
             {
               "Type": "TXT",
-              "Entry": "mss_ssw_78:c2:13:9e:b2:00 on LIVEBOX._ssw._tcp.local.",
-              "Value": "networkid=78:c2:13:9e:b2:00 ",
+              "Entry": "mss_ssw_aa:aa:aa:aa:00:37 on LIVEBOX._ssw._tcp.local.",
+              "Value": "networkid=aa:aa:aa:aa:00:37 ",
               "Id": "**REDACTED**"
             },
             {
               "Type": "SRV",
-              "Entry": "mss_ssw_78:c2:13:9e:b2:00 on LIVEBOX._ssw._tcp.local.",
+              "Entry": "mss_ssw_aa:aa:aa:aa:00:37 on LIVEBOX._ssw._tcp.local.",
               "Value": "LIVEBOX.local. ",
               "Id": "**REDACTED**"
             },
             {
               "Type": "PTR",
               "Entry": "_mqtt._tcp.local.",
-              "Value": "mss_mqtt_78:c2:13:9e:b2:00 on LIVEBOX._mqtt._tcp.local. ",
+              "Value": "mss_mqtt_aa:aa:aa:aa:00:37 on LIVEBOX._mqtt._tcp.local. ",
               "Id": "**REDACTED**"
             },
             {
               "Type": "TXT",
-              "Entry": "mss_mqtt_78:c2:13:9e:b2:00 on LIVEBOX._mqtt._tcp.local.",
+              "Entry": "mss_mqtt_aa:aa:aa:aa:00:37 on LIVEBOX._mqtt._tcp.local.",
               "Value": "topics=sah/from/$CN/pair-device ",
               "Id": "**REDACTED**"
             },
             {
               "Type": "SRV",
-              "Entry": "mss_mqtt_78:c2:13:9e:b2:00 on LIVEBOX._mqtt._tcp.local.",
+              "Entry": "mss_mqtt_aa:aa:aa:aa:00:37 on LIVEBOX._mqtt._tcp.local.",
               "Value": "LIVEBOX.local. ",
               "Id": "**REDACTED**"
             },
@@ -17552,7 +17552,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "GS305E",
+          "Name": "Host-151",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -17568,20 +17568,20 @@
           "ModelNumber": "GS305E",
           "ModelURL": "http://www.netgear.com/business/products/switches/",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:2f80c8d0-3bf7-e1b9-5d55-9418657de2b4",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000019",
           "UPC": "",
           "PresentationURL": "http://192.168.1.241",
           "Server": "Netgear_Switch UPnP/1.1 GS305E/V1.0.0.22",
           "Index": "254",
           "Names": [
             {
-              "Name": "GS305E",
+              "Name": "Host-151",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "SW-HOME-2-7DE2B4",
+              "Name": "Host-152",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -17593,7 +17593,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "SHIELD Android TV",
+          "Name": "Host-153",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -17609,20 +17609,20 @@
           "ModelNumber": "",
           "ModelURL": "",
           "SerialNumber": "",
-          "UDN": "uuid:129d7c18-2f73-332d-e6ae-e6132bdc9810",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000024",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Linux/4.9.141-tegra-gaf3a644cfe5e, UPnP/1.0, Chromecast/1.6.18",
           "Index": "255",
           "Names": [
             {
-              "Name": "SHIELD Android TV",
+              "Name": "Host-153",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "SHIELD",
+              "Name": "Host-128",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -17643,7 +17643,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Residential Livebox (GPON, WAN Ethernet)",
+          "Name": "Host-63",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -17659,20 +17659,20 @@
           "ModelNumber": "4+",
           "ModelURL": "",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:cbac9324-bc6e-3185-9e73-97a1cf6c60ec",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000025",
           "UPC": "",
           "PresentationURL": "http://192.168.1.254",
           "Server": "Unspecified, UPnP/1.0, SoftAtHome",
           "Index": "256",
           "Names": [
             {
-              "Name": "Residential Livebox (GPON, WAN Ethernet)",
+              "Name": "Host-63",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Orange Livebox",
+              "Name": "Host-64",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -17684,7 +17684,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "FXS1",
+          "Name": "Host-5",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset physical",
@@ -17722,13 +17722,13 @@
           ],
           "Names": [
             {
-              "Name": "FXS1",
+              "Name": "Host-5",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "FXS1",
+              "Name": "Host-5",
               "Source": "handset",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -17752,7 +17752,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Residential Livebox (GPON, WAN Ethernet)",
+          "Name": "Host-63",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp embedded logical",
@@ -17768,20 +17768,20 @@
           "ModelNumber": "4+",
           "ModelURL": "http://www.sagemcom.com/",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:3326ed14-cc26-32a4-80eb-fafd2ba862bb",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000026",
           "UPC": "",
           "PresentationURL": "http://192.168.1.254",
           "Server": "Unspecified, UPnP/1.0, SoftAtHome",
           "Index": "258",
           "Names": [
             {
-              "Name": "Residential Livebox (GPON, WAN Ethernet)",
+              "Name": "Host-63",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Orange Livebox",
+              "Name": "Host-64",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -17792,9 +17792,9 @@
             {
               "ServiceType": "urn:schemas-upnp-org:service:WANCommonInterfaceConfig:1",
               "ServiceId": "urn:upnp-org:serviceId:WANCommonIFC1",
-              "SCPDURL": "/cbac9324/gateicfgSCPD.xml",
-              "ControlURL": "/cbac9324/upnp/control/WANCommonIFC1",
-              "EventSubURL": "/cbac9324/upnp/control/WANCommonIFC1",
+              "SCPDURL": "/00000000/gateicfgSCPD.xml",
+              "ControlURL": "/00000000/upnp/control/WANCommonIFC1",
+              "EventSubURL": "/00000000/upnp/control/WANCommonIFC1",
               "Id": "**REDACTED**"
             }
           ]
@@ -17802,7 +17802,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Residential Livebox (GPON, WAN Ethernet)",
+          "Name": "Host-63",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp embedded logical",
@@ -17818,20 +17818,20 @@
           "ModelNumber": "4+",
           "ModelURL": "http://www.sagemcom.com/",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:9b5b6c9e-ab13-3ae0-8496-fd3548d69ae6",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000027",
           "UPC": "",
           "PresentationURL": "http://192.168.1.254",
           "Server": "Unspecified, UPnP/1.0, SoftAtHome",
           "Index": "259",
           "Names": [
             {
-              "Name": "Residential Livebox (GPON, WAN Ethernet)",
+              "Name": "Host-63",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Orange Livebox",
+              "Name": "Host-64",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -17842,17 +17842,17 @@
             {
               "ServiceType": "urn:schemas-upnp-org:service:WANIPConnection:2",
               "ServiceId": "urn:upnp-org:serviceId:WANIPConn1",
-              "SCPDURL": "/cbac9324/gateconnSCPD_IP.xml",
-              "ControlURL": "/cbac9324/upnp/control/WANIPConn1",
-              "EventSubURL": "/cbac9324/upnp/control/WANIPConn1",
+              "SCPDURL": "/00000000/gateconnSCPD_IP.xml",
+              "ControlURL": "/00000000/upnp/control/WANIPConn1",
+              "EventSubURL": "/00000000/upnp/control/WANIPConn1",
               "Id": "**REDACTED**"
             },
             {
               "ServiceType": "urn:schemas-upnp-org:service:WANIPv6FirewallControl:1",
               "ServiceId": "urn:upnp-org:serviceId:WANIPv6FwCtrl1",
-              "SCPDURL": "/cbac9324/wanipv6fwctrlSCPD.xml",
-              "ControlURL": "/cbac9324/upnp/control/WANIPv6FwCtrl1",
-              "EventSubURL": "/cbac9324/upnp/control/WANIPv6FwCtrl1",
+              "SCPDURL": "/00000000/wanipv6fwctrlSCPD.xml",
+              "ControlURL": "/00000000/upnp/control/WANIPv6FwCtrl1",
+              "EventSubURL": "/00000000/upnp/control/WANIPv6FwCtrl1",
               "Id": "**REDACTED**"
             }
           ]
@@ -17860,7 +17860,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "FXS2",
+          "Name": "Host-57",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset physical",
@@ -17898,13 +17898,13 @@
           ],
           "Names": [
             {
-              "Name": "FXS2",
+              "Name": "Host-57",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "FXS2",
+              "Name": "Host-57",
               "Source": "handset",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -17928,7 +17928,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "SagemcomFast5698_OFR",
+          "Name": "Host-154",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -17944,20 +17944,20 @@
           "ModelNumber": "1234",
           "ModelURL": "",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:1a79e492-0e85-15bd-3858-b36263b54ab2",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000028",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Unspecified, UPnP/1.0, Unspecified",
           "Index": "261",
           "Names": [
             {
-              "Name": "SagemcomFast5698_OFR",
+              "Name": "Host-154",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "WPS Access Point",
+              "Name": "Host-15",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -17978,7 +17978,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Home Assistant OS",
+          "Name": "Host-61",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -17994,20 +17994,20 @@
           "ModelNumber": "2025.9.1",
           "ModelURL": "https://www.home-assistant.io",
           "SerialNumber": "**REDACTED**",
-          "UDN": "UUID:7AE5B998-9180-47AE-AFEE-D1564628BF96",
+          "UDN": "UUID:00000000-0000-4000-8000-000000000029",
           "UPC": "",
           "PresentationURL": "http://192.168.1.126:8123",
           "Server": "async-upnp-client/0.45.0 UPnP/2.0 Server/1.0",
           "Index": "262",
           "Names": [
             {
-              "Name": "Home Assistant OS",
+              "Name": "Host-61",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Maison (Home Assistant)",
+              "Name": "Host-155",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -18019,7 +18019,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "SoftAtHome Media Renderer",
+          "Name": "Host-60",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -18035,20 +18035,20 @@
           "ModelNumber": "1.7.19",
           "ModelURL": "http://www.softathome.com",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:00ababad-7947-1048-8a00-8c9a8f649ad8",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000022",
           "UPC": "",
           "PresentationURL": "",
           "Server": "POSIX UPnP/1.0 SoftAtHome/1.7.19",
           "Index": "263",
           "Names": [
             {
-              "Name": "SoftAtHome Media Renderer",
+              "Name": "Host-60",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Decodeur TV Orange",
+              "Name": "Host-149",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -18085,7 +18085,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "WHD95",
+          "Name": "Host-156",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -18101,20 +18101,20 @@
           "ModelNumber": "",
           "ModelURL": "",
           "SerialNumber": "",
-          "UDN": "uuid:82621939-1259-54de-9d5c-1c70700a4d74",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000023",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Linux/5.4.221-1.10, UPnP/1.0, Portable SDK for UPnP devices/1.14.7",
           "Index": "264",
           "Names": [
             {
-              "Name": "WHD95",
+              "Name": "Host-156",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Decodeur TV Orange",
+              "Name": "Host-149",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -18135,7 +18135,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "LG Smart TV",
+          "Name": "Host-157",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -18151,20 +18151,20 @@
           "ModelNumber": "WEBOS",
           "ModelURL": "http://www.lge.com",
           "SerialNumber": "",
-          "UDN": "uuid:45de4690-c00b-e4d7-8c02-da90e7996ce9",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000021",
           "UPC": "",
           "PresentationURL": "",
           "Server": "WebOS/1.5 UPnP/1.0",
           "Index": "265",
           "Names": [
             {
-              "Name": "LG Smart TV",
+              "Name": "Host-157",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "[LG] webOS TV UH668V",
+              "Name": "Host-158",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -18175,9 +18175,9 @@
             {
               "ServiceType": "urn:dial-multiscreen-org:service:dial:1",
               "ServiceId": "urn:dial-multiscreen-org:serviceId:dial",
-              "SCPDURL": "/WebOS_Dial/45de4690-c00b-e4d7-8c02-da90e7996ce9/scpd.xml",
-              "ControlURL": "/WebOS_Dial/45de4690-c00b-e4d7-8c02-da90e7996ce9/control.xml",
-              "EventSubURL": "/WebOS_Dial/45de4690-c00b-e4d7-8c02-da90e7996ce9/event.xml",
+              "SCPDURL": "/WebOS_Dial/00000000-0000-4000-8000-000000000021/scpd.xml",
+              "ControlURL": "/WebOS_Dial/00000000-0000-4000-8000-000000000021/control.xml",
+              "EventSubURL": "/WebOS_Dial/00000000-0000-4000-8000-000000000021/event.xml",
               "Id": "**REDACTED**"
             }
           ]
@@ -18185,7 +18185,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "LG TV",
+          "Name": "Host-159",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -18201,20 +18201,20 @@
           "ModelNumber": "1.0",
           "ModelURL": "",
           "SerialNumber": "",
-          "UDN": "uuid:5b552c91-aaf9-0d9f-3635-d9ba09b8c602",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000020",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Linux/i686 UPnP/1,0 DLNADOC/1.50 LGE WebOS TV/Version 0.9",
           "Index": "266",
           "Names": [
             {
-              "Name": "LG TV",
+              "Name": "Host-159",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "[LG] webOS TV UH668V",
+              "Name": "Host-158",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -18225,25 +18225,25 @@
             {
               "ServiceType": "urn:schemas-upnp-org:service:AVTransport:1",
               "ServiceId": "urn:upnp-org:serviceId:AVTransport",
-              "SCPDURL": "/AVTransport/5b552c91-aaf9-0d9f-3635-d9ba09b8c602/scpd.xml",
-              "ControlURL": "/AVTransport/5b552c91-aaf9-0d9f-3635-d9ba09b8c602/control.xml",
-              "EventSubURL": "/AVTransport/5b552c91-aaf9-0d9f-3635-d9ba09b8c602/event.xml",
+              "SCPDURL": "/AVTransport/00000000-0000-4000-8000-000000000020/scpd.xml",
+              "ControlURL": "/AVTransport/00000000-0000-4000-8000-000000000020/control.xml",
+              "EventSubURL": "/AVTransport/00000000-0000-4000-8000-000000000020/event.xml",
               "Id": "**REDACTED**"
             },
             {
               "ServiceType": "urn:schemas-upnp-org:service:ConnectionManager:1",
               "ServiceId": "urn:upnp-org:serviceId:ConnectionManager",
-              "SCPDURL": "/ConnectionManager/5b552c91-aaf9-0d9f-3635-d9ba09b8c602/scpd.xml",
-              "ControlURL": "/ConnectionManager/5b552c91-aaf9-0d9f-3635-d9ba09b8c602/control.xml",
-              "EventSubURL": "/ConnectionManager/5b552c91-aaf9-0d9f-3635-d9ba09b8c602/event.xml",
+              "SCPDURL": "/ConnectionManager/00000000-0000-4000-8000-000000000020/scpd.xml",
+              "ControlURL": "/ConnectionManager/00000000-0000-4000-8000-000000000020/control.xml",
+              "EventSubURL": "/ConnectionManager/00000000-0000-4000-8000-000000000020/event.xml",
               "Id": "**REDACTED**"
             },
             {
               "ServiceType": "urn:schemas-upnp-org:service:RenderingControl:1",
               "ServiceId": "urn:upnp-org:serviceId:RenderingControl",
-              "SCPDURL": "/RenderingControl/5b552c91-aaf9-0d9f-3635-d9ba09b8c602/scpd.xml",
-              "ControlURL": "/RenderingControl/5b552c91-aaf9-0d9f-3635-d9ba09b8c602/control.xml",
-              "EventSubURL": "/RenderingControl/5b552c91-aaf9-0d9f-3635-d9ba09b8c602/event.xml",
+              "SCPDURL": "/RenderingControl/00000000-0000-4000-8000-000000000020/scpd.xml",
+              "ControlURL": "/RenderingControl/00000000-0000-4000-8000-000000000020/control.xml",
+              "EventSubURL": "/RenderingControl/00000000-0000-4000-8000-000000000020/event.xml",
               "Id": "**REDACTED**"
             }
           ]
@@ -18256,7 +18256,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "meross-mss210-6267",
+            "Name": "Host-117",
             "DeviceType": "AC Outlet",
             "Active": true,
             "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta mdns events",
@@ -18411,19 +18411,19 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "meross-mss210-6267",
+                "Name": "Host-117",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "meross-mss210-6267",
+                "Name": "Host-117",
                 "Source": "mdns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "meross-mss210",
+                "Name": "Host-131",
                 "Source": "webui",
                 "Suffix": "6267",
                 "Id": "**REDACTED**"
@@ -18466,11 +18466,11 @@
             "Locations": [],
             "mDNSService": [
               {
-                "Name": "MSS210-6267",
+                "Name": "Host-132",
                 "ServiceName": "_hap._tcp",
                 "Domain": "local",
                 "Port": "52432",
-                "Text": "\"c#=2\" \"ff=2\" \"id=1A:DE:E9:31:D7:ED\" \"md=MSS210\" \"pv=1.1\" \"s#=46\" \"sf=0\" \"ci=7\" \"sh=4N6NFg==\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               }
             ],
@@ -18509,7 +18509,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Xiaomi-13",
+            "Name": "Host-118",
             "DeviceType": "Mobile Android",
             "Active": true,
             "Tags": "lan edev mac physical flowstats wifi ipv4 ipv6 dhcp android ssw_sta vowifi mdns events",
@@ -18664,13 +18664,13 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Xiaomi-13",
+                "Name": "Host-118",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Xiaomi-13",
+                "Name": "Host-118",
                 "Source": "webui",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -18771,7 +18771,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Famille-PC",
+            "Name": "Host-133",
             "DeviceType": "Computer",
             "Active": false,
             "Tags": "lan edev mac physical ipv4 ipv6 dhcp flowstats microsoft wifi ssw_sta mdns events",
@@ -18894,25 +18894,25 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Famille-PC",
+                "Name": "Host-133",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Famille-PC",
+                "Name": "Host-133",
                 "Source": "mdns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Famille-PC",
+                "Name": "Host-133",
                 "Source": "webui",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Famille-PC",
+                "Name": "Host-133",
                 "Source": "dns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -18989,7 +18989,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Xiaomi-Pad-6",
+            "Name": "Host-119",
             "DeviceType": "Tablet Android",
             "Active": true,
             "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp android ssw_sta events",
@@ -19144,13 +19144,13 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Xiaomi-Pad-6",
+                "Name": "Host-119",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Xiaomi-Pad",
+                "Name": "Host-134",
                 "Source": "webui",
                 "Suffix": "6",
                 "Id": "**REDACTED**"
@@ -19230,7 +19230,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "LGwebOSTV",
+            "Name": "Host-125",
             "DeviceType": "TV",
             "Active": true,
             "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp upnp ssw_sta lg tv events",
@@ -19385,7 +19385,7 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "LGwebOSTV",
+                "Name": "Host-125",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -19399,12 +19399,12 @@
               },
               {
                 "Type": "MediaRenderer",
-                "Source": "upnp-uuid:5b552c91-aaf9-0d9f-3635-d9ba09b8c602",
+                "Source": "upnp-uuid:00000000-0000-4000-8000-000000000020",
                 "Id": "**REDACTED**"
               },
               {
                 "Type": "Basic",
-                "Source": "upnp-uuid:45de4690-c00b-e4d7-8c02-da90e7996ce9",
+                "Source": "upnp-uuid:00000000-0000-4000-8000-000000000021",
                 "Id": "**REDACTED**"
               }
             ],
@@ -19470,7 +19470,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Xiaomi-12T-Pro",
+            "Name": "Host-120",
             "DeviceType": "Mobile Android",
             "Active": true,
             "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp android ssw_sta vowifi mdns events",
@@ -19625,13 +19625,13 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Xiaomi-12T-Pro",
+                "Name": "Host-120",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Android_SV12BJQR",
+                "Name": "Host-135",
                 "Source": "mdns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -19713,7 +19713,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "PC-PORTABLE-KIWI",
+            "Name": "Host-137",
             "DeviceType": "Computer",
             "Active": false,
             "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp microsoft ssw_sta mdns lltd events",
@@ -19836,19 +19836,19 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "PC-PORTABLE-KIWI",
+                "Name": "Host-137",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "PC-PORTABLE-KIWI-2",
+                "Name": "Host-138",
                 "Source": "mdns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "PC-PORTABLE-KIWI",
+                "Name": "Host-137",
                 "Source": "lltdmachinename",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -19937,7 +19937,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "LAPTOP-TSA",
+            "Name": "Host-121",
             "DeviceType": "Laptop Windows",
             "Active": true,
             "Tags": "lan edev mac physical wifi flowstats ssw_sta ipv4 ipv6 dhcp microsoft lltd mdns events",
@@ -20092,19 +20092,19 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "LAPTOP-TSA",
+                "Name": "Host-121",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "LAPTOP-TSA",
+                "Name": "Host-121",
                 "Source": "lltdmachinename",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "LAPTOP-TSA-2",
+                "Name": "Host-139",
                 "Source": "mdns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -20194,11 +20194,11 @@
             },
             "mDNSService": [
               {
-                "Name": "686549552",
+                "Name": "Host-140",
                 "ServiceName": "_teamviewer._tcp",
                 "Domain": "local",
                 "Port": "2020",
-                "Text": "\"DyngateID=686549552\" \"Token=ia7ngDbgcISBfCmn\" \"UUID=c7fdce7c-4b01-4364-9852-af8ff8dc3518\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               }
             ],
@@ -20207,7 +20207,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "RainBird",
+            "Name": "Host-122",
             "DeviceType": "Computer",
             "Active": true,
             "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta events",
@@ -20362,7 +20362,7 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "RainBird",
+                "Name": "Host-122",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -20437,7 +20437,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "BRW046874F214C6",
+            "Name": "Host-146",
             "DeviceType": "Printer",
             "Active": true,
             "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta mdns events",
@@ -20592,13 +20592,13 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "BRW046874F214C6",
+                "Name": "Host-146",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "BRW046874F214C6",
+                "Name": "Host-146",
                 "Source": "mdns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -20681,67 +20681,67 @@
             },
             "mDNSService": [
               {
-                "Name": "Brother MFC-L8390CDW series",
+                "Name": "Host-147",
                 "ServiceName": "_pdl-datastream._tcp",
                 "Domain": "local",
                 "Port": "9100",
-                "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=http://BRW046874F214C6.local./\" \"priority=75\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=F\" \"TBCP=T\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Brother MFC-L8390CDW series",
+                "Name": "Host-147",
                 "ServiceName": "_printer._tcp",
                 "Domain": "local",
                 "Port": "515",
-                "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"rp=duerqxesz5090\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=http://BRW046874F214C6.local./\" \"priority=50\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=T\" \"TBCP=F\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Brother MFC-L8390CDW series",
+                "Name": "Host-147",
                 "ServiceName": "_ipp._tcp",
                 "Domain": "local",
                 "Port": "631",
-                "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"rp=ipp/print\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=http://BRW046874F214C6.local./net/net/airprint.html\" \"priority=25\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=T\" \"TBCP=F\" \"rfo=ipp/faxout\" \"URF=SRGB24,W8,CP1,IS19-20,MT1-3-4-5-8-11,OB10,PQ4,RS600,V1.5,DM1\" \"kind=document,envelope,label,postcard\" \"PaperMax=legal-A4\" \"TLS=1.3\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"print_wfds=T\" \"mopria-certified=2.1\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Brother MFC-L8390CDW series",
+                "Name": "Host-147",
                 "ServiceName": "_ipps._tcp",
                 "Domain": "local",
                 "Port": "443",
-                "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"rp=ipp/print\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=https://BRW046874F214C6.local./net/net/airprint.html\" \"priority=25\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=T\" \"TBCP=F\" \"rfo=ipp/faxout\" \"URF=SRGB24,W8,CP1,IS19-20,MT1-3-4-5-8-11,OB10,PQ4,RS600,V1.5,DM1\" \"kind=document,envelope,label,postcard\" \"PaperMax=legal-A4\" \"TLS=1.3\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"print_wfds=T\" \"mopria-certified=2.1\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Brother MFC-L8390CDW series",
+                "Name": "Host-147",
                 "ServiceName": "_ipp-tls._tcp",
                 "Domain": "local",
                 "Port": "631",
-                "Text": "\"txtvers=1\" \"qtotal=1\" \"pdl=application/octet-stream,image/urf,image/jpeg,image/pwg-raster,application/pdf\" \"rp=ipp/print\" \"note=\" \"ty=Brother MFC-L8390CDW series\" \"product=(Brother MFC-L8390CDW series)\" \"adminurl=https://BRW046874F214C6.local./net/net/airprint.html\" \"priority=25\" \"usb_MFG=Brother\" \"usb_MDL=MFC-L8390CDW series\" \"usb_CMD=PJL,PCL,PCLXL,URF\" \"Color=T\" \"Copies=T\" \"Duplex=T\" \"Fax=T\" \"Scan=T\" \"PaperCustom=T\" \"Binary=T\" \"Transparent=T\" \"TBCP=F\" \"rfo=ipp/faxout\" \"URF=SRGB24,W8,CP1,IS19-20,MT1-3-4-5-8-11,OB10,PQ4,RS600,V1.5,DM1\" \"kind=document,envelope,label,postcard\" \"PaperMax=legal-A4\" \"TLS=1.3\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"print_wfds=T\" \"mopria-certified=2.1\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Brother MFC-L8390CDW series",
+                "Name": "Host-147",
                 "ServiceName": "_scanner._tcp",
                 "Domain": "local",
                 "Port": "54921",
-                "Text": "\"txtvers=1\" \"note=\" \"adminurl=http://BRW046874F214C6.local./\" \"ty=Brother MFC-L8390CDW series\" \"mfg=Brother\" \"mdl=MFC-L8390CDW series\" \"button=T\" \"feeder=T\" \"flatbed=T\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Brother MFC-L8390CDW series",
+                "Name": "Host-147",
                 "ServiceName": "_uscan._tcp",
                 "Domain": "local",
                 "Port": "80",
-                "Text": "\"txtvers=1\" \"vers=2.93\" \"adminurl=http://BRW046874F214C6.local./net/net/airprint.html\" \"representation=http://BRW046874F214C6.local./icons/device-icons-128.png\" \"rs=eSCL\" \"ty=Brother MFC-L8390CDW series\" \"note=\" \"pdl=application/pdf,image/jpeg\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"cs=binary,grayscale,color\" \"is=platen,adf\" \"duplex=T\" \"usb_MFG=Brother\" \"mopria-certified-scan=1.4\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Brother MFC-L8390CDW series",
+                "Name": "Host-147",
                 "ServiceName": "_uscans._tcp",
                 "Domain": "local",
                 "Port": "443",
-                "Text": "\"txtvers=1\" \"vers=2.93\" \"adminurl=https://BRW046874F214C6.local./net/net/airprint.html\" \"representation=https://BRW046874F214C6.local./icons/device-icons-128.png\" \"rs=eSCL\" \"ty=Brother MFC-L8390CDW series\" \"note=\" \"pdl=application/pdf,image/jpeg\" \"UUID=e3248000-80ce-11db-8000-94ddf85f8c72\" \"cs=binary,grayscale,color\" \"is=platen,adf\" \"duplex=T\" \"usb_MFG=Brother\" \"mopria-certified-scan=1.4\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               }
             ],
@@ -20750,7 +20750,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "bridge",
-            "Name": "mxchip",
+            "Name": "Host-123",
             "DeviceType": "Computer",
             "Active": true,
             "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta events",
@@ -20905,7 +20905,7 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "mxchip",
+                "Name": "Host-123",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -20980,7 +20980,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "dhcp",
-            "Name": "FortiGate-VM64",
+            "Name": "Host-150",
             "DeviceType": "Computer",
             "Active": false,
             "Tags": "lan edev mac physical ipv4 ipv6 dhcp wifi flowstats events",
@@ -21103,7 +21103,7 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "FortiGate-VM64",
+                "Name": "Host-150",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -21337,7 +21337,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "bridge",
-            "Name": "Wii",
+            "Name": "Host-124",
             "DeviceType": "Computer",
             "Active": false,
             "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta events",
@@ -21492,7 +21492,7 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Wii",
+                "Name": "Host-124",
                 "Source": "dhcp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -21569,7 +21569,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Android",
+            "Name": "Host-114",
             "DeviceType": "Set-top Box TV UHD",
             "Active": true,
             "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 upnp mdns dhcp android events",
@@ -21696,13 +21696,13 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Android",
+                "Name": "Host-114",
                 "Source": "mdns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Android",
+                "Name": "Host-114",
                 "Source": "webui",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -21750,35 +21750,35 @@
             "Locations": [],
             "mDNSService": [
               {
-                "Name": "SHIELD-Android-TV-129d7c182f73332de6aee6132bdc9810",
+                "Name": "Host-126",
                 "ServiceName": "_googlecast._tcp",
                 "Domain": "local",
                 "Port": "8009",
-                "Text": "\"id=129d7c182f73332de6aee6132bdc9810\" \"cd=4407892FE54CD9F5AEC24604202675F2\" \"rm=\" \"ve=05\" \"md=SHIELD Android TV\" \"ic=/setup/icon.png\" \"fn=SHIELD\" \"ca=463365\" \"st=0\" \"bs=FA8FC5AD1822\" \"nf=1\" \"ct=BD9A03\" \"rs=\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "129d7c18-2f73-332d-e6ae-e6132bdc9810",
+                "Name": "Host-127",
                 "ServiceName": "_googlezone._tcp",
                 "Domain": "local",
                 "Port": "10001",
-                "Text": "\"id=4407892FE54CD9F5AEC24604202675F2\" \"CGS\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "SHIELD",
+                "Name": "Host-128",
                 "ServiceName": "_androidtvremote2._tcp",
                 "Domain": "local",
                 "Port": "6466",
-                "Text": "\"bt=48:B0:2D:58:56:B7\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "SHIELD",
+                "Name": "Host-128",
                 "ServiceName": "_nv_shield_remote._tcp",
                 "Domain": "local",
                 "Port": "8987",
-                "Text": "\"SERVER_CAPABILITY=69312\" \"SERVER=15f2392d08cbe210\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               }
             ],
@@ -21796,7 +21796,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "SW-HOME-2",
+            "Name": "Host-129",
             "DeviceType": "Switch4",
             "Active": true,
             "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 upnp events",
@@ -21916,7 +21916,7 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "SW-HOME",
+                "Name": "Host-130",
                 "Source": "webui",
                 "Suffix": "2",
                 "Id": "**REDACTED**"
@@ -21930,7 +21930,7 @@
               },
               {
                 "Type": "InternetGatewayDevice",
-                "Source": "upnp-uuid:2f80c8d0-3bf7-e1b9-5d55-9418657de2b4",
+                "Source": "upnp-uuid:00000000-0000-4000-8000-000000000019",
                 "Id": "**REDACTED**"
               }
             ],
@@ -21975,7 +21975,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "clt-sandbox-1",
+            "Name": "Host-141",
             "DeviceType": "Computer",
             "Active": false,
             "Tags": "lan edev mac physical ipv4 ipv6 dhcp microsoft flowstats lltd eth events",
@@ -22070,13 +22070,13 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "clt-sandbox",
+                "Name": "Host-142",
                 "Source": "dhcp",
                 "Suffix": "1",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "clt-sandbox",
+                "Name": "Host-142",
                 "Source": "lltdmachinename",
                 "Suffix": "1",
                 "Id": "**REDACTED**"
@@ -22138,7 +22138,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "domo",
+            "Name": "Host-143",
             "DeviceType": "Desktop Linux",
             "Active": false,
             "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 dhcp upnp events",
@@ -22233,7 +22233,7 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "domo",
+                "Name": "Host-143",
                 "Source": "mdns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -22292,7 +22292,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "clt-dev-1",
+            "Name": "Host-144",
             "DeviceType": "Computer",
             "Active": false,
             "Tags": "lan edev mac physical ipv4 ipv6 dhcp microsoft flowstats eth events",
@@ -22387,7 +22387,7 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "clt-dev",
+                "Name": "Host-145",
                 "Source": "dhcp",
                 "Suffix": "1",
                 "Id": "**REDACTED**"
@@ -22437,7 +22437,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "bridge",
-            "Name": "PC_MLTV_WHD95",
+            "Name": "Host-148",
             "DeviceType": "Set-top Box",
             "Active": true,
             "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 dhcp stb orange power_state upnp information green manageable events",
@@ -22572,13 +22572,13 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "PC_MLTV_WHD95",
+                "Name": "Host-148",
                 "Source": "UserClassID",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Decodeur TV Orange",
+                "Name": "Host-149",
                 "Source": "upnp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -22597,12 +22597,12 @@
               },
               {
                 "Type": "MediaRenderer",
-                "Source": "upnp-uuid:00ababad-7947-1048-8a00-8c9a8f649ad8",
+                "Source": "upnp-uuid:00000000-0000-4000-8000-000000000022",
                 "Id": "**REDACTED**"
               },
               {
                 "Type": "Basic",
-                "Source": "upnp-uuid:82621939-1259-54de-9d5c-1c70700a4d74",
+                "Source": "upnp-uuid:00000000-0000-4000-8000-000000000023",
                 "Id": "**REDACTED**"
               }
             ],
@@ -23031,7 +23031,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "Android",
+            "Name": "Host-114",
             "DeviceType": "Set-top Box TV UHD",
             "Active": true,
             "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 upnp mdns dhcp android events",
@@ -23158,13 +23158,13 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Android",
+                "Name": "Host-114",
                 "Source": "mdns",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Android",
+                "Name": "Host-114",
                 "Source": "webui",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -23212,35 +23212,35 @@
             "Locations": [],
             "mDNSService": [
               {
-                "Name": "SHIELD-Android-TV-129d7c182f73332de6aee6132bdc9810",
+                "Name": "Host-126",
                 "ServiceName": "_googlecast._tcp",
                 "Domain": "local",
                 "Port": "8009",
-                "Text": "\"id=129d7c182f73332de6aee6132bdc9810\" \"cd=4407892FE54CD9F5AEC24604202675F2\" \"rm=\" \"ve=05\" \"md=SHIELD Android TV\" \"ic=/setup/icon.png\" \"fn=SHIELD\" \"ca=463365\" \"st=0\" \"bs=FA8FC5AD1822\" \"nf=1\" \"ct=BD9A03\" \"rs=\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "129d7c18-2f73-332d-e6ae-e6132bdc9810",
+                "Name": "Host-127",
                 "ServiceName": "_googlezone._tcp",
                 "Domain": "local",
                 "Port": "10001",
-                "Text": "\"id=4407892FE54CD9F5AEC24604202675F2\" \"CGS\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "SHIELD",
+                "Name": "Host-128",
                 "ServiceName": "_androidtvremote2._tcp",
                 "Domain": "local",
                 "Port": "6466",
-                "Text": "\"bt=48:B0:2D:58:56:B7\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "SHIELD",
+                "Name": "Host-128",
                 "ServiceName": "_nv_shield_remote._tcp",
                 "Domain": "local",
                 "Port": "8987",
-                "Text": "\"SERVER_CAPABILITY=69312\" \"SERVER=15f2392d08cbe210\" ",
+                "Text": "**REDACTED**",
                 "Id": "**REDACTED**"
               }
             ],
@@ -23258,7 +23258,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "import",
-            "Name": "SW-HOME-2",
+            "Name": "Host-129",
             "DeviceType": "Switch4",
             "Active": true,
             "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 upnp events",
@@ -23378,7 +23378,7 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "SW-HOME",
+                "Name": "Host-130",
                 "Source": "webui",
                 "Suffix": "2",
                 "Id": "**REDACTED**"
@@ -23392,7 +23392,7 @@
               },
               {
                 "Type": "InternetGatewayDevice",
-                "Source": "upnp-uuid:2f80c8d0-3bf7-e1b9-5d55-9418657de2b4",
+                "Source": "upnp-uuid:00000000-0000-4000-8000-000000000019",
                 "Id": "**REDACTED**"
               }
             ],
@@ -23437,7 +23437,7 @@
           {
             "Key": "**REDACTED**",
             "DiscoverySource": "bridge",
-            "Name": "PC_MLTV_WHD95",
+            "Name": "Host-148",
             "DeviceType": "Set-top Box",
             "Active": true,
             "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 dhcp stb orange power_state upnp information green manageable events",
@@ -23572,13 +23572,13 @@
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "PC_MLTV_WHD95",
+                "Name": "Host-148",
                 "Source": "UserClassID",
                 "Suffix": "",
                 "Id": "**REDACTED**"
               },
               {
-                "Name": "Decodeur TV Orange",
+                "Name": "Host-149",
                 "Source": "upnp",
                 "Suffix": "",
                 "Id": "**REDACTED**"
@@ -23597,12 +23597,12 @@
               },
               {
                 "Type": "MediaRenderer",
-                "Source": "upnp-uuid:00ababad-7947-1048-8a00-8c9a8f649ad8",
+                "Source": "upnp-uuid:00000000-0000-4000-8000-000000000022",
                 "Id": "**REDACTED**"
               },
               {
                 "Type": "Basic",
-                "Source": "upnp-uuid:82621939-1259-54de-9d5c-1c70700a4d74",
+                "Source": "upnp-uuid:00000000-0000-4000-8000-000000000023",
                 "Id": "**REDACTED**"
               }
             ],
