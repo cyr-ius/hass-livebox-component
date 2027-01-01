@@ -1,6 +1,8 @@
 """Diagnostics support for Livebox."""
 
 import logging
+import re
+from collections.abc import Mapping
 from time import time
 from typing import Any
 
@@ -17,8 +19,10 @@ TO_REDACT = {
     "BSSID",
     "callDestination",
     "callOrigin",
+    "CIAddr",
     "city",
     "ClientID",
+    "CommonName",
     "ConnectionIPv4Address",
     "ConnectionIPv6Address",
     "country",
@@ -46,6 +50,7 @@ TO_REDACT = {
     "ip4_addr",
     "ip6_addr",
     "IPAddress",
+    "IP Address",
     "IPRouters",
     "IPv6Address",
     "IPv6DelegatedPrefix",
@@ -66,6 +71,7 @@ TO_REDACT = {
     "MACVendor",
     "Mac Address",
     "MaxAddress",
+    "mDNSRecord",
     "Master",
     "MinAddress",
     "MobilePhoneNumber",
@@ -80,12 +86,14 @@ TO_REDACT = {
     "phone",
     "PhysAddress",
     "placeOfBirth",
+    "PresentationURL",
     "PreSharedKey",
     "ProvisioningCode",
     "RadiusSecret",
     "RadiusServerIPAddr",
     "RemoteIPAddress",
     "RemoteGateway",
+    "RemoteGatewayIPv6",
     "remoteName",
     "remoteNumber",
     "R0KHKey",
@@ -97,6 +105,7 @@ TO_REDACT = {
     "serial",
     "SerialNumber",
     "SourceMACAddress",
+    "SourcePrefix",
     "SSLPrivateKey",
     "SSLPrivateKeyPassword",
     "SSID",
@@ -104,7 +113,9 @@ TO_REDACT = {
     "SubnetMask",
     "system_serial",
     "terminal",
+    "Text",
     "trunkLineNumber",
+    "UDN",
     "UniqueID",
     "username",
     "Username",
@@ -113,7 +124,85 @@ TO_REDACT = {
     "WEPKey",
 }
 
+# MAC address, alone or inside a longer identifier (DUID, DHCP client id, UUID).
+_MAC_RE = re.compile(
+    r"(?<![0-9a-f])(?:(?:[0-9a-f]{2}[:-]){5,}[0-9a-f]{2}|[0-9a-f]{12})(?![0-9a-f])",
+    re.IGNORECASE,
+)
+# Tags of the Livebox itself and of its interfaces, whose names are not personal.
+_ROUTER_TAGS = {"interface", "self"}
+
 _LOGGER = logging.getLogger(__name__)
+
+
+class _Pseudonymizer:
+    """Replace MAC addresses and device names with pseudonyms.
+
+    async_redact_data only masks values, by key. MAC addresses are also used as
+    keys or inside longer strings, and "Name" holds interface names too. Distinct
+    pseudonyms, stable within one dump, keep the links between its parts.
+    """
+
+    def __init__(self) -> None:
+        """Start without any known identity."""
+        self._macs: dict[str, str] = {}
+        self._names: dict[str, str] = {}
+
+    def _mac(self, match: re.Match[str]) -> str:
+        """Return the pseudonym of an address, whatever its format."""
+        mac = re.sub("[:-]", "", match[0]).upper()
+        number = len(self._macs) + 1
+        return self._macs.setdefault(
+            mac, f"AA:AA:AA:AA:{number >> 8:02X}:{number & 0xFF:02X}"
+        )
+
+    def _name(self, name: Any) -> Any:
+        """Return the pseudonym of a device name."""
+        if not isinstance(name, str) or not name:
+            return name
+        return self._names.setdefault(name, f"device-{len(self._names) + 1}")
+
+    def _device(self, device: Mapping[Any, Any]) -> dict[Any, Any]:
+        """Replace the names of a client device or of a DHCP lease."""
+        result = dict(device)
+        for key in ("Name", "FriendlyName"):
+            if key in result:
+                result[key] = self._name(result[key])
+        for key in ("Names", "mDNSService"):
+            if isinstance(items := result.get(key), list):
+                result[key] = [
+                    {**item, "Name": self._name(item.get("Name"))}
+                    if isinstance(item, Mapping)
+                    else item
+                    for item in items
+                ]
+        return result
+
+    def apply(self, data: Any) -> Any:
+        """Return a copy of the data without MAC address nor device name."""
+        if isinstance(data, str):
+            return _MAC_RE.sub(self._mac, data)
+        if isinstance(data, list | tuple | set):
+            return [self.apply(item) for item in data]
+        if not isinstance(data, Mapping):
+            return data
+        if _is_client(data):
+            data = self._device(data)
+        return {
+            self.apply(key): (
+                {self.apply(k): self._name(name) for k, name in value.items()}
+                if key == "topology_repeaters" and isinstance(value, Mapping)
+                else self.apply(value)
+            )
+            for key, value in data.items()
+        }
+
+
+def _is_client(data: Mapping[Any, Any]) -> bool:
+    """Return True for a device of the user or its DHCP lease."""
+    if "Tags" in data:
+        return not _ROUTER_TAGS & set(str(data["Tags"]).split())
+    return any(key in data for key in ("IP Address", "MACAddress", "mDNSService"))
 
 
 async def async_get_config_entry_diagnostics(
@@ -277,11 +366,12 @@ async def async_get_config_entry_diagnostics(
     if isinstance(lucky_address, dict) and lucky_address.get("status"):
         lucky_address["status"] = "**REDACTED**"
 
+    pseudonymizer = _Pseudonymizer()
     return {
         "entry": {
             "data": async_redact_data(entry.data, TO_REDACT),
             "options": async_redact_data(entry.options, TO_REDACT),
         },
-        "data": async_redact_data(coordinator.data, TO_REDACT),
-        "api_raw": async_redact_data(api_raw, TO_REDACT),
+        "data": pseudonymizer.apply(async_redact_data(coordinator.data, TO_REDACT)),
+        "api_raw": pseudonymizer.apply(async_redact_data(api_raw, TO_REDACT)),
     }

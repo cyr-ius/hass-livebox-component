@@ -1,5 +1,6 @@
 """Tests for the Livebox diagnostics."""
 
+import json
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -119,3 +120,102 @@ async def test_diagnostics_redact_router_secrets(
         "ReceivedOption": "**REDACTED**",
     }
     assert "fake" not in str(api_raw)
+
+
+@pytest.mark.parametrize("AIOSysbus", ["7"], indirect=True)
+async def test_diagnostics_hide_device_identities(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock | MagicMock,
+) -> None:
+    """MAC addresses, used as keys too, and device names get stable pseudonyms."""
+    mac = "AA:BB:CC:DD:EE:01"
+    other_mac = "AA:BB:CC:DD:EE:02"
+    device = {
+        "Key": mac,
+        "PhysAddress": mac,
+        "Name": "Zoe phone",
+        "Names": [{"Name": "Zoe phone", "Source": "dhcp"}],
+        "mDNSService": [
+            {"Name": "Zoe phone", "ServiceName": "_hap._tcp", "Text": f"id={mac}"}
+        ],
+        "Tags": "lan edev mac physical wifi",
+        "DeviceType": "Mobile",
+        "InterfaceName": "vap5g0priv",
+        "Active": True,
+    }
+    other = {**device, "Key": other_mac, "PhysAddress": other_mac, "Name": "Leo"}
+    AIOSysbus.__devices["status"].extend([device, other])
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert mac in config_entry.runtime_data.data["devices"]
+
+    # Diagnostics query the router live: replace the replies after setup.
+    AIOSysbus.devices.async_get_devices = _named(
+        AsyncMock(
+            return_value={
+                "status": [
+                    device,
+                    {"Key": "eth0", "Name": "eth0", "Tags": "interface eth lan"},
+                ]
+            }
+        ),
+        "Devices.async_get_devices",
+    )
+    AIOSysbus.dhcp.async_get_dhcp_leases = _named(
+        AsyncMock(
+            return_value={
+                "status": {
+                    "default": {
+                        f"01:{mac}": {
+                            "FriendlyName": "Zoe phone",
+                            "MACAddress": mac,
+                            "CIAddr": "192.168.1.77",
+                        }
+                    }
+                }
+            }
+        ),
+        "Dhcp.async_get_dhcp_leases",
+    )
+    AIOSysbus.nemo.async_get_MIBs = _named(
+        AsyncMock(
+            return_value={
+                "status": {
+                    "Info": f"{mac} @ wl0 => wl1",
+                    "Neighbour": {f"_{mac.replace(':', '-').lower()}": {}},
+                    "Route": "00:03:00:01:aa:bb:cc:dd:ee:01",
+                    "Bare": mac.replace(":", ""),
+                }
+            }
+        ),
+        "NeMo.async_get_MIBs",
+    )
+
+    result = await get_diagnostics_for_config_entry(hass, hass_client, config_entry)
+
+    dump = json.dumps(result).lower()
+    for secret in ("aa:bb:cc", "aa-bb-cc", "aabbcc", "dd:ee:01", "zoe", "192.168.1.77"):
+        assert secret not in dump
+
+    # Same address, same pseudonym, whatever its format; distinct otherwise.
+    mibs = result["api_raw"]["NeMo.async_get_MIBs::lan"]["status"]
+    pseudonym = mibs["Bare"]
+    assert mibs["Info"] == f"{pseudonym} @ wl0 => wl1"
+    assert mibs["Neighbour"] == {f"_{pseudonym}": {}}
+    devices = result["data"]["devices"]
+    assert len(devices) == len(config_entry.runtime_data.data["devices"])
+    client = devices[pseudonym]
+    assert client["Names"][0]["Name"] == client["Name"]
+    assert "Leo" not in {item["Name"] for item in devices.values()}
+    assert len({item["Name"] for item in devices.values()}) > 1
+
+    # What helps to debug stays readable.
+    assert client["DeviceType"] == "Mobile"
+    assert client["InterfaceName"] == "vap5g0priv"
+    assert client["mDNSService"][0]["ServiceName"] == "_hap._tcp"
+    interface = result["api_raw"]["Devices.async_get_devices"]["status"][1]
+    assert interface["Name"] == "eth0"
+    # The live data of the coordinator is left untouched.
+    assert mac in config_entry.runtime_data.data["devices"]
