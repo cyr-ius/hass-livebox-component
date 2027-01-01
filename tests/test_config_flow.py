@@ -373,8 +373,8 @@ async def test_reauth_other_livebox(
     assert reauth_entry.data == MOCK_USER_INPUT
 
 
-async def test_ssdp_discovery_updates_host(hass: HomeAssistant) -> None:
-    """A configured Livebox found at a new address gets its host updated."""
+async def test_ssdp_discovery_keeps_configured_host(hass: HomeAssistant) -> None:
+    """An SSDP announcement, unauthenticated, never redirects the credentials."""
     entry = MockConfigEntry(
         domain=DOMAIN,
         unique_id="012345678901234",
@@ -390,4 +390,4 @@ async def test_ssdp_discovery_updates_host(hass: HomeAssistant) -> None:
 
     assert result["type"] == FlowResultType.ABORT
     assert result["reason"] == "already_configured"
-    assert entry.data[CONF_HOST] == "192.168.1.1"
+    assert entry.data[CONF_HOST] == "192.168.0.254"

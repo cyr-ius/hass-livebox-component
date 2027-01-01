@@ -44,7 +44,7 @@ Add your device via the Integration menu
 
 You must have set a password for your Livebox router web administration page.
 
-The Livebox is discovered automatically (SSDP). Otherwise add it from **Settings** > **Devices & services** > **Add integration** > **Orange Livebox**, then fill in:
+The Livebox is discovered automatically (SSDP). If its address changes later, use **Reconfigure** in the entry menu: discovery never changes the host of a configured Livebox. Otherwise add it from **Settings** > **Devices & services** > **Add integration** > **Orange Livebox**, then fill in:
 
 | Parameter              | Default       | Description                                                                       |
 | ---------------------- | ------------- | --------------------------------------------------------------------------------- |
