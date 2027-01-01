@@ -68,6 +68,7 @@ async def test_diagnostics_redact_router_secrets(
             return_value={
                 "status": {
                     "Enable": True,
+                    "accessURL": "FAKESERIAL.livebox.example",
                     "SSLPrivateKey": "-----BEGIN PRIVATE KEY-----fake",
                     "SSLPrivateKeyPassword": "fake-key-password",
                 }
@@ -107,6 +108,7 @@ async def test_diagnostics_redact_router_secrets(
     api_raw = result["api_raw"]
     remote_access = api_raw["RemoteAccess.async_get"]["status"]
     assert remote_access["Enable"] is True
+    assert remote_access["accessURL"] == "**REDACTED**"
     assert remote_access["SSLPrivateKey"] == "**REDACTED**"
     assert remote_access["SSLPrivateKeyPassword"] == "**REDACTED**"
     assert api_raw["NMC.async_get_wifi"]["status"]["PINCode"] == "**REDACTED**"

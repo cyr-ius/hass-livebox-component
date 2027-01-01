@@ -498,8 +498,8 @@ async def test_device_tracker_icon_from_device_type(
 ) -> None:
     """The Livebox device type picks the translation key, hence the icon."""
     devices = AIOSysbus.__devices["status"]
-    devices[3]["Key"] = "AA:AA:AA:AA:AA:03"  # Google Bureau, Tablet Android
-    devices[8]["Key"] = "AA:AA:AA:AA:AA:08"  # HP Office Jet, Printer
+    devices[3]["Key"] = "AA:AA:AA:AA:AA:03"  # Host-20, Tablet Android
+    devices[8]["Key"] = "AA:AA:AA:AA:AA:08"  # Host-31, Printer
     devices[69]["Key"] = "AA:AA:AA:AA:AA:69"
     devices[69]["DeviceType"] = "Unknown gadget"
 
@@ -508,8 +508,8 @@ async def test_device_tracker_icon_from_device_type(
 
     registry = er.async_get(hass)
     for entity_id, translation_key in (
-        ("device_tracker.google_bureau", "tablet"),
-        ("device_tracker.hp_office_jet", "printer"),
+        ("device_tracker.host_20", "tablet"),
+        ("device_tracker.host_31", "printer"),
         ("device_tracker.pc_408", "device"),
     ):
         entry = registry.async_get(entity_id)

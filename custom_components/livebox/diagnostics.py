@@ -11,6 +11,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
 TO_REDACT = {
+    "accessURL",
     "address",
     "Address",
     "api_key",
@@ -117,6 +118,7 @@ TO_REDACT = {
     "trunkLineNumber",
     "UDN",
     "UniqueID",
+    "UserClassID",
     "username",
     "Username",
     "UUID",

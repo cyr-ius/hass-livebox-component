@@ -40,7 +40,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "import",
-          "Name": "Big Boopsy",
+          "Name": "Host-16",
           "DeviceType": "Mobile iOS",
           "Active": true,
           "Tags": "lan edev mac physical ipv4 ipv6 dhcp flowstats ssw_sta wifi mdns events",
@@ -196,19 +196,19 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Big-Boopsy",
+              "Name": "Host-17",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Big Boopsy",
+              "Name": "Host-16",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Big-Boopsy",
+              "Name": "Host-17",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -323,7 +323,7 @@
           "FirstSeen": "2024-10-21T11:02:00Z",
           "LastConnection": "2024-10-21T11:02:00Z",
           "LastChanged": "2024-12-02T10:54:12Z",
-          "Master": "58:1D:D8:05:63:00",
+          "Master": "AA:AA:AA:AA:00:03",
           "Location": "",
           "Owner": "",
           "Manufacturer": "Sagemcom",
@@ -444,7 +444,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "ssw",
-          "Name": "Repeteur WiFi - Bureau",
+          "Name": "Host-18",
           "DeviceType": "SAH AP",
           "Active": true,
           "Tags": "lan mac physical ssw hnid wifi flowstats orange information ipv4 ipv6 dhcp manageable ssw_sta events",
@@ -608,13 +608,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "repeteurwifi6-C890",
+              "Name": "Host-19",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Repeteur WiFi - Bureau",
+              "Name": "Host-18",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -667,14 +667,14 @@
             "Protocol": "MQTT",
             "Capabilities": "Slave",
             "CurrentMode": "Slave",
-            "CommonName": "2C93FB-WIFI6REPSERCOMM-FDRT24516556",
+            "CommonName": "REPEATER-1",
             "SoftwareVersion": "SR6R-fr-03.01.01.20",
             "Manufacturer": "Sercomm",
             "SerialNumber": "**REDACTED**",
             "ModelName": "WIFI6REPSERCOMM",
             "LastCheckTime": "2024-12-14T17:13:35Z",
             "PairingTime": "2024-12-04T16:15:51Z",
-            "LocalUplinkInterface": "_2C:93:FB:19:C8:90_ep5g0",
+            "LocalUplinkInterface": "_AA:AA:AA:AA:00:04_ep5g0",
             "UplinkType": "Wi-Fi",
             "LED": []
           },
@@ -720,7 +720,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "Google Bureau",
+          "Name": "Host-20",
           "DeviceType": "Tablet Android",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 ssw_sta dhcp mdns events",
@@ -876,7 +876,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Google Bureau",
+              "Name": "Host-20",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -962,7 +962,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "dhcp",
-          "Name": "homeassistant",
+          "Name": "Host-21",
           "DeviceType": "Nas",
           "Active": true,
           "Tags": "lan edev mac physical ipv4 ipv6 dhcp flowstats upnp mdns events eth",
@@ -1090,19 +1090,19 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "homeassistant",
+              "Name": "Host-21",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "homeassistant",
+              "Name": "Host-21",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "homeassistant",
+              "Name": "Host-21",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1184,7 +1184,7 @@
           },
           "mDNSService": [
             {
-              "Name": "homeassistant [22468d54cc84486c90ceaf5ab392e238]",
+              "Name": "Host-22",
               "ServiceName": "_workstation._tcp",
               "Domain": "local",
               "Port": "0",
@@ -1196,7 +1196,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "dhcp",
-          "Name": "Guardians of the Galaxy",
+          "Name": "Host-23",
           "DeviceType": "Apple AirPort Time Capsule",
           "Active": true,
           "Tags": "lan edev mac physical ipv4 ipv6 dhcp flowstats events eth",
@@ -1324,13 +1324,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "guardians-of-the-galaxy",
+              "Name": "Host-24",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Guardians of the Galaxy",
+              "Name": "Host-23",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1395,7 +1395,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "iPad de Mama",
+          "Name": "Host-25",
           "DeviceType": "Tablet iOS",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta mdns apple events",
@@ -1551,19 +1551,19 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "iPad de Mama",
+              "Name": "Host-25",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Annas-iPad-Pink",
+              "Name": "Host-26",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "iPad",
+              "Name": "Host-27",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1699,7 +1699,7 @@
           },
           "mDNSService": [
             {
-              "Name": "Anna\u2019s iPad (Pink)",
+              "Name": "Host-28",
               "ServiceName": "_companion-link._tcp",
               "Domain": "local",
               "Port": "49272",
@@ -1711,7 +1711,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "iPad de Papa",
+          "Name": "Host-29",
           "DeviceType": "Tablet iOS",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp ssw_sta mdns events",
@@ -1867,13 +1867,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "iPad de Papa",
+              "Name": "Host-29",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Boopsa",
+              "Name": "Host-30",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -1986,7 +1986,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "ssw",
-          "Name": "HP Office Jet",
+          "Name": "Host-31",
           "DeviceType": "Printer",
           "Active": true,
           "Tags": "lan edev mac physical wifi ipv4 ipv6 flowstats dhcp ssw_sta mdns events",
@@ -2033,7 +2033,7 @@
           "IPAddress": "**REDACTED**",
           "IPAddressSource": "DHCP",
           "VendorClassID": "HP",
-          "UserClassID": "Mfg=HP;Typ=MFP;Mod=OfficeJet Pro 7740 series;Ser=CN6CM450MC;",
+          "UserClassID": "Mfg=HP;Typ=MFP;Mod=OfficeJet Pro 7740 series;Ser=SERIAL;",
           "ClientID": "**REDACTED**",
           "SerialNumber": "",
           "ProductClass": "",
@@ -2142,25 +2142,25 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Mfg=HP;Typ=MFP;Mod=OfficeJet Pro 7740 series;Ser=CN6CM450MC;",
+              "Name": "Host-32",
               "Source": "UserClassID",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "HPB15504",
+              "Name": "Host-33",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "HP Office Jet",
+              "Name": "Host-31",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "HP98E7F4B15504",
+              "Name": "Host-34",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -2243,7 +2243,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "Repeteur WiFi - Chambre",
+          "Name": "Host-35",
           "DeviceType": "SAH AP",
           "Active": true,
           "Tags": "lan mac physical wifi flowstats orange information hnid ipv4 ipv6 dhcp ssw_sta ssw manageable events",
@@ -2407,13 +2407,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "repeteurwifi6-0D60",
+              "Name": "Host-36",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Repeteur WiFi - Chambre",
+              "Name": "Host-35",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -2504,14 +2504,14 @@
             "Protocol": "MQTT",
             "Capabilities": "Slave",
             "CurrentMode": "Slave",
-            "CommonName": "2C0823-WIFI6REPSERCOMM-FDHZ13460827",
+            "CommonName": "REPEATER-2",
             "SoftwareVersion": "SR6R-fr-03.01.01.20",
             "Manufacturer": "Sercomm",
             "SerialNumber": "**REDACTED**",
             "ModelName": "WIFI6REPSERCOMM",
             "LastCheckTime": "2024-12-14T17:13:35Z",
             "PairingTime": "2024-12-04T14:12:00Z",
-            "LocalUplinkInterface": "_2C:08:23:89:0D:60_ep5g0",
+            "LocalUplinkInterface": "_AA:AA:AA:AA:00:05_ep5g0",
             "UplinkType": "Wi-Fi",
             "LED": []
           }
@@ -2519,7 +2519,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "ssw",
-          "Name": "Super iMac de Papa - WiFi",
+          "Name": "Host-37",
           "DeviceType": "Desktop iOS",
           "Active": true,
           "Tags": "lan edev mac physical wifi ipv4 ipv6 flowstats dhcp ssw_sta mdns events",
@@ -2675,19 +2675,19 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Mac",
+              "Name": "Host-38",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Super iMac de Papa - WiFi",
+              "Name": "Host-37",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Super-iMac-de-Papa",
+              "Name": "Host-39",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -2811,7 +2811,7 @@
           },
           "mDNSService": [
             {
-              "Name": "1636A5BD8481@Super iMac de Papa",
+              "Name": "Host-40",
               "ServiceName": "_raop._tcp",
               "Domain": "local",
               "Port": "7000",
@@ -2819,7 +2819,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Super iMac de Papa",
+              "Name": "Host-41",
               "ServiceName": "_airplay._tcp",
               "Domain": "local",
               "Port": "7000",
@@ -2831,7 +2831,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "ssw",
-          "Name": "iMac de Super Papa",
+          "Name": "Host-42",
           "DeviceType": "Desktop iOS",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 ssw_sta dhcp events",
@@ -2987,13 +2987,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "iMacdeSuperPapa",
+              "Name": "Host-43",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "iMac de Super Papa",
+              "Name": "Host-42",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -3105,7 +3105,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "Tuya 2",
+          "Name": "Host-44",
           "DeviceType": "HomePlug",
           "Active": true,
           "Tags": "lan edev mac physical wifi ipv4 ipv6 flowstats dhcp ssw_sta events",
@@ -3261,13 +3261,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "TY_WR",
+              "Name": "Host-45",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Tuya 2",
+              "Name": "Host-44",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -3336,7 +3336,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "Decodeur TV UHD",
+          "Name": "Host-46",
           "DeviceType": "Set-top Box",
           "Active": true,
           "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 dhcp stb orange power_state stellar upnp events",
@@ -3466,13 +3466,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC_MLTV_WHD94",
+              "Name": "Host-47",
               "Source": "UserClassID",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Decodeur TV UHD",
+              "Name": "Host-46",
               "Source": "upnp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -3491,12 +3491,12 @@
             },
             {
               "Type": "Basic",
-              "Source": "upnp-uuid:e1675d8b-438e-508c-81fc-0cc5e8cb330c",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000002",
               "Id": "**REDACTED**"
             },
             {
               "Type": "MediaRenderer",
-              "Source": "upnp-uuid:00ababad-7947-1048-8a00-482952c49c45",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000003",
               "Id": "**REDACTED**"
             }
           ],
@@ -3575,14 +3575,14 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "dhcp",
-          "Name": "D\u00e9codeur TV UHD - Chambre",
+          "Name": "Host-48",
           "DeviceType": "Set-top Box TV UHD",
           "Active": true,
           "Tags": "lan mac physical ipv4 ipv6 dhcp stb orange power_state flowstats stellar upnp wifi hnid events wifi_bridge ssw_sta",
           "FirstSeen": "2024-11-13T12:34:25Z",
           "LastConnection": "2024-12-14T13:44:26Z",
           "LastChanged": "2024-12-14T15:52:13Z",
-          "Master": "18:6A:81:C1:58:B8",
+          "Master": "AA:AA:AA:AA:00:06",
           "DeviceCategory": "",
           "IPAddress": "",
           "IPAddressSource": "",
@@ -3693,7 +3693,7 @@
               "Name": "listEventSubscribers"
             }
           ],
-          "Alternative": ["18:6A:81:C1:58:B7"],
+          "Alternative": ["AA:AA:AA:AA:00:07"],
           "BDD": {
             "CloudVersion": "",
             "BDDRequestsSent": 0,
@@ -3717,25 +3717,25 @@
           },
           "Names": [
             {
-              "Name": "wifi bridge",
+              "Name": "Host-49",
               "Source": "default",
               "Suffix": "2",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PC_MLTV_WHD94",
+              "Name": "Host-47",
               "Source": "UserClassID",
               "Suffix": "1",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "D\u00e9codeur TV UHD",
+              "Name": "Host-50",
               "Source": "upnp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "D\u00e9codeur TV UHD - Chambre",
+              "Name": "Host-48",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -3754,12 +3754,12 @@
             },
             {
               "Type": "MediaRenderer",
-              "Source": "upnp-uuid:00ababad-7947-1048-8a00-186a81c158b6",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000004",
               "Id": "**REDACTED**"
             },
             {
               "Type": "Basic",
-              "Source": "upnp-uuid:4e0ba610-0be5-5550-b109-f418e0e23a00",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000005",
               "Id": "**REDACTED**"
             },
             {
@@ -3818,7 +3818,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "iPhone15 de Mama",
+          "Name": "Host-51",
           "DeviceType": "Mobile iOS",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp apple ssw_sta events",
@@ -3974,13 +3974,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "AnnaStoiPhone15",
+              "Name": "Host-52",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "iPhone15 de Mama",
+              "Name": "Host-51",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -4181,7 +4181,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "Homebase 3",
+          "Name": "Host-53",
           "DeviceType": "Apple AirPort Time Capsule",
           "Active": true,
           "Tags": "lan edev mac physical eth flowstats ipv4 ipv6 dhcp mdns events",
@@ -4309,19 +4309,19 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "S380HB",
+              "Name": "Host-54",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Homebase 3",
+              "Name": "Host-53",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "S380HB",
+              "Name": "Host-54",
               "Source": "mdns",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -4376,7 +4376,7 @@
           "IPv6Address": "**REDACTED**",
           "mDNSService": [
             {
-              "Name": "eufy HomeBase3-0474",
+              "Name": "Host-55",
               "ServiceName": "_hap._tcp",
               "Domain": "local",
               "Port": "43347",
@@ -4388,7 +4388,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "Grand iPad de Mama",
+          "Name": "Host-56",
           "DeviceType": "Tablet iOS",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats ssw_sta ipv4 ipv6 dhcp events",
@@ -4544,7 +4544,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Grand iPad de Mama",
+              "Name": "Host-56",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6346,7 +6346,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "FXS1",
+          "Name": "Host-5",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset physical",
@@ -6384,13 +6384,13 @@
           ],
           "Names": [
             {
-              "Name": "FXS1",
+              "Name": "Host-5",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "FXS1",
+              "Name": "Host-5",
               "Source": "handset",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6414,7 +6414,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "voice_handsets",
-          "Name": "FXS2",
+          "Name": "Host-57",
           "DeviceType": "Phone",
           "Active": true,
           "Tags": "voice handset physical",
@@ -6452,13 +6452,13 @@
           ],
           "Names": [
             {
-              "Name": "FXS2",
+              "Name": "Host-57",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "FXS2",
+              "Name": "Host-57",
               "Source": "handset",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6482,7 +6482,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "SagemcomFast5694_OFR",
+          "Name": "Host-58",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -6498,20 +6498,20 @@
           "ModelNumber": "SG_LB7_4.0.0",
           "ModelURL": "",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:7b6339cd-395d-5e87-a8d1-9e1338cfa8cd",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000006",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Unspecified, UPnP/1.0, Unspecified",
           "Index": "381",
           "Names": [
             {
-              "Name": "SagemcomFast5694_OFR",
+              "Name": "Host-58",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "WPS Access Point",
+              "Name": "Host-15",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6532,7 +6532,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "WHD94",
+          "Name": "Host-59",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -6548,20 +6548,20 @@
           "ModelNumber": "",
           "ModelURL": "",
           "SerialNumber": "",
-          "UDN": "uuid:4e0ba610-0be5-5550-b109-f418e0e23a00",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000005",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Linux/4.1.20-1.10, UPnP/1.0, Portable SDK for UPnP devices/1.14.7",
           "Index": "382",
           "Names": [
             {
-              "Name": "WHD94",
+              "Name": "Host-59",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Decodeur TV UHD",
+              "Name": "Host-46",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6582,7 +6582,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "SoftAtHome Media Renderer",
+          "Name": "Host-60",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -6598,20 +6598,20 @@
           "ModelNumber": "1.7.19",
           "ModelURL": "http://www.softathome.com",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:00ababad-7947-1048-8a00-186a81c158b6",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000004",
           "UPC": "",
           "PresentationURL": "",
           "Server": "POSIX UPnP/1.0 SoftAtHome/1.7.19",
           "Index": "383",
           "Names": [
             {
-              "Name": "SoftAtHome Media Renderer",
+              "Name": "Host-60",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "D\u00e9codeur TV UHD",
+              "Name": "Host-50",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6648,7 +6648,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Home Assistant OS",
+          "Name": "Host-61",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -6664,20 +6664,20 @@
           "ModelNumber": "2024.12.2",
           "ModelURL": "https://www.home-assistant.io",
           "SerialNumber": "**REDACTED**",
-          "UDN": "UUID:FFDA6D14-5D84-43E3-8C89-8EBCE0B04971",
+          "UDN": "UUID:00000000-0000-4000-8000-000000000007",
           "UPC": "",
           "PresentationURL": "http://192.168.1.29:8123",
           "Server": "async-upnp-client/0.41.0 UPnP/2.0 Server/1.0",
           "Index": "384",
           "Names": [
             {
-              "Name": "Home Assistant OS",
+              "Name": "Host-61",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Kisu Labea (Home Assistant)",
+              "Name": "Host-62",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6689,7 +6689,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Residential Livebox (GPON, WAN Ethernet)",
+          "Name": "Host-63",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -6705,20 +6705,20 @@
           "ModelNumber": "4+",
           "ModelURL": "",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:0179738f-1466-361a-8930-737214bfda9b",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000008",
           "UPC": "",
           "PresentationURL": "http://192.168.1.1",
           "Server": "Unspecified, UPnP/1.0, SoftAtHome",
           "Index": "385",
           "Names": [
             {
-              "Name": "Residential Livebox (GPON, WAN Ethernet)",
+              "Name": "Host-63",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Orange Livebox",
+              "Name": "Host-64",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6730,7 +6730,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Residential Livebox (GPON, WAN Ethernet)",
+          "Name": "Host-63",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp embedded logical",
@@ -6746,20 +6746,20 @@
           "ModelNumber": "4+",
           "ModelURL": "http://www.sagemcom.com/",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:c38a48d9-418a-3b9e-93fb-3597514ad182",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000009",
           "UPC": "",
           "PresentationURL": "http://192.168.1.1",
           "Server": "Unspecified, UPnP/1.0, SoftAtHome",
           "Index": "386",
           "Names": [
             {
-              "Name": "Residential Livebox (GPON, WAN Ethernet)",
+              "Name": "Host-63",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Orange Livebox",
+              "Name": "Host-64",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6770,9 +6770,9 @@
             {
               "ServiceType": "urn:schemas-upnp-org:service:WANCommonInterfaceConfig:1",
               "ServiceId": "urn:upnp-org:serviceId:WANCommonIFC1",
-              "SCPDURL": "/0179738f/gateicfgSCPD.xml",
-              "ControlURL": "/0179738f/upnp/control/WANCommonIFC1",
-              "EventSubURL": "/0179738f/upnp/control/WANCommonIFC1",
+              "SCPDURL": "/00000000/gateicfgSCPD.xml",
+              "ControlURL": "/00000000/upnp/control/WANCommonIFC1",
+              "EventSubURL": "/00000000/upnp/control/WANCommonIFC1",
               "Id": "**REDACTED**"
             }
           ]
@@ -6780,7 +6780,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "Residential Livebox (GPON, WAN Ethernet)",
+          "Name": "Host-63",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp embedded logical",
@@ -6796,20 +6796,20 @@
           "ModelNumber": "4+",
           "ModelURL": "http://www.sagemcom.com/",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:0cc678c9-d1c8-3171-ba7a-2f23e232ffe2",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000010",
           "UPC": "",
           "PresentationURL": "http://192.168.1.1",
           "Server": "Unspecified, UPnP/1.0, SoftAtHome",
           "Index": "387",
           "Names": [
             {
-              "Name": "Residential Livebox (GPON, WAN Ethernet)",
+              "Name": "Host-63",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Orange Livebox",
+              "Name": "Host-64",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6820,17 +6820,17 @@
             {
               "ServiceType": "urn:schemas-upnp-org:service:WANIPConnection:2",
               "ServiceId": "urn:upnp-org:serviceId:WANIPConn1",
-              "SCPDURL": "/0179738f/gateconnSCPD_IP.xml",
-              "ControlURL": "/0179738f/upnp/control/WANIPConn1",
-              "EventSubURL": "/0179738f/upnp/control/WANIPConn1",
+              "SCPDURL": "/00000000/gateconnSCPD_IP.xml",
+              "ControlURL": "/00000000/upnp/control/WANIPConn1",
+              "EventSubURL": "/00000000/upnp/control/WANIPConn1",
               "Id": "**REDACTED**"
             },
             {
               "ServiceType": "urn:schemas-upnp-org:service:WANIPv6FirewallControl:1",
               "ServiceId": "urn:upnp-org:serviceId:WANIPv6FwCtrl1",
-              "SCPDURL": "/0179738f/wanipv6fwctrlSCPD.xml",
-              "ControlURL": "/0179738f/upnp/control/WANIPv6FwCtrl1",
-              "EventSubURL": "/0179738f/upnp/control/WANIPv6FwCtrl1",
+              "SCPDURL": "/00000000/wanipv6fwctrlSCPD.xml",
+              "ControlURL": "/00000000/upnp/control/WANIPv6FwCtrl1",
+              "EventSubURL": "/00000000/upnp/control/WANIPv6FwCtrl1",
               "Id": "**REDACTED**"
             }
           ]
@@ -6838,7 +6838,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "WHD94",
+          "Name": "Host-59",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -6854,20 +6854,20 @@
           "ModelNumber": "",
           "ModelURL": "",
           "SerialNumber": "",
-          "UDN": "uuid:e1675d8b-438e-508c-81fc-0cc5e8cb330c",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000002",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Linux/4.1.20-1.10, UPnP/1.0, Portable SDK for UPnP devices/1.14.7",
           "Index": "388",
           "Names": [
             {
-              "Name": "WHD94",
+              "Name": "Host-59",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Decodeur TV UHD",
+              "Name": "Host-46",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6888,7 +6888,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "AirReceiver",
+          "Name": "Host-65",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -6904,20 +6904,20 @@
           "ModelNumber": "",
           "ModelURL": "http://www.remotetogo.com",
           "SerialNumber": "",
-          "UDN": "uuid:279d0019-77f8-4f0e-b126-16846ec0077a",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000011",
           "UPC": "",
           "PresentationURL": "",
           "Server": "UPnP/1.0 DLNADOC/1.50 AirReceiver/1.0.5.13",
           "Index": "389",
           "Names": [
             {
-              "Name": "AirReceiver",
+              "Name": "Host-65",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "2021/22PhilipsUHDAndroidTV-35[DIAL]",
+              "Name": "Host-66",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6938,7 +6938,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "AirReceiver",
+          "Name": "Host-65",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -6954,20 +6954,20 @@
           "ModelNumber": "01",
           "ModelURL": "http://www.remotetogo.com",
           "SerialNumber": "",
-          "UDN": "uuid:bb3a1655-01f6-417e-ae0d-f8b248553970",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000012",
           "UPC": "",
           "PresentationURL": "",
           "Server": "UPnP/1.0 DLNADOC/1.50 AirReceiver/1.0.5.13",
           "Index": "390",
           "Names": [
             {
-              "Name": "AirReceiver",
+              "Name": "Host-65",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "2021/22PhilipsUHDAndroidTV-35[DLNA]",
+              "Name": "Host-67",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -6978,25 +6978,25 @@
             {
               "ServiceType": "urn:schemas-upnp-org:service:AVTransport:1",
               "ServiceId": "urn:upnp-org:serviceId:AVTransport",
-              "SCPDURL": "/AVTransport/bb3a1655-01f6-417e-ae0d-f8b248553970/scpd.xml",
-              "ControlURL": "/AVTransport/bb3a1655-01f6-417e-ae0d-f8b248553970/control.xml",
-              "EventSubURL": "/AVTransport/bb3a1655-01f6-417e-ae0d-f8b248553970/event.xml",
+              "SCPDURL": "/AVTransport/00000000-0000-4000-8000-000000000012/scpd.xml",
+              "ControlURL": "/AVTransport/00000000-0000-4000-8000-000000000012/control.xml",
+              "EventSubURL": "/AVTransport/00000000-0000-4000-8000-000000000012/event.xml",
               "Id": "**REDACTED**"
             },
             {
               "ServiceType": "urn:schemas-upnp-org:service:ConnectionManager:1",
               "ServiceId": "urn:upnp-org:serviceId:ConnectionManager",
-              "SCPDURL": "/ConnectionManager/bb3a1655-01f6-417e-ae0d-f8b248553970/scpd.xml",
-              "ControlURL": "/ConnectionManager/bb3a1655-01f6-417e-ae0d-f8b248553970/control.xml",
-              "EventSubURL": "/ConnectionManager/bb3a1655-01f6-417e-ae0d-f8b248553970/event.xml",
+              "SCPDURL": "/ConnectionManager/00000000-0000-4000-8000-000000000012/scpd.xml",
+              "ControlURL": "/ConnectionManager/00000000-0000-4000-8000-000000000012/control.xml",
+              "EventSubURL": "/ConnectionManager/00000000-0000-4000-8000-000000000012/event.xml",
               "Id": "**REDACTED**"
             },
             {
               "ServiceType": "urn:schemas-upnp-org:service:RenderingControl:1",
               "ServiceId": "urn:upnp-org:serviceId:RenderingControl",
-              "SCPDURL": "/RenderingControl/bb3a1655-01f6-417e-ae0d-f8b248553970/scpd.xml",
-              "ControlURL": "/RenderingControl/bb3a1655-01f6-417e-ae0d-f8b248553970/control.xml",
-              "EventSubURL": "/RenderingControl/bb3a1655-01f6-417e-ae0d-f8b248553970/event.xml",
+              "SCPDURL": "/RenderingControl/00000000-0000-4000-8000-000000000012/scpd.xml",
+              "ControlURL": "/RenderingControl/00000000-0000-4000-8000-000000000012/control.xml",
+              "EventSubURL": "/RenderingControl/00000000-0000-4000-8000-000000000012/event.xml",
               "Id": "**REDACTED**"
             }
           ]
@@ -7004,7 +7004,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "SoftAtHome Media Renderer",
+          "Name": "Host-60",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -7020,20 +7020,20 @@
           "ModelNumber": "1.7.19",
           "ModelURL": "http://www.softathome.com",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:00ababad-7947-1048-8a00-482952c49c45",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000003",
           "UPC": "",
           "PresentationURL": "",
           "Server": "POSIX UPnP/1.0 SoftAtHome/1.7.19",
           "Index": "391",
           "Names": [
             {
-              "Name": "SoftAtHome Media Renderer",
+              "Name": "Host-60",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "D\u00e9codeur TV UHD",
+              "Name": "Host-50",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -7070,7 +7070,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "UE46D6500",
+          "Name": "Host-68",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -7086,20 +7086,20 @@
           "ModelNumber": "1.0",
           "ModelURL": "http://www.samsung.com/sec",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:d5838d60-c54c-0dea-faaf-e15ccd0a2ce0",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000013",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Linux/9.0 UPnP/1.0 PROTOTYPE/1.0",
           "Index": "392",
           "Names": [
             {
-              "Name": "UE46D6500",
+              "Name": "Host-68",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "TV chambre",
+              "Name": "Host-69",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -7111,7 +7111,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "upnpDev",
-          "Name": "UE46D6500",
+          "Name": "Host-68",
           "DeviceType": "",
           "Active": true,
           "Tags": "upnp root logical",
@@ -7127,20 +7127,20 @@
           "ModelNumber": "AllShare1.0",
           "ModelURL": "http://www.samsung.com/sec",
           "SerialNumber": "**REDACTED**",
-          "UDN": "uuid:4fb6054a-9330-4674-46e8-8129318a0017",
+          "UDN": "uuid:00000000-0000-4000-8000-000000000014",
           "UPC": "",
           "PresentationURL": "",
           "Server": "Linux/9.0 UPnP/1.0 PROTOTYPE/1.0",
           "Index": "393",
           "Names": [
             {
-              "Name": "UE46D6500",
+              "Name": "Host-68",
               "Source": "default",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "TV chambre",
+              "Name": "Host-69",
               "Source": "upnpfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -7444,7 +7444,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "ip_neigh",
-          "Name": "Samsung-Refrigerator",
+          "Name": "Host-70",
           "DeviceType": "Airbox",
           "Active": true,
           "Tags": "lan edev mac physical ipv4 ipv6 events wifi flowstats dhcp ssw_sta",
@@ -7600,13 +7600,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Samsung-Refrigerator",
+              "Name": "Host-70",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Samsung-Refrigerator",
+              "Name": "Host-70",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -7675,7 +7675,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "ssw",
-          "Name": "Google Cuisine",
+          "Name": "Host-71",
           "DeviceType": "Tablet Android",
           "Active": false,
           "Tags": "lan edev mac physical wifi events flowstats ipv4 ipv6 ssw_sta dhcp",
@@ -7831,7 +7831,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Google Cuisine",
+              "Name": "Host-71",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -7908,7 +7908,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "Smart Light Bulb",
+          "Name": "Host-72",
           "DeviceType": "Airbox",
           "Active": true,
           "Tags": "lan edev mac physical wifi flowstats events ipv4 ipv6 dhcp ssw_sta",
@@ -8064,13 +8064,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "wlan0",
+              "Name": "Host-73",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Smart Light Bulb",
+              "Name": "Host-72",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -8139,7 +8139,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "ssw",
-          "Name": "Watch",
+          "Name": "Host-74",
           "DeviceType": "Computer",
           "Active": false,
           "Tags": "lan edev mac physical wifi events ipv4 ipv6 dhcp ssw_sta",
@@ -8295,7 +8295,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "Watch",
+              "Name": "Host-74",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -8367,7 +8367,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "ip_neigh",
-          "Name": "SuperiMacdePapa - Eth",
+          "Name": "Host-75",
           "DeviceType": "Desktop iOS",
           "Active": true,
           "Tags": "lan edev mac physical eth ipv4 ipv6 flowstats events dhcp",
@@ -8495,13 +8495,13 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "SuperiMacdePapa",
+              "Name": "Host-76",
               "Source": "dhcp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "SuperiMacdePapa - Eth",
+              "Name": "Host-75",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -8594,7 +8594,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "ssw",
-          "Name": "TV chambre",
+          "Name": "Host-69",
           "DeviceType": "MediaRenderer",
           "Active": false,
           "Tags": "lan mac physical wifi events ipv4 ipv6 dhcp upnp samsung tv lltd hnid",
@@ -8750,19 +8750,19 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "TV chambre",
+              "Name": "Host-69",
               "Source": "upnp",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "TV chambre",
+              "Name": "Host-69",
               "Source": "lltdmachinename",
               "Suffix": "",
               "Id": "**REDACTED**"
             },
             {
-              "Name": "TV",
+              "Name": "Host-77",
               "Source": "lltdfriendlyname",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -8776,7 +8776,7 @@
             },
             {
               "Type": "MediaRenderer",
-              "Source": "upnp-uuid:4fb6054a-9330-4674-46e8-8129318a0017",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000014",
               "Id": "**REDACTED**"
             }
           ],
@@ -8822,7 +8822,7 @@
         {
           "Key": "**REDACTED**",
           "DiscoverySource": "bridge",
-          "Name": "PS4",
+          "Name": "Host-78",
           "DeviceType": "Game Console",
           "Active": true,
           "Tags": "lan edev mac physical eth ipv4 ipv6 dhcp flowstats events",
@@ -8950,7 +8950,7 @@
               "Id": "**REDACTED**"
             },
             {
-              "Name": "PS4",
+              "Name": "Host-78",
               "Source": "webui",
               "Suffix": "",
               "Id": "**REDACTED**"
@@ -9359,7 +9359,7 @@
             },
             {
               "Type": "MediaRenderer",
-              "Source": "upnp-uuid:bb3a1655-01f6-417e-ae0d-f8b248553970",
+              "Source": "upnp-uuid:00000000-0000-4000-8000-000000000012",
               "Id": "**REDACTED**"
             }
           ],
@@ -10037,25 +10037,25 @@
                 "Enable": true,
                 "Alias": "cpe-60",
                 "Tag": 60,
-                "Value": "736167656d"
+                "Value": "0000000000"
               },
               "61": {
                 "Enable": true,
                 "Alias": "cpe-61",
                 "Tag": 61,
-                "Value": "01581DD8056300"
+                "Value": "00000000000000"
               },
               "77": {
                 "Enable": true,
                 "Alias": "cpe-77",
                 "Tag": 77,
-                "Value": "2b46535644534c5f6c697665626f782e496e7465726e65742e736f66746174686f6d652e4c697665626f7837"
+                "Value": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "90": {
                 "Enable": true,
                 "Alias": "cpe-90",
                 "Tag": 90,
-                "Value": "00000000000000000000001a0900000558010341010d6674692f767239747033753c122b292b7854526e4079767632792b792803134fb150654162c5cc722ad7253c6342bd6d"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               }
             },
             "ReqOption": {
@@ -10063,19 +10063,19 @@
                 "Enable": true,
                 "Alias": "cpe-1",
                 "Tag": 1,
-                "Value": "fffffe00"
+                "Value": "00000000"
               },
               "3": {
                 "Enable": true,
                 "Alias": "cpe-3",
                 "Tag": 3,
-                "Value": "5c8ac001"
+                "Value": "00000000"
               },
               "6": {
                 "Enable": true,
                 "Alias": "cpe-6",
                 "Tag": 6,
-                "Value": "500af68451fd9502"
+                "Value": "0000000000000000"
               },
               "15": {
                 "Enable": true,
@@ -10087,37 +10087,37 @@
                 "Enable": true,
                 "Alias": "cpe-28",
                 "Tag": 28,
-                "Value": "5c8ac1ff"
+                "Value": "00000000"
               },
               "51": {
                 "Enable": true,
                 "Alias": "cpe-51",
                 "Tag": 51,
-                "Value": "0003f480"
+                "Value": "00000000"
               },
               "58": {
                 "Enable": true,
                 "Alias": "cpe-58",
                 "Tag": 58,
-                "Value": "00014e20"
+                "Value": "00000000"
               },
               "59": {
                 "Enable": true,
                 "Alias": "cpe-59",
                 "Tag": 59,
-                "Value": "00032a00"
+                "Value": "00000000"
               },
               "90": {
                 "Enable": true,
                 "Alias": "cpe-90",
                 "Tag": 90,
-                "Value": "0000000000000000000000646863706c697665626f786672323530"
+                "Value": "000000000000000000000000000000000000000000000000000000"
               },
               "119": {
                 "Enable": true,
                 "Alias": "cpe-119",
                 "Tag": 119,
-                "Value": "0342415906616363657373116f72616e67652d6d756c74696d65646961036e657400"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000"
               },
               "120": {
                 "Enable": true,
@@ -10129,7 +10129,7 @@
                 "Enable": true,
                 "Alias": "cpe-125",
                 "Tag": 125,
-                "Value": "000005580c010a00010000000000000000"
+                "Value": "0000000000000000000000000000000000"
               }
             }
           }
@@ -10158,62 +10158,62 @@
                 "Enable": true,
                 "Alias": "cpe-11",
                 "Tag": 11,
-                "Value": "00000000000000000000001a0900000558010341010d6674692f767239747033753c122b292b7854526e4079767632792b792803134fb150654162c5cc722ad7253c6342bd6d"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "15": {
                 "Enable": true,
                 "Alias": "cpe-15",
                 "Tag": 15,
-                "Value": "002b46535644534c5f6c697665626f782e496e7465726e65742e736f66746174686f6d652e4c697665626f7837"
+                "Value": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               },
               "16": {
                 "Enable": true,
                 "Alias": "cpe-16",
                 "Tag": 16,
-                "Value": "0000040e0005736167656d"
+                "Value": "0000000000000000000000"
               },
               "17": {
                 "Enable": false,
                 "Alias": "cpe-17",
                 "Tag": 17,
-                "Value": "000005580006000e495056365f524551554553544544"
+                "Value": "00000000000000000000000000000000000000000000"
               }
             },
             "ReceivedOption": {
               "1": {
                 "Tag": 1,
                 "Alias": "cpe-1",
-                "Value": "00030001581dd8056300"
+                "Value": "00000000000000000000"
               },
               "2": {
                 "Tag": 2,
                 "Alias": "cpe-2",
-                "Value": "0003000100d0f6bf1d80"
+                "Value": "00000000000000000000"
               },
               "11": {
                 "Tag": 11,
                 "Alias": "cpe-11",
-                "Value": "0000000000000000000000646863706c697665626f786672323530"
+                "Value": "000000000000000000000000000000000000000000000000000000"
               },
               "17": {
                 "Tag": 17,
                 "Alias": "cpe-17",
-                "Value": "000005580001000a00010000000000000000"
+                "Value": "000000000000000000000000000000000000"
               },
               "23": {
                 "Tag": 23,
                 "Alias": "cpe-23",
-                "Value": "2a01cfc42180400000000000000000012a01cfc42000000e0000000000000001"
+                "Value": "0000000000000000000000000000000000000000000000000000000000000000"
               },
               "24": {
                 "Tag": 24,
                 "Alias": "cpe-24",
-                "Value": "0342415906616363657373116f72616e67652d6d756c74696d65646961036e657400"
+                "Value": "00000000000000000000000000000000000000000000000000000000000000000000"
               },
               "25": {
                 "Tag": 25,
                 "Alias": "cpe-25",
-                "Value": "d805630000014e2000032a00001a00190003f4800003f480382a01cb18810fc4000000000000000000"
+                "Value": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000"
               }
             }
           }
@@ -13072,7 +13072,7 @@
                 "Key": "**REDACTED**",
                 "Value": 1794,
                 "LastOccurrence": "2024-12-14T16:18:02Z",
-                "Info": "5C:50:D9:2B:EC:5B @ wl1 => wl2"
+                "Info": "AA:AA:AA:AA:00:08 @ wl1 => wl2"
               },
               "EpAssocFail": {
                 "Key": "**REDACTED**",
@@ -13852,27 +13852,27 @@
                 "Interval": 1000
               },
               "NonAssociatedDevice": {
-                "28:F0:76:4C:63:5A": {
+                "AA:AA:AA:AA:00:09": {
                   "MACAddress": "**REDACTED**",
                   "SignalStrength": -79,
                   "TimeStamp": "2024-12-14T17:14:58Z"
                 },
-                "46:94:B7:67:A3:52": {
+                "AA:AA:AA:AA:00:0A": {
                   "MACAddress": "**REDACTED**",
                   "SignalStrength": -86,
                   "TimeStamp": "2024-12-14T16:59:24Z"
                 },
-                "56:98:52:8F:91:FC": {
+                "AA:AA:AA:AA:00:0B": {
                   "MACAddress": "**REDACTED**",
                   "SignalStrength": -76,
                   "TimeStamp": "2024-12-14T17:15:01Z"
                 },
-                "0E:A7:BC:FF:F3:BD": {
+                "AA:AA:AA:AA:00:0C": {
                   "MACAddress": "**REDACTED**",
                   "SignalStrength": -84,
                   "TimeStamp": "2024-12-14T16:52:27Z"
                 },
-                "5C:50:D9:2B:EC:5B": {
+                "AA:AA:AA:AA:00:08": {
                   "MACAddress": "**REDACTED**",
                   "SignalStrength": -79,
                   "TimeStamp": "2024-12-14T17:13:41Z"
@@ -13897,7 +13897,7 @@
                 "Key": "**REDACTED**",
                 "Value": 1966,
                 "LastOccurrence": "2024-12-14T16:18:04Z",
-                "Info": "5C:50:D9:2B:EC:5B @ wl2 => wl1"
+                "Info": "AA:AA:AA:AA:00:08 @ wl2 => wl1"
               },
               "EpAssocFail": {
                 "Key": "**REDACTED**",
@@ -14906,7 +14906,7 @@
             "APBridgeDisable": false,
             "BridgeInterface": "bridge",
             "DefaultDeviceType": "Data",
-            "MACFilterAddressList": "48:29:52:C4:9C:46,2C:93:FB:19:C8:90,18:6A:81:C1:58:B7,2C:08:23:89:0D:60",
+            "MACFilterAddressList": "AA:AA:AA:AA:00:0D,AA:AA:AA:AA:00:04,AA:AA:AA:AA:00:07,AA:AA:AA:AA:00:05",
             "IEEE80211kEnabled": true,
             "ApRole": "Off",
             "WDSEnable": false,
@@ -14920,8 +14920,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "9758EF7568A40252",
-              "R0KHKey": "6CA0C578BE6FB2A041EE36EBAFA42448",
+              "NASIdentifier": "0000000000000001",
+              "R0KHKey": "00000000000000000000000000000001",
               "MobilityDomain": 43924
             },
             "IEEE80211u": {
@@ -14967,16 +14967,16 @@
               "Mode": "Off",
               "TempBlacklistEnable": true,
               "Entry": {
-                "48:29:52:c4:9c:46": {
+                "aa:aa:aa:aa:00:0d": {
                   "MACAddress": "**REDACTED**"
                 },
-                "2c:93:fb:19:c8:90": {
+                "aa:aa:aa:aa:00:04": {
                   "MACAddress": "**REDACTED**"
                 },
-                "18:6a:81:c1:58:b7": {
+                "aa:aa:aa:aa:00:07": {
                   "MACAddress": "**REDACTED**"
                 },
-                "2c:08:23:89:0d:60": {
+                "aa:aa:aa:aa:00:05": {
                   "MACAddress": "**REDACTED**"
                 }
               },
@@ -15004,7 +15004,7 @@
               "VenueGroup": 2
             },
             "AssociatedDevice": {
-              "5C:50:D9:2B:EC:5B": {
+              "AA:AA:AA:AA:00:08": {
                 "ChargeableUserId": "",
                 "MACAddress": "**REDACTED**",
                 "AuthenticationState": false,
@@ -15270,7 +15270,7 @@
             "APBridgeDisable": false,
             "BridgeInterface": "bridge",
             "DefaultDeviceType": "Data",
-            "MACFilterAddressList": "48:29:52:C4:9C:46,2C:93:FB:19:C8:90,18:6A:81:C1:58:B7,2C:08:23:89:0D:60",
+            "MACFilterAddressList": "AA:AA:AA:AA:00:0D,AA:AA:AA:AA:00:04,AA:AA:AA:AA:00:07,AA:AA:AA:AA:00:05",
             "IEEE80211kEnabled": true,
             "ApRole": "Off",
             "WDSEnable": false,
@@ -15284,8 +15284,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "32DA8D3E69CDECFC",
-              "R0KHKey": "E08FE233FC8685F1C364B244BCA4B306",
+              "NASIdentifier": "0000000000000002",
+              "R0KHKey": "00000000000000000000000000000002",
               "MobilityDomain": 43924
             },
             "IEEE80211u": {
@@ -15331,16 +15331,16 @@
               "Mode": "Off",
               "TempBlacklistEnable": true,
               "Entry": {
-                "48:29:52:c4:9c:46": {
+                "aa:aa:aa:aa:00:0d": {
                   "MACAddress": "**REDACTED**"
                 },
-                "2c:93:fb:19:c8:90": {
+                "aa:aa:aa:aa:00:04": {
                   "MACAddress": "**REDACTED**"
                 },
-                "18:6a:81:c1:58:b7": {
+                "aa:aa:aa:aa:00:07": {
                   "MACAddress": "**REDACTED**"
                 },
-                "2c:08:23:89:0d:60": {
+                "aa:aa:aa:aa:00:05": {
                   "MACAddress": "**REDACTED**"
                 }
               },
@@ -15374,7 +15374,7 @@
               "VenueGroup": 2
             },
             "AssociatedDevice": {
-              "2C:08:23:89:0D:60": {
+              "AA:AA:AA:AA:00:05": {
                 "ChargeableUserId": "",
                 "MACAddress": "**REDACTED**",
                 "AuthenticationState": true,
@@ -15462,7 +15462,7 @@
                   "FrequencyCapabilities": "5GHz,Unknown"
                 }
               },
-              "FC:9C:A7:D3:23:14": {
+              "AA:AA:AA:AA:00:0E": {
                 "ChargeableUserId": "",
                 "MACAddress": "**REDACTED**",
                 "AuthenticationState": true,
@@ -15550,7 +15550,7 @@
                   "FrequencyCapabilities": ""
                 }
               },
-              "5C:50:D9:2B:EC:5B": {
+              "AA:AA:AA:AA:00:08": {
                 "ChargeableUserId": "",
                 "MACAddress": "**REDACTED**",
                 "AuthenticationState": false,
@@ -15638,7 +15638,7 @@
                   "FrequencyCapabilities": ""
                 }
               },
-              "4E:EB:F6:A5:B1:51": {
+              "AA:AA:AA:AA:00:0F": {
                 "ChargeableUserId": "",
                 "MACAddress": "**REDACTED**",
                 "AuthenticationState": true,
@@ -15726,7 +15726,7 @@
                   "FrequencyCapabilities": ""
                 }
               },
-              "E0:51:D8:74:3F:51": {
+              "AA:AA:AA:AA:00:10": {
                 "ChargeableUserId": "",
                 "MACAddress": "**REDACTED**",
                 "AuthenticationState": true,
@@ -15992,7 +15992,7 @@
             "APBridgeDisable": false,
             "BridgeInterface": "bridge",
             "DefaultDeviceType": "Data",
-            "MACFilterAddressList": "2C:93:FB:19:C8:90,18:6A:81:C1:58:B7,2C:08:23:89:0D:60",
+            "MACFilterAddressList": "AA:AA:AA:AA:00:04,AA:AA:AA:AA:00:07,AA:AA:AA:AA:00:05",
             "IEEE80211kEnabled": true,
             "ApRole": "Off",
             "WDSEnable": false,
@@ -16006,8 +16006,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "49225C2FBB7C728A",
-              "R0KHKey": "EF080B6F6653B021B2D6C1EB8B07A471",
+              "NASIdentifier": "0000000000000003",
+              "R0KHKey": "00000000000000000000000000000003",
               "MobilityDomain": 43924
             },
             "IEEE80211u": {
@@ -16053,13 +16053,13 @@
               "Mode": "Off",
               "TempBlacklistEnable": true,
               "Entry": {
-                "2c:93:fb:19:c8:90": {
+                "aa:aa:aa:aa:00:04": {
                   "MACAddress": "**REDACTED**"
                 },
-                "18:6a:81:c1:58:b7": {
+                "aa:aa:aa:aa:00:07": {
                   "MACAddress": "**REDACTED**"
                 },
-                "2c:08:23:89:0d:60": {
+                "aa:aa:aa:aa:00:05": {
                   "MACAddress": "**REDACTED**"
                 }
               },
@@ -16209,7 +16209,7 @@
             "APBridgeDisable": false,
             "BridgeInterface": "bridge",
             "DefaultDeviceType": "Data",
-            "MACFilterAddressList": "2C:93:FB:19:C8:90,18:6A:81:C1:58:B7,2C:08:23:89:0D:60",
+            "MACFilterAddressList": "AA:AA:AA:AA:00:04,AA:AA:AA:AA:00:07,AA:AA:AA:AA:00:05",
             "IEEE80211kEnabled": true,
             "ApRole": "Off",
             "WDSEnable": false,
@@ -16223,8 +16223,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "ED55474212905C0B",
-              "R0KHKey": "92461C858E9458D69D02DEADB1D64998",
+              "NASIdentifier": "0000000000000004",
+              "R0KHKey": "00000000000000000000000000000004",
               "MobilityDomain": 43924
             },
             "IEEE80211u": {
@@ -16270,13 +16270,13 @@
               "Mode": "Off",
               "TempBlacklistEnable": true,
               "Entry": {
-                "2c:93:fb:19:c8:90": {
+                "aa:aa:aa:aa:00:04": {
                   "MACAddress": "**REDACTED**"
                 },
-                "18:6a:81:c1:58:b7": {
+                "aa:aa:aa:aa:00:07": {
                   "MACAddress": "**REDACTED**"
                 },
-                "2c:08:23:89:0d:60": {
+                "aa:aa:aa:aa:00:05": {
                   "MACAddress": "**REDACTED**"
                 }
               },
@@ -16426,7 +16426,7 @@
             "APBridgeDisable": false,
             "BridgeInterface": "bridge",
             "DefaultDeviceType": "Data",
-            "MACFilterAddressList": "2C:93:FB:19:C8:90,18:6A:81:C1:58:B7,2C:08:23:89:0D:60",
+            "MACFilterAddressList": "AA:AA:AA:AA:00:04,AA:AA:AA:AA:00:07,AA:AA:AA:AA:00:05",
             "IEEE80211kEnabled": true,
             "ApRole": "Off",
             "WDSEnable": false,
@@ -16440,8 +16440,8 @@
             "IEEE80211r": {
               "Enabled": false,
               "FTOverDSEnable": false,
-              "NASIdentifier": "AE276D23B5476A32",
-              "R0KHKey": "B48DF19DF2A746E21FE14B18A5C4346E",
+              "NASIdentifier": "0000000000000005",
+              "R0KHKey": "00000000000000000000000000000005",
               "MobilityDomain": 43924
             },
             "IEEE80211u": {
@@ -16487,13 +16487,13 @@
               "Mode": "Off",
               "TempBlacklistEnable": true,
               "Entry": {
-                "2c:93:fb:19:c8:90": {
+                "aa:aa:aa:aa:00:04": {
                   "MACAddress": "**REDACTED**"
                 },
-                "18:6a:81:c1:58:b7": {
+                "aa:aa:aa:aa:00:07": {
                   "MACAddress": "**REDACTED**"
                 },
-                "2c:08:23:89:0d:60": {
+                "aa:aa:aa:aa:00:05": {
                   "MACAddress": "**REDACTED**"
                 }
               },
@@ -16521,7 +16521,7 @@
               "VenueGroup": 2
             },
             "AssociatedDevice": {
-              "46:94:B7:67:A3:52": {
+              "AA:AA:AA:AA:00:0A": {
                 "ChargeableUserId": "",
                 "MACAddress": "**REDACTED**",
                 "AuthenticationState": false,
@@ -17290,7 +17290,7 @@
         "mqttStatus": "disabled",
         "powerStatus": true,
         "uniqueIdentifier": "",
-        "accessURL": "LK23206DP908914.livebox.dns-orange.fr",
+        "accessURL": "SERIAL.livebox.dns-orange.fr",
         "softwareVersion": "0.0.45",
         "apiVersion": "1.6"
       }

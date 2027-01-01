@@ -4,7 +4,7 @@
       "status": [
         {
           "Key": "AA:AA:AA:AA:AA:01",
-          "Name": "SuperPapa-PC-Eth",
+          "Name": "Client-1",
           "DeviceType": "Computer",
           "Tags": "lan edev mac physical ipv4 ipv6 flowstats dhcp microsoft lltd events eth",
           "Active": true,
@@ -15,7 +15,7 @@
         },
         {
           "Key": "BB:BB:BB:BB:BB:01",
-          "Name": "Anna Phone 15",
+          "Name": "Client-2",
           "DeviceType": "Mobile iOS",
           "Tags": "lan edev mac physical wifi flowstats ipv4 ipv6 dhcp apple ssw_sta mdns events",
           "Active": true,
