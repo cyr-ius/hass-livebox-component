@@ -4,6 +4,7 @@ import json
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
+from aiosysbus.exceptions import RetrieveFailed, TimeoutExceededError
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant.components.diagnostics import (
@@ -221,3 +222,89 @@ async def test_diagnostics_hide_device_identities(
     assert interface["Name"] == "eth0"
     # The live data of the coordinator is left untouched.
     assert mac in config_entry.runtime_data.data["devices"]
+
+
+@pytest.mark.parametrize("AIOSysbus", ["7"], indirect=True)
+async def test_diagnostics_events(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock | MagicMock,
+) -> None:
+    """Pushed events are captured, without identities."""
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    phone, other = "AA:BB:CC:DD:EE:01", "AA:BB:CC:DD:EE:02"
+    AIOSysbus.event_channel.channel_id = 7
+    AIOSysbus.event_channel.async_poll.side_effect = [
+        [
+            {
+                "data": {
+                    "handler": f"Devices.Device.{phone}",
+                    "object": {
+                        "reason": "device_updated",
+                        "attributes": {
+                            phone: {
+                                "PhysAddress": phone,
+                                "Active": "0",
+                                "Name": "Zoe phone",
+                                "LastChanged": "2026-12-23T09:43:38Z",
+                            }
+                        },
+                    },
+                }
+            },
+            {"data": {"handler": f"Devices.Device.{other}.IPv4Address.192.168.1.12"}},
+            {"data": {"handler": f"Devices.Device.{phone}.IPv6Address.fe80::12"}},
+        ],
+        TimeoutExceededError("quiet"),
+        RetrieveFailed("expired"),
+    ]
+
+    result = await get_diagnostics_for_config_entry(hass, hass_client, config_entry)
+
+    first, second, third = result["events"]
+    phone_alias = first["events"][0]["data"]["handler"].removeprefix("Devices.Device.")
+    other_alias = first["events"][1]["data"]["handler"].split(".")[2]
+    assert len({phone, other, phone_alias, other_alias}) == 4
+    assert first["channel_open"] is True
+    assert first["elapsed"] >= 0
+    assert [event["data"] for event in first["events"]] == [
+        {
+            "handler": f"Devices.Device.{phone_alias}",
+            "object": {
+                "reason": "device_updated",
+                "attributes": {
+                    phone_alias: {
+                        "PhysAddress": "**REDACTED**",
+                        "Active": "0",
+                        "Name": "**REDACTED**",
+                        "LastChanged": "2026-12-23T09:43:38Z",
+                    }
+                },
+            },
+        },
+        {"handler": f"Devices.Device.{other_alias}.IPv4Address.**IP_1**"},
+        {"handler": f"Devices.Device.{phone_alias}.IPv6Address.**IP_2**"},
+    ]
+    assert second["timeout"] is True
+    assert third["error"] == "expired"
+    assert AIOSysbus.event_channel.async_poll.await_count == 3
+
+
+@pytest.mark.parametrize("AIOSysbus", ["7"], indirect=True)
+async def test_diagnostics_events_failure(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    config_entry: ConfigEntry,
+    AIOSysbus: AsyncMock | MagicMock,
+) -> None:
+    """A failing event capture does not prevent the diagnostics."""
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    AIOSysbus.event_channel.async_poll.side_effect = RuntimeError("boom")
+
+    result = await get_diagnostics_for_config_entry(hass, hass_client, config_entry)
+
+    assert result["events"] == "Exception: boom"
+    assert result["api_raw"]

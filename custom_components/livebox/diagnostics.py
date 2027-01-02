@@ -3,11 +3,13 @@
 import logging
 import re
 from collections.abc import Mapping
+from ipaddress import ip_address
 from time import time
 from typing import Any
 
+from aiosysbus.exceptions import AiosysbusException, TimeoutExceededError
 from homeassistant.components.diagnostics import async_redact_data
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant
 
 TO_REDACT = {
@@ -135,6 +137,73 @@ _MAC_RE = re.compile(
 _ROUTER_TAGS = {"interface", "self"}
 
 _LOGGER = logging.getLogger(__name__)
+
+# Events pushed by the router while the diagnostics are built (issue #419).
+EVENT_HANDLERS = ["Devices.Device"]
+EVENTS_CAPTURE_DURATION = 30
+EVENTS_POLL_TIMEOUT = 10
+EVENTS_MAX_POLLS = 200
+
+_IP_RE = re.compile(r"\d{1,3}(?:\.\d{1,3}){3}|[0-9A-Fa-f]*:[0-9A-Fa-f:]+")
+# Events hold device names without the tags that identify a client device.
+_EVENT_NAMES = {
+    "FriendlyName",
+    "mDNSService",
+    "Name",
+    "Names",
+    "NewName",
+    "OldName",
+}
+
+
+def _mask_ips(data: Any) -> Any:
+    """Replace the IP addresses of events by aliases, in their keys and texts.
+
+    An address keeps the same alias, so events can still be correlated.
+    """
+    aliases: dict[str, str] = {}
+
+    def _replace(match: re.Match[str]) -> str:
+        address = match[0].lower()
+        try:
+            ip_address(address)
+        except ValueError:  # a MAC address, a time, a version, ...
+            return match[0]
+        return aliases.setdefault(address, f"**IP_{len(aliases) + 1}**")
+
+    def _mask(value: Any) -> Any:
+        if isinstance(value, dict):
+            return {_mask(key): _mask(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [_mask(item) for item in value]
+        if isinstance(value, str):
+            return _IP_RE.sub(_replace, value)
+        return value
+
+    return _mask(data)
+
+
+async def _async_capture_events(api: Any) -> list[dict[str, Any]]:
+    """Listen to the event channel for a while and return each response."""
+    polls: list[dict[str, Any]] = []
+    capture_end = time() + EVENTS_CAPTURE_DURATION
+    while (remaining := capture_end - time()) > 0 and len(polls) < EVENTS_MAX_POLLS:
+        start = time()
+        poll: dict[str, Any] = {}
+        polls.append(poll)
+        try:
+            poll["events"] = await api.event_channel.async_poll(
+                EVENT_HANDLERS, timeout=min(EVENTS_POLL_TIMEOUT, remaining)
+            )
+        except TimeoutExceededError:
+            poll["timeout"] = True
+        except AiosysbusException as err:
+            poll["error"] = str(err)
+            break
+        finally:
+            poll["channel_open"] = api.event_channel.channel_id is not None
+            poll["elapsed"] = round(time() - start, 2)
+    return polls
 
 
 class _Pseudonymizer:
@@ -333,6 +402,18 @@ async def async_get_config_entry_diagnostics(
     _LOGGER.debug("Start building diagnostics data...")
     build_start = time()
     api_raw: dict[str, Any] = {}
+
+    # First, so that the user knows when to connect or disconnect a device.
+    # The integration would take a part of the events of the channel.
+    await coordinator.async_stop_listening()
+    try:
+        events: Any = await _async_capture_events(coordinator.api)
+    except Exception as err:  # pylint: disable=broad-exception-caught
+        events = f"Exception: {err}"
+    finally:
+        if entry.state is ConfigEntryState.LOADED:
+            coordinator.async_start_listening()
+
     for api_method in api_methods:
         call_args: list[Any] = []
         qualified_name = "unknown"
@@ -376,4 +457,9 @@ async def async_get_config_entry_diagnostics(
         },
         "data": pseudonymizer.apply(async_redact_data(coordinator.data, TO_REDACT)),
         "api_raw": pseudonymizer.apply(async_redact_data(api_raw, TO_REDACT)),
+        "events": pseudonymizer.apply(
+            async_redact_data(_mask_ips(events), TO_REDACT | _EVENT_NAMES)
+            if isinstance(events, list)
+            else events
+        ),
     }
