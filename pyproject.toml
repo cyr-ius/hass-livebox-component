@@ -14,7 +14,7 @@ packages = []
 lint = ["prek==0.6.2"]
 dev = [
   # Same version as in manifest.json.
-  "aiosysbus==1.2.8",
+  "aiosysbus==1.2.9",
   "async-upnp-client==0.49.2",
   {include-group = "lint"},
   "pytest-homeassistant==2026.12.3",
